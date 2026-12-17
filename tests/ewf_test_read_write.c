@@ -119,10 +119,10 @@ int ewf_test_read_write_buffer(
 			read_size = (size_t) remaining_size;
 		}
 		read_count = libewf_handle_read_buffer(
-			      handle,
-			      buffer,
-			      read_size,
-			      error );
+		              handle,
+		              buffer,
+		              read_size,
+		              error );
 
 		if( read_count < 0 )
 		{
@@ -142,9 +142,9 @@ int ewf_test_read_write_buffer(
 		}
 		if( libewf_handle_seek_offset(
 		     handle,
-	             -1 * (off64_t) read_count,
-	             SEEK_CUR,
-	             error ) == -1 )
+		     -1 * (off64_t) read_count,
+		     SEEK_CUR,
+		     error ) == -1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -170,10 +170,10 @@ int ewf_test_read_write_buffer(
 			return( -1 );
 		}
 		write_count = libewf_handle_write_buffer(
-			       handle,
-			       buffer,
-			       (size_t) read_count,
-			       error );
+		               handle,
+		               buffer,
+		               (size_t) read_count,
+		               error );
 
 		if( write_count < 0 )
 		{
@@ -240,14 +240,14 @@ int ewf_test_read_write_chunk(
 	while( remaining_size > 0 )
 	{
 		read_count = libewf_handle_read_chunk(
-			      handle,
-			      chunk_buffer,
-			      chunk_buffer_size,
-			      &is_compressed,
-			      (void *) checksum_buffer,
-			      &chunk_checksum,
-			      &process_checksum,
-			      error );
+		              handle,
+		              chunk_buffer,
+		              chunk_buffer_size,
+		              &is_compressed,
+		              (void *) checksum_buffer,
+		              &chunk_checksum,
+		              &process_checksum,
+		              error );
 
 		if( read_count < 0 )
 		{
@@ -292,9 +292,9 @@ int ewf_test_read_write_chunk(
 		}
 		if( libewf_handle_seek_offset(
 		     handle,
-	             -1 * (off64_t) process_count,
-	             SEEK_CUR,
-	             error ) == -1 )
+		     -1 * (off64_t) process_count,
+		     SEEK_CUR,
+		     error ) == -1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -323,15 +323,15 @@ int ewf_test_read_write_chunk(
 		chunk_data_size = chunk_buffer_size;
 
 		process_count = libewf_handle_prepare_write_chunk(
-				 handle,
-				 data_buffer,
-				 write_size,
-				 chunk_buffer,
-				 &chunk_data_size,
-				 &is_compressed,
-				 &chunk_checksum,
-				 &process_checksum,
-				 error );
+		                 handle,
+		                 data_buffer,
+		                 write_size,
+		                 chunk_buffer,
+		                 &chunk_data_size,
+		                 &is_compressed,
+		                 &chunk_checksum,
+		                 &process_checksum,
+		                 error );
 
 		if( process_count < 0 )
 		{
@@ -347,28 +347,28 @@ int ewf_test_read_write_chunk(
 		if( is_compressed == 0 )
 		{
 			write_count = libewf_handle_write_chunk(
-				       handle,
-				       data_buffer,
-				       process_count,
-				       write_size,
-				       is_compressed,
-				       checksum_buffer,
-				       chunk_checksum,
-				       process_checksum,
-				       error );
+			               handle,
+			               data_buffer,
+			               process_count,
+			               write_size,
+			               is_compressed,
+			               checksum_buffer,
+			               chunk_checksum,
+			               process_checksum,
+			               error );
 		}
 		else
 		{
 			write_count = libewf_handle_write_chunk(
-				       handle,
-				       chunk_buffer,
-				       chunk_data_size,
-				       write_size,
-				       is_compressed,
-				       checksum_buffer,
-				       chunk_checksum,
-				       process_checksum,
-				       error );
+			               handle,
+			               chunk_buffer,
+			               chunk_data_size,
+			               write_size,
+			               is_compressed,
+			               checksum_buffer,
+			               chunk_checksum,
+			               process_checksum,
+			               error );
 		}
 		if( write_count < 0 )
 		{
@@ -409,7 +409,7 @@ int ewf_test_read_write_buffer_at_offset(
      off64_t expected_offset,
      size64_t expected_size )
 {
-	libcerror_error_t *error   = NULL;
+	libcerror_error_t *error  = NULL;
 	uint8_t *buffer           = NULL;
 	const char *whence_string = NULL;
 	int result                = 0;
@@ -452,11 +452,11 @@ int ewf_test_read_write_buffer_at_offset(
 		if( input_offset >= 0 )
 		{
 			result = ewf_test_read_write_buffer(
-				  handle,
-				  buffer,
-				  EWF_TEST_BUFFER_SIZE,
-				  input_size,
-				  expected_size,
+			          handle,
+			          buffer,
+			          EWF_TEST_BUFFER_SIZE,
+			          input_size,
+			          expected_size,
 			          &error );
 		}
 	}
@@ -503,7 +503,7 @@ int ewf_test_read_write_chunk_at_offset(
      off64_t expected_offset,
      size64_t expected_size )
 {
-	libcerror_error_t *error   = NULL;
+	libcerror_error_t *error  = NULL;
 	uint8_t *chunk_buffer     = NULL;
 	uint8_t *data_buffer      = NULL;
 	const char *whence_string = NULL;
@@ -568,13 +568,13 @@ int ewf_test_read_write_chunk_at_offset(
 		if( input_offset >= 0 )
 		{
 			result = ewf_test_read_write_chunk(
-				  handle,
-				  data_buffer,
-				  data_buffer_size,
-				  chunk_buffer,
-				  chunk_buffer_size,
-				  input_size,
-				  expected_size,
+			          handle,
+			          data_buffer,
+			          data_buffer_size,
+			          chunk_buffer,
+			          chunk_buffer_size,
+			          input_size,
+			          expected_size,
 			          &error );
 		}
 	}

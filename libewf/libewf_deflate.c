@@ -387,7 +387,7 @@ int libewf_deflate_build_fixed_huffman_trees(
 	static char *function = "libewf_deflate_build_fixed_huffman_trees";
 	uint16_t symbol       = 0;
 
-	for( symbol = 0;
+	for( symbol           = 0;
 	     symbol < 318;
 	     symbol++ )
 	{
@@ -963,7 +963,8 @@ int libewf_deflate_read_data_header(
 	compression_method      = compression_data & 0x0f;
 	compression_information = compression_data >> 4;
 
-/* TODO validate check bits */
+/* TODO validate check bits
+ */
 	if( ( flags & 0x20 ) != 0 )
 	{
 		if( ( compressed_data_size < 6 )

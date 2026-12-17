@@ -83,5 +83,5 @@ struct ewf_table_offset
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_TABLE_H ) */
 

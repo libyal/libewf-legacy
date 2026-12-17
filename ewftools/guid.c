@@ -113,7 +113,8 @@ int guid_generate(
 	if( guid_type == GUID_TYPE_TIME )
 	{
 #if defined( __BORLANDC__ ) && __BORLANDC__ <= 0x0520
-		/* No support for the time type GUID */
+		/* No support for the time type GUID
+		 */
 
 #elif defined( WINAPI ) && _WIN32_WINNT >= 0x0500
 		UuidCreateSequential(
@@ -151,11 +152,12 @@ int guid_generate(
 	guid[ 5 ] = uuid.Data4[ 5 ];
 	guid[ 6 ] = uuid.Data4[ 6 ];
 	guid[ 7 ] = uuid.Data4[ 7 ];
-#endif
+#endif /* defined( WINAPI ) */
+
 	return( 1 );
 }
 
-#endif
+#endif /* defined( HAVE_GUID_SUPPORT ) || defined( WINAPI ) */
 
 /* Converts the GUID into a string
  * Returns 1 if successful or -1 on error
@@ -255,56 +257,56 @@ int guid_to_string(
 	if( byte_order == _BYTE_STREAM_ENDIAN_BIG )
 	{
 		print_count = system_string_sprintf(
-			       string,
-			       string_size,
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 ),
-			       guid[ 0 ], guid[ 1 ], guid[ 2 ], guid[ 3 ],
-			       guid[ 4 ], guid[ 5 ],
-			       guid[ 6 ], guid[ 7 ],
-			       guid[ 8 ], guid[ 9 ],
-			       guid[ 10 ], guid[ 11 ], guid[ 12 ], guid[ 13 ], guid[ 14 ], guid[ 15 ] );
+		               string,
+		               string_size,
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 ),
+		               guid[ 0 ], guid[ 1 ], guid[ 2 ], guid[ 3 ],
+		               guid[ 4 ], guid[ 5 ],
+		               guid[ 6 ], guid[ 7 ],
+		               guid[ 8 ], guid[ 9 ],
+		               guid[ 10 ], guid[ 11 ], guid[ 12 ], guid[ 13 ], guid[ 14 ], guid[ 15 ] );
 	}
 	else if( byte_order == _BYTE_STREAM_ENDIAN_LITTLE )
 	{
 		print_count = system_string_sprintf(
-			       string,
-			       string_size,
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
-			       _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 ),
-			       guid[ 3 ], guid[ 2 ], guid[ 1 ], guid[ 0 ],
-			       guid[ 5 ], guid[ 4 ],
-			       guid[ 7 ], guid[ 6 ],
-			       guid[ 8 ], guid[ 9 ],
-			       guid[ 10 ], guid[ 11 ], guid[ 12 ], guid[ 13 ], guid[ 14 ], guid[ 15 ] );
+		               string,
+		               string_size,
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "-%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 )
+		               _SYSTEM_STRING( "%.2" ) _SYSTEM_STRING( PRIx8 ),
+		               guid[ 3 ], guid[ 2 ], guid[ 1 ], guid[ 0 ],
+		               guid[ 5 ], guid[ 4 ],
+		               guid[ 7 ], guid[ 6 ],
+		               guid[ 8 ], guid[ 9 ],
+		               guid[ 10 ], guid[ 11 ], guid[ 12 ], guid[ 13 ], guid[ 14 ], guid[ 15 ] );
 	}
 
 	if( ( print_count < 0 )

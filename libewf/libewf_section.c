@@ -159,7 +159,12 @@ int libewf_section_initialize(
 		 "%s: unable to clear section.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *section );
+
+		*section = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -391,6 +396,7 @@ ssize_t libewf_section_start_read(
 
 	static char *function        = "libewf_section_start_read";
 	ssize_t read_count           = 0;
+	uint64_t next_offset         = 0;
 	uint32_t calculated_checksum = 0;
 	uint32_t stored_checksum     = 0;
 
@@ -442,7 +448,7 @@ ssize_t libewf_section_start_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: section start:\n",
+		 "%s: section start:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) &section_start,
@@ -472,7 +478,7 @@ ssize_t libewf_section_start_read(
 
 	byte_stream_copy_to_uint64_little_endian(
 	 section_start.next_offset,
-	 section->end_offset );
+	 next_offset );
 
 	byte_stream_copy_to_uint32_little_endian(
 	 section_start.checksum,
@@ -489,7 +495,7 @@ ssize_t libewf_section_start_read(
 		libcnotify_printf(
 		 "%s: next offset\t\t\t\t\t: %" PRIu64 "\n",
 		 function,
-		 section->end_offset );
+		 next_offset );
 
 		libcnotify_printf(
 		 "%s: size\t\t\t\t\t\t: %" PRIu64 "\n",
@@ -497,7 +503,7 @@ ssize_t libewf_section_start_read(
 		 section->size );
 
 		libcnotify_printf(
-	 	 "%s: padding:\n",
+		 "%s: padding:\n",
 		 function );
 		libcnotify_print_data(
 		 section_start.padding,
@@ -512,7 +518,8 @@ ssize_t libewf_section_start_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( libewf_checksum_calculate_adler32(
 	     &calculated_checksum,
 	     (uint8_t *) &section_start,
@@ -545,8 +552,8 @@ ssize_t libewf_section_start_read(
 	section->type_length = narrow_string_length(
 	                        (char *) section->type );
 
-	if( ( section->end_offset < file_offset )
-	 || ( section->end_offset > (off64_t) INT64_MAX ) )
+	if( ( next_offset < (uint64_t) file_offset )
+	 || ( next_offset > (uint64_t) INT64_MAX ) )
 	{
 		libcerror_error_set(
 		 error,
@@ -558,6 +565,7 @@ ssize_t libewf_section_start_read(
 		return( -1 );
 	}
 	section->start_offset = file_offset;
+	section->end_offset   = (off64_t) next_offset;
 
 	if( section->size != 0 )
 	{
@@ -568,13 +576,13 @@ ssize_t libewf_section_start_read(
 		{
 			if( ( section->type_length != 4 )
 			 || ( ( memory_compare(
-				 section->type,
-				 "next",
-				 4 ) != 0 )
+			         section->type,
+			         "next",
+			         4 ) != 0 )
 			  &&  ( memory_compare(
-				 section->type,
-				 "done",
-				 4 ) != 0 ) ) )
+			         section->type,
+			         "done",
+			         4 ) != 0 ) ) )
 			{
 				libcerror_error_set(
 				 error,
@@ -639,13 +647,13 @@ ssize_t libewf_section_start_read(
 		{
 			if( ( section->type_length != 4 )
 			 || ( ( memory_compare(
-				 section->type,
-				 "next",
-				 4 ) != 0 )
+			         section->type,
+			         "next",
+			         4 ) != 0 )
 			  &&  ( memory_compare(
-				 section->type,
-				 "done",
-				 4 ) != 0 ) ) )
+			         section->type,
+			         "done",
+			         4 ) != 0 ) ) )
 			{
 				libcerror_error_set(
 				 error,
@@ -907,7 +915,7 @@ ssize_t libewf_section_debug_read(
 		          "UNCOMPRESSED data",
 		          data,
 		          (size_t) section->size,
-	                  error );
+		          error );
 	}
 	else if( result == 1 )
 	{
@@ -915,7 +923,7 @@ ssize_t libewf_section_debug_read(
 		          "COMPRESSED data",
 		          uncompressed_data,
 		          uncompressed_size,
-	                  error );
+		          error );
 	}
 	if( result == -1 )
 	{
@@ -949,7 +957,7 @@ on_error:
 	return( -1 );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 /* Writes the last section start
  * This is used for the next and done sections,
@@ -1537,7 +1545,7 @@ ssize_t libewf_section_data_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: data:\n",
+		 "%s: data:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) data,
@@ -1724,7 +1732,8 @@ ssize_t libewf_section_data_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( stored_checksum != 0 )
 	{
 		if( libewf_checksum_calculate_adler32(
@@ -2090,7 +2099,8 @@ ssize_t libewf_section_data_write(
 			libcnotify_printf(
 			 "\n" );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		( *cached_data_section )->media_type = media_values->media_type;
 		( *cached_data_section )->media_flags = media_values->media_flags;
 
@@ -2266,7 +2276,7 @@ ssize_t libewf_section_digest_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: digest data:\n",
+		 "%s: digest data:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) &digest,
@@ -2313,7 +2323,8 @@ ssize_t libewf_section_digest_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( libewf_checksum_calculate_adler32(
 	     &calculated_checksum,
 	     (uint8_t *) &digest,
@@ -2344,9 +2355,9 @@ ssize_t libewf_section_digest_read(
 		return( -1 );
 	}
 	result = libewf_section_test_zero(
-		  digest.md5_hash,
-		  16,
-		  error );
+	          digest.md5_hash,
+	          16,
+	          error );
 
 	if( result == -1 )
 	{
@@ -2382,9 +2393,9 @@ ssize_t libewf_section_digest_read(
 		hash_sections->md5_digest_set = 0;
 	}
 	result = libewf_section_test_zero(
-		  digest.sha1_hash,
-		  20,
-		  error );
+	          digest.sha1_hash,
+	          20,
+	          error );
 
 	if( result == -1 )
 	{
@@ -2734,14 +2745,15 @@ ssize_t libewf_section_error2_read(
 		 0 );
 
 		libcnotify_printf(
-	 	 "%s: checksum\t\t\t\t\t: 0x%08" PRIx32 "\n",
+		 "%s: checksum\t\t\t\t\t: 0x%08" PRIx32 "\n",
 		 function,
 		 stored_checksum );
 
 		libcnotify_printf(
-	 	 "\n" );
+		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( libewf_checksum_calculate_adler32(
 	     &calculated_checksum,
 	     (uint8_t *) &error2_header,
@@ -2805,7 +2817,7 @@ ssize_t libewf_section_error2_read(
 		              file_io_pool_entry,
 		              (uint8_t *) error2_sectors,
 		              error2_sectors_size,
-	                      error );
+		              error );
 
 		if( read_count != (ssize_t) error2_sectors_size )
 		{
@@ -2837,7 +2849,7 @@ ssize_t libewf_section_error2_read(
 		              file_io_pool_entry,
 		              stored_checksum_buffer,
 		              sizeof( uint32_t ),
-	                      error );
+		              error );
 
 		if( read_count != (ssize_t) sizeof( uint32_t ) )
 		{
@@ -3148,9 +3160,10 @@ ssize_t libewf_section_error2_write(
 	}
 	total_write_count += write_count;
 
-/* TODO EnCase compatible way to handle > 32-bit sector values */
+/* TODO EnCase compatible way to handle > 32-bit sector values
+ */
 	error2_sectors = (ewf_error2_sector_t *) memory_allocate(
-						  error2_sectors_size );
+	                                          error2_sectors_size );
 
 	if( error2_sectors == NULL )
 	{
@@ -3194,11 +3207,11 @@ ssize_t libewf_section_error2_write(
 		 (uint32_t) number_of_sectors );
 	}
 	write_count = libbfio_pool_write_buffer(
-		       file_io_pool,
-		       file_io_pool_entry,
-		       (uint8_t *) error2_sectors,
-		       error2_sectors_size,
-		       error );
+	               file_io_pool,
+	               file_io_pool_entry,
+	               (uint8_t *) error2_sectors,
+	               error2_sectors_size,
+	               error );
 
 	if( write_count != (ssize_t) error2_sectors_size )
 	{
@@ -3234,11 +3247,11 @@ ssize_t libewf_section_error2_write(
 	 calculated_checksum );
 
 	write_count = libbfio_pool_write_buffer(
-		       file_io_pool,
-		       file_io_pool_entry,
-		       calculated_checksum_buffer,
-		       sizeof( uint32_t ),
-		       error );
+	               file_io_pool,
+	               file_io_pool_entry,
+	               calculated_checksum_buffer,
+	               sizeof( uint32_t ),
+	               error );
 
 	if( write_count != (ssize_t) sizeof( uint32_t ) )
 	{
@@ -3343,7 +3356,7 @@ ssize_t libewf_section_hash_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: hash data:\n",
+		 "%s: hash data:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) &hash,
@@ -3382,7 +3395,8 @@ ssize_t libewf_section_hash_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( libewf_checksum_calculate_adler32(
 	     &calculated_checksum,
 	     (uint8_t *) &hash,
@@ -3413,9 +3427,9 @@ ssize_t libewf_section_hash_read(
 		return( -1 );
 	}
 	result = libewf_section_test_zero(
-		  hash.md5_hash,
-		  16,
-		  error );
+	          hash.md5_hash,
+	          16,
+	          error );
 
 	if( result == -1 )
 	{
@@ -4075,7 +4089,7 @@ ssize_t libewf_section_ltree_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: ltree header data:\n",
+		 "%s: ltree header data:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) ltree_header,
@@ -4127,7 +4141,8 @@ ssize_t libewf_section_ltree_read(
 		 20,
 		 0 );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	memory_free(
 	 ltree_header );
 
@@ -4147,7 +4162,7 @@ ssize_t libewf_section_ltree_read(
 	ltree_data_size = (size_t) ltree_size;
 
 	ltree_data = (uint8_t *) memory_allocate(
-                                  ltree_data_size );
+	                          ltree_data_size );
 
 	if( ltree_data == NULL )
 	{
@@ -4440,7 +4455,8 @@ ssize_t libewf_section_session_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( libewf_checksum_calculate_adler32(
 	     &calculated_checksum,
 	     (uint8_t *) &session_header,
@@ -4642,7 +4658,8 @@ ssize_t libewf_section_session_read(
 			 24,
 			 0 );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		/* Note that EnCase says the first session starts at session 16
 		 * This is either some EnCase specific behavior or the value is used for
 		 * other purposes.
@@ -4686,7 +4703,8 @@ ssize_t libewf_section_session_read(
 				 24,
 				 0 );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			if( start_sector < previous_start_sector )
 			{
 				libcerror_error_set(
@@ -5433,7 +5451,8 @@ ssize_t libewf_section_session_write(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			/* Note that EnCase says the first track starts at sector 16
 			 * This is either some EnCase specific behavior or the value is used for
 			 * other purposes.
@@ -5484,7 +5503,8 @@ ssize_t libewf_section_session_write(
 					libcnotify_printf(
 					 "\n" );
 				}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 				/* Note that EnCase says the first session starts at sector 16
 				 * This is either some EnCase specific behavior or the value is used for
 				 * other purposes.
@@ -5511,11 +5531,11 @@ ssize_t libewf_section_session_write(
 	    || ( track_index < number_of_tracks ) );
 
 	write_count = libbfio_pool_write_buffer(
-		       file_io_pool,
-		       file_io_pool_entry,
-		       (uint8_t *) session_entries,
-		       session_entries_size,
-		       error );
+	               file_io_pool,
+	               file_io_pool_entry,
+	               (uint8_t *) session_entries,
+	               session_entries_size,
+	               error );
 
 	if( write_count != (ssize_t) session_entries_size )
 	{
@@ -5551,11 +5571,11 @@ ssize_t libewf_section_session_write(
 	 calculated_checksum );
 
 	write_count = libbfio_pool_write_buffer(
-		       file_io_pool,
-		       file_io_pool_entry,
-		       calculated_checksum_buffer,
-		       sizeof( uint32_t ),
-		       error );
+	               file_io_pool,
+	               file_io_pool_entry,
+	               calculated_checksum_buffer,
+	               sizeof( uint32_t ),
+	               error );
 
 	if( write_count != (ssize_t) sizeof( uint32_t ) )
 	{
@@ -5674,7 +5694,7 @@ ssize_t libewf_section_table_header_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: table header:\n",
+		 "%s: table header:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) &table_header,
@@ -5731,7 +5751,8 @@ ssize_t libewf_section_table_header_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( libewf_checksum_calculate_adler32(
 	     &calculated_checksum,
 	     (uint8_t *) &table_header,
@@ -5782,7 +5803,8 @@ ssize_t libewf_section_table_header_read(
 			 EWF_MAXIMUM_OFFSETS_IN_TABLE );
 		}
 	}
-#endif
+#endif /* defined( HAVE_VERBOSE_OUTPUT ) */
+
 	return( read_count );
 }
 
@@ -6015,8 +6037,8 @@ ssize_t libewf_section_table_write(
 		write_count = libbfio_pool_write_buffer(
 		               file_io_pool,
 		               file_io_pool_entry,
-	        	       calculated_checksum_buffer,
-	        	       sizeof( uint32_t ),
+		               calculated_checksum_buffer,
+		               sizeof( uint32_t ),
 		               error );
 
 		if( write_count != (ssize_t) sizeof( uint32_t ) )
@@ -6214,7 +6236,7 @@ ssize_t libewf_section_volume_e01_read(
          libcerror_error_t **error )
 {
 	ewf_volume_t *volume         = NULL;
-	static char *function        = "libewf_io_handle_read_volume_e01_section";
+	static char *function        = "libewf_section_volume_e01_read";
 	size64_t section_data_size   = 0;
 	ssize_t read_count           = 0;
 	uint32_t calculated_checksum = 0;
@@ -6306,7 +6328,7 @@ ssize_t libewf_section_volume_e01_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: volume data:\n",
+		 "%s: volume data:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) volume,
@@ -6739,7 +6761,8 @@ ssize_t libewf_section_volume_e01_write(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	volume->media_type = media_values->media_type;
 	volume->media_flags = media_values->media_flags;
 
@@ -6868,7 +6891,7 @@ ssize_t libewf_section_volume_s01_read(
          libcerror_error_t **error )
 {
 	ewf_volume_smart_t *volume   = NULL;
-	static char *function        = "libewf_io_handle_read_volume_s01_section";
+	static char *function        = "libewf_section_volume_s01_read";
 	size64_t section_data_size   = 0;
 	ssize_t read_count           = 0;
 	uint32_t calculated_checksum = 0;
@@ -7047,7 +7070,8 @@ ssize_t libewf_section_volume_s01_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( memory_compare(
 	     (void *) volume->signature,
 	     (void *) "SMART",
@@ -7254,7 +7278,8 @@ ssize_t libewf_section_volume_s01_write(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	volume->unknown1[ 0 ] = 1;
 
 	byte_stream_copy_from_uint32_little_endian(
@@ -7798,7 +7823,7 @@ ssize_t libewf_section_delta_chunk_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: delta chunk header data:\n",
+		 "%s: delta chunk header data:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) &delta_chunk_header,
@@ -7822,17 +7847,17 @@ ssize_t libewf_section_delta_chunk_read(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: chunk\t\t\t\t\t: %" PRIu32 "\n",
+		 "%s: chunk\t\t\t\t\t: %" PRIu32 "\n",
 		 function,
 		 *chunk_index );
 
 		libcnotify_printf(
-	 	 "%s: chunk size\t\t\t\t: %" PRIu32 "\n",
+		 "%s: chunk size\t\t\t\t: %" PRIu32 "\n",
 		 function,
 		 *chunk_size );
 
 		libcnotify_printf(
-	 	 "%s: padding:\n",
+		 "%s: padding:\n",
 		 function );
 		libcnotify_print_data(
 		 delta_chunk_header.padding,
@@ -7840,14 +7865,15 @@ ssize_t libewf_section_delta_chunk_read(
 		 0 );
 
 		libcnotify_printf(
-	 	 "%s: checksum\t\t\t\t: 0x%08" PRIx32 "\n",
+		 "%s: checksum\t\t\t\t: 0x%08" PRIx32 "\n",
 		 function,
 		 stored_checksum );
 
 		libcnotify_printf(
-	 	 "\n" );
+		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( libewf_checksum_calculate_adler32(
 	     &calculated_checksum,
 	     (uint8_t *) &delta_chunk_header,
@@ -8154,7 +8180,8 @@ ssize_t libewf_section_delta_chunk_write(
 		 chunk_size,
 		 calculated_checksum );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	write_count = libbfio_pool_write_buffer(
 	               file_io_pool,
 	               file_io_pool_entry,
@@ -8180,8 +8207,8 @@ ssize_t libewf_section_delta_chunk_write(
 		write_count = libbfio_pool_write_buffer(
 		               file_io_pool,
 		               file_io_pool_entry,
-			       checksum_buffer,
-			       sizeof( uint32_t ),
+		               checksum_buffer,
+		               sizeof( uint32_t ),
 		               error );
 
 		if( write_count != (ssize_t) sizeof( uint32_t ) )

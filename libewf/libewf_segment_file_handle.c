@@ -96,7 +96,12 @@ int libewf_segment_file_handle_initialize(
 		 "%s: unable to clear segment file handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *segment_file_handle );
+
+		*segment_file_handle = NULL;
+
+		return( -1 );
 	}
 	( *segment_file_handle )->segment_file_index = segment_file_index;
 

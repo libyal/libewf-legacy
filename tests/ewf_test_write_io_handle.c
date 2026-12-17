@@ -867,23 +867,32 @@ int main(
 	 "libewf_write_io_handle_initialize_values",
 	 ewf_test_write_io_handle_initialize_values );
 
-	/* TODO: add tests for libewf_write_io_handle_initialize_resume */
+	/* TODO: add tests for libewf_write_io_handle_initialize_resume
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_set_compressed_zero_byte_empty_block */
+	/* TODO: add tests for libewf_write_io_handle_set_compressed_zero_byte_empty_block
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_calculate_chunks_per_segment_file */
+	/* TODO: add tests for libewf_write_io_handle_calculate_chunks_per_segment_file
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_calculate_chunks_per_section */
+	/* TODO: add tests for libewf_write_io_handle_calculate_chunks_per_section
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_test_segment_file_full */
+	/* TODO: add tests for libewf_write_io_handle_test_segment_file_full
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_test_chunks_section_full */
+	/* TODO: add tests for libewf_write_io_handle_test_chunks_section_full
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_create_segment_file */
+	/* TODO: add tests for libewf_write_io_handle_create_segment_file
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_write_new_chunk */
+	/* TODO: add tests for libewf_write_io_handle_write_new_chunk
+	 */
 
-	/* TODO: add tests for libewf_write_io_handle_finalize_write_sections_corrections */
+	/* TODO: add tests for libewf_write_io_handle_finalize_write_sections_corrections
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -894,6 +903,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
+#endif
 }
 

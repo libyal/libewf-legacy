@@ -660,17 +660,23 @@ int main(
 	 "libewf_single_files_free",
 	 ewf_test_single_files_free );
 
-	/* TODO: add tests for libewf_single_files_parse */
+	/* TODO: add tests for libewf_single_files_parse
+	 */
 
-	/* TODO: add tests for libewf_single_files_parse_file_entries */
+	/* TODO: add tests for libewf_single_files_parse_file_entries
+	 */
 
-	/* TODO: add tests for libewf_single_files_parse_record_values */
+	/* TODO: add tests for libewf_single_files_parse_record_values
+	 */
 
-	/* TODO: add tests for libewf_single_files_parse_file_entry */
+	/* TODO: add tests for libewf_single_files_parse_file_entry
+	 */
 
-	/* TODO: add tests for libewf_single_files_parse_file_entry_number_of_sub_entries */
+	/* TODO: add tests for libewf_single_files_parse_file_entry_number_of_sub_entries
+	 */
 
-	/* TODO: add tests for libewf_single_files_parse_file_entry_offset_values */
+	/* TODO: add tests for libewf_single_files_parse_file_entry_offset_values
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -681,6 +687,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
+#endif
 }
 

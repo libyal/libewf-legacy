@@ -275,5 +275,5 @@ int libewf_segment_file_write_sections_correction(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_SEGMENT_FILE_H ) */
 

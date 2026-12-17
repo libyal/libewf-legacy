@@ -53,5 +53,5 @@ struct ewf_hash
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_HASH_H ) */
 

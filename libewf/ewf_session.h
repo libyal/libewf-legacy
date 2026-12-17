@@ -84,5 +84,5 @@ struct ewf_session_entry
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_SESSION_H ) */
 

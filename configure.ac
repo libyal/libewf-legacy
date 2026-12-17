@@ -33,10 +33,10 @@ AC_PROG_CXXCPP
 AX_CXX_COMPILE_STDCXX([11], [noext], [optional])
 
 dnl Check for libtool
-AC_SUBST(LIBTOOL_DEPS)
+AC_SUBST([LIBTOOL_DEPS])
 
 dnl Check for pkg-config
-AC_PATH_PROG(PKGCONFIG,[pkg-config])
+AC_PATH_PROG([PKGCONFIG], [pkg-config])
 
 dnl Support of internationalization (i18n)
 AM_GNU_GETTEXT([external])

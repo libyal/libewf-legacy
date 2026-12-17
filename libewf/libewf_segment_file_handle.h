@@ -58,5 +58,5 @@ int libewf_segment_file_handle_clone(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_SEGMENT_FILE_HANDLE_H ) */
 

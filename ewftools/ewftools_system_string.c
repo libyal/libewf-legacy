@@ -234,7 +234,8 @@ int ewftools_string_size_to_utf8_string(
 			return( -1 );
 		}
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -366,7 +367,8 @@ int ewftools_string_copy_to_utf8_string(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 

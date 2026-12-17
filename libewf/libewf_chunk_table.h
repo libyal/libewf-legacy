@@ -140,5 +140,5 @@ int libewf_chunk_table_fill_offsets(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_CHUNK_TABLE_H ) */
 

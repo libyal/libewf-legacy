@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #include <common.h>
@@ -111,7 +111,12 @@ int libmfdata_segment_initialize(
 		 "%s: unable to clear segment.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_segment );
+
+		internal_segment = NULL;
+
+		return( -1 );
 	}
 	internal_segment->segment_table      = segment_table;
 	internal_segment->segment_index      = segment_index;
@@ -223,7 +228,7 @@ int libmfdata_segment_set_range(
      libcerror_error_t **error )
 {
 	libmfdata_internal_segment_t *internal_segment = NULL;
-	static char *function                          = "libmfdata_segment_set_offset";
+	static char *function                          = "libmfdata_segment_set_range";
 
 	if( segment == NULL )
 	{

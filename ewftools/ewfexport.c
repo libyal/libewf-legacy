@@ -94,28 +94,28 @@ void usage_fprint(
 	if( result == 1 )
 	{
 		result = byte_size_string_create(
-			  minimum_segment_file_size_string,
-			  16,
-			  EWFCOMMON_MINIMUM_SEGMENT_FILE_SIZE,
-			  BYTE_SIZE_STRING_UNIT_MEBIBYTE,
+		          minimum_segment_file_size_string,
+		          16,
+		          EWFCOMMON_MINIMUM_SEGMENT_FILE_SIZE,
+		          BYTE_SIZE_STRING_UNIT_MEBIBYTE,
 		          NULL );
 	}
 	if( result == 1 )
 	{
 		result = byte_size_string_create(
-			  maximum_32bit_segment_file_size_string,
-			  16,
-			  EWFCOMMON_MAXIMUM_SEGMENT_FILE_SIZE_32BIT,
-			  BYTE_SIZE_STRING_UNIT_MEBIBYTE,
+		          maximum_32bit_segment_file_size_string,
+		          16,
+		          EWFCOMMON_MAXIMUM_SEGMENT_FILE_SIZE_32BIT,
+		          BYTE_SIZE_STRING_UNIT_MEBIBYTE,
 		          NULL );
 	}
 	if( result == 1 )
 	{
 		result = byte_size_string_create(
-			  maximum_64bit_segment_file_size_string,
-			  16,
-			  EWFCOMMON_MAXIMUM_SEGMENT_FILE_SIZE_64BIT,
-			  BYTE_SIZE_STRING_UNIT_MEBIBYTE,
+		          maximum_64bit_segment_file_size_string,
+		          16,
+		          EWFCOMMON_MAXIMUM_SEGMENT_FILE_SIZE_64BIT,
+		          BYTE_SIZE_STRING_UNIT_MEBIBYTE,
 		          NULL );
 	}
 	fprintf( stream, "Use ewfexport to export data from the EWF format (Expert Witness Compression\n"
@@ -198,7 +198,7 @@ void ewfexport_signal_handler(
       ewftools_signal_t signal EWFTOOLS_ATTRIBUTE_UNUSED )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "ewfexport_signal_handler";
+	static char *function    = "ewfexport_signal_handler";
 
 	EWFTOOLS_UNREFERENCED_PARAMETER( signal )
 
@@ -251,10 +251,10 @@ int main( int argc, char * const argv[] )
 
 	system_character_t * const *argv_filenames         = NULL;
 
-	libcerror_error_t *error                                      = NULL;
+	libcerror_error_t *error                           = NULL;
 
 #if !defined( HAVE_GLOB_H )
-	ewftools_glob_t *glob                                         = NULL;
+	ewftools_glob_t *glob                              = NULL;
 #endif
 
 	system_character_t *acquiry_software_version       = NULL;
@@ -272,18 +272,18 @@ int main( int argc, char * const argv[] )
 	system_character_t *program                        = _SYSTEM_STRING( "ewfexport" );
 	system_character_t *request_string                 = NULL;
 
-	log_handle_t *log_handle                                      = NULL;
+	log_handle_t *log_handle                           = NULL;
 
 	system_integer_t option                            = 0;
-	uint8_t calculate_md5                                         = 1;
-	uint8_t print_status_information                              = 1;
-	uint8_t swap_byte_pairs                                       = 0;
-	uint8_t use_chunk_data_functions                              = 0;
-	uint8_t verbose                                               = 0;
-	uint8_t zero_chunk_on_error                                   = 0;
-	int interactive_mode                                          = 1;
-	int number_of_filenames                                       = 0;
-	int result                                                    = 1;
+	uint8_t calculate_md5                              = 1;
+	uint8_t print_status_information                   = 1;
+	uint8_t swap_byte_pairs                            = 0;
+	uint8_t use_chunk_data_functions                   = 0;
+	uint8_t verbose                                    = 0;
+	uint8_t zero_chunk_on_error                        = 0;
+	int interactive_mode                               = 1;
+	int number_of_filenames                            = 0;
+	int result                                         = 1;
 
 #if defined( __MINGW32__ ) && defined( HAVE_MINGW_BINMODE )
 	_setmode( _fileno( stdout ), _O_BINARY );
@@ -297,7 +297,7 @@ int main( int argc, char * const argv[] )
 	 1 );
 
 	if( libclocale_initialize(
-             "ewftools",
+	     "ewftools",
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -343,7 +343,8 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( WINAPI ) && !defined( __CYGWIN__ ) */
+
 	while( ( option = ewftools_getopt(
 	                   argc,
 	                   argv,
@@ -541,7 +542,7 @@ int main( int argc, char * const argv[] )
 #else
 	argv_filenames      = &( argv[ optind ] );
 	number_of_filenames = argc - optind;
-#endif
+#endif /* !defined( HAVE_GLOB_H ) */
 
 	if( export_handle_initialize(
 	     &ewfexport_export_handle,
@@ -560,8 +561,8 @@ int main( int argc, char * const argv[] )
 #endif
 #if defined( HAVE_GETRLIMIT )
 	if( getrlimit(
-            RLIMIT_NOFILE,
-            &limit_data ) != 0 )
+	     RLIMIT_NOFILE,
+	     &limit_data ) != 0 )
 	{
 		fprintf(
 		 stderr,
@@ -586,7 +587,8 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( HAVE_GETRLIMIT ) */
+
 	if( ewftools_signal_attach(
 	     ewfexport_signal_handler,
 	     &error ) != 1 )
@@ -633,9 +635,9 @@ int main( int argc, char * const argv[] )
 	if( option_header_codepage != NULL )
 	{
 		result = export_handle_set_header_codepage(
-			  ewfexport_export_handle,
+		          ewfexport_export_handle,
 		          option_header_codepage,
-			  &error );
+		          &error );
 
 		if( result == -1 )
 		{
@@ -689,9 +691,9 @@ int main( int argc, char * const argv[] )
 	if( option_format != NULL )
 	{
 		result = export_handle_set_output_format(
-			  ewfexport_export_handle,
-			  option_format,
-			  &error );
+		          ewfexport_export_handle,
+		          option_format,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -711,9 +713,9 @@ int main( int argc, char * const argv[] )
 	if( option_compression_values != NULL )
 	{
 		result = export_handle_set_compression_values(
-			  ewfexport_export_handle,
-			  option_compression_values,
-			  &error );
+		          ewfexport_export_handle,
+		          option_compression_values,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -733,9 +735,9 @@ int main( int argc, char * const argv[] )
 	if( option_sectors_per_chunk != NULL )
 	{
 		result = export_handle_set_sectors_per_chunk(
-			  ewfexport_export_handle,
-			  option_sectors_per_chunk,
-			  &error );
+		          ewfexport_export_handle,
+		          option_sectors_per_chunk,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -756,9 +758,9 @@ int main( int argc, char * const argv[] )
 	if( option_maximum_segment_size != NULL )
 	{
 		result = export_handle_set_maximum_segment_size(
-			  ewfexport_export_handle,
-			  option_maximum_segment_size,
-			  &error );
+		          ewfexport_export_handle,
+		          option_maximum_segment_size,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -779,9 +781,9 @@ int main( int argc, char * const argv[] )
 	if( option_offset != NULL )
 	{
 		result = export_handle_set_export_offset(
-			  ewfexport_export_handle,
-			  option_offset,
-			  &error );
+		          ewfexport_export_handle,
+		          option_offset,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -804,9 +806,9 @@ int main( int argc, char * const argv[] )
 	if( option_size != NULL )
 	{
 		result = export_handle_set_export_size(
-			  ewfexport_export_handle,
-			  option_size,
-			  &error );
+		          ewfexport_export_handle,
+		          option_size,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -829,9 +831,9 @@ int main( int argc, char * const argv[] )
 	if( option_process_buffer_size != NULL )
 	{
 		result = export_handle_set_process_buffer_size(
-			  ewfexport_export_handle,
-			  option_process_buffer_size,
-			  &error );
+		          ewfexport_export_handle,
+		          option_process_buffer_size,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -851,9 +853,9 @@ int main( int argc, char * const argv[] )
 	if( option_additional_digest_types != NULL )
 	{
 		result = export_handle_set_additional_digest_types(
-			  ewfexport_export_handle,
-			  option_additional_digest_types,
-			  &error );
+		          ewfexport_export_handle,
+		          option_additional_digest_types,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -894,9 +896,9 @@ int main( int argc, char * const argv[] )
 		if( option_format == NULL )
 		{
 			result = export_handle_prompt_for_output_format(
-				  ewfexport_export_handle,
+			          ewfexport_export_handle,
 			          _SYSTEM_STRING( "Export to format" ),
-				  &error );
+			          &error );
 
 			if( result == -1 )
 			{
@@ -927,11 +929,11 @@ int main( int argc, char * const argv[] )
 			do
 			{
 				result = export_handle_prompt_for_string(
-					  ewfexport_export_handle,
-					  request_string,
-					  &( ewfexport_export_handle->target_path ),
-					  &( ewfexport_export_handle->target_path_size ),
-					  &error );
+				          ewfexport_export_handle,
+				          request_string,
+				          &( ewfexport_export_handle->target_path ),
+				          &( ewfexport_export_handle->target_path_size ),
+				          &error );
 
 				if( result == -1 )
 				{
@@ -955,9 +957,9 @@ int main( int argc, char * const argv[] )
 			if( option_compression_values == NULL )
 			{
 				result = export_handle_prompt_for_compression_method(
-					  ewfexport_export_handle,
+				          ewfexport_export_handle,
 				          _SYSTEM_STRING( "Compression method" ),
-					  &error );
+				          &error );
 
 				if( result == -1 )
 				{
@@ -968,9 +970,9 @@ int main( int argc, char * const argv[] )
 					goto on_error;
 				}
 				result = export_handle_prompt_for_compression_level(
-					  ewfexport_export_handle,
+				          ewfexport_export_handle,
 				          _SYSTEM_STRING( "Compression level" ),
-					  &error );
+				          &error );
 
 				if( result == -1 )
 				{
@@ -984,9 +986,9 @@ int main( int argc, char * const argv[] )
 			if( option_maximum_segment_size == NULL )
 			{
 				result = export_handle_prompt_for_maximum_segment_size(
-					  ewfexport_export_handle,
+				          ewfexport_export_handle,
 				          _SYSTEM_STRING( "Evidence segment file size in bytes" ),
-					  &error );
+				          &error );
 
 				if( result == -1 )
 				{
@@ -1013,9 +1015,9 @@ int main( int argc, char * const argv[] )
 			if( option_sectors_per_chunk == NULL )
 			{
 				result = export_handle_prompt_for_sectors_per_chunk(
-					  ewfexport_export_handle,
+				          ewfexport_export_handle,
 				          _SYSTEM_STRING( "The number of sectors to read at once" ),
-					  &error );
+				          &error );
 
 				if( result == -1 )
 				{
@@ -1033,14 +1035,15 @@ int main( int argc, char * const argv[] )
 			 && ( ( ewfexport_export_handle->target_path )[ 0 ] == (system_character_t) '-' )
 			 && ( ( ewfexport_export_handle->target_path )[ 1 ] == 0 ) )
 			{
-				/* No need for segment files when exporting to stdout */
+				/* No need for segment files when exporting to stdout
+				 */
 			}
 			else if( option_maximum_segment_size == NULL )
 			{
 				result = export_handle_prompt_for_maximum_segment_size(
-					  ewfexport_export_handle,
+				          ewfexport_export_handle,
 				          _SYSTEM_STRING( "Evidence segment file size in bytes (0 is unlimited)" ),
-					  &error );
+				          &error );
 
 				if( result == -1 )
 				{
@@ -1068,9 +1071,9 @@ int main( int argc, char * const argv[] )
 			if( option_offset == NULL )
 			{
 				result = export_handle_prompt_for_export_offset(
-					  ewfexport_export_handle,
+				          ewfexport_export_handle,
 				          _SYSTEM_STRING( "Start export at offset" ),
-					  &error );
+				          &error );
 
 				if( result == -1 )
 				{
@@ -1088,9 +1091,9 @@ int main( int argc, char * const argv[] )
 			if( option_size == NULL )
 			{
 				result = export_handle_prompt_for_export_size(
-					  ewfexport_export_handle,
+				          ewfexport_export_handle,
 				          _SYSTEM_STRING( "Number of bytes to export" ),
-					  &error );
+				          &error );
 
 				if( result == -1 )
 				{

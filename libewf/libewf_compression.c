@@ -152,11 +152,11 @@ int libewf_compress_data(
 	zlib_compressed_data_size = (uLongf) *compressed_data_size;
 
 	result = compress2(
-		  (Bytef *) compressed_data,
-		  &zlib_compressed_data_size,
-		  (Bytef *) uncompressed_data,
-		  (uLong) uncompressed_data_size,
-		  zlib_compression_level );
+	          (Bytef *) compressed_data,
+	          &zlib_compressed_data_size,
+	          (Bytef *) uncompressed_data,
+	          (uLong) uncompressed_data_size,
+	          zlib_compression_level );
 
 	if( result == Z_OK )
 	{
@@ -315,10 +315,10 @@ int libewf_decompress_data(
 	zlib_uncompressed_data_size = (uLongf) *uncompressed_data_size;
 
 	result = uncompress(
-		  (Bytef *) uncompressed_data,
-		  &zlib_uncompressed_data_size,
-		  (Bytef *) compressed_data,
-		  (uLong) compressed_data_size );
+	          (Bytef *) uncompressed_data,
+	          &zlib_uncompressed_data_size,
+	          (Bytef *) compressed_data,
+	          (uLong) compressed_data_size );
 
 	if( result == Z_OK )
 	{
@@ -346,7 +346,7 @@ int libewf_decompress_data(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-			"%s: unable to read compressed data: target buffer too small.\n",
+			 "%s: unable to read compressed data: target buffer too small.\n",
 			 function );
 		}
 #endif
@@ -385,11 +385,11 @@ int libewf_decompress_data(
 	}
 #else
 	result = libewf_deflate_decompress_zlib(
-		  compressed_data,
-		  compressed_data_size,
-		  uncompressed_data,
-		  uncompressed_data_size,
-		  error );
+	          compressed_data,
+	          compressed_data_size,
+	          uncompressed_data,
+	          uncompressed_data_size,
+	          error );
 
 	if( result == -1 )
 	{

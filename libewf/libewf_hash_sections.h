@@ -87,5 +87,5 @@ int libewf_hash_sections_clone(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_HASH_SECTIONS_H ) */
 

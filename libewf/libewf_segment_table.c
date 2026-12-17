@@ -94,7 +94,12 @@ int libewf_segment_table_initialize(
 		 "%s: unable to clear segment table.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *segment_table );
+
+		*segment_table = NULL;
+
+		return( -1 );
 	}
 	if( libcdata_array_initialize(
 	     &( ( *segment_table )->segment_files_array ),
@@ -249,7 +254,7 @@ int libewf_segment_table_clone(
 	if( source_segment_table->basename != NULL )
 	{
 		( *destination_segment_table )->basename = system_string_allocate(
-					                    source_segment_table->basename_size );
+		                                            source_segment_table->basename_size );
 
 		if( ( *destination_segment_table )->basename == NULL )
 		{
@@ -690,7 +695,8 @@ int libewf_segment_table_set_basename(
 	}
 #else
 	segment_table->basename_size = basename_length + 1;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	segment_table->basename = system_string_allocate(
 	                           segment_table->basename_size );
 
@@ -888,6 +894,7 @@ int libewf_segment_table_get_basename_size_wide(
 		return( -1 );
 	}
 #endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -986,6 +993,7 @@ int libewf_segment_table_get_basename_wide(
 		return( -1 );
 	}
 #endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	if( basename_size < wide_basename_size )
 	{
 		libcerror_error_set(
@@ -1068,6 +1076,7 @@ int libewf_segment_table_get_basename_wide(
 		return( -1 );
 	}
 #endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -1169,6 +1178,7 @@ int libewf_segment_table_set_basename_wide(
 		return( -1 );
 	}
 #endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	segment_table->basename = system_string_allocate(
 	                           segment_table->basename_size );
 
@@ -1266,6 +1276,7 @@ int libewf_segment_table_set_basename_wide(
 		return( -1 );
 	}
 #endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */

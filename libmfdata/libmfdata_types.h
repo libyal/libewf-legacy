@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #if !defined( _LIBMFDATA_INTERNAL_TYPES_H )
@@ -51,7 +51,7 @@ typedef intptr_t libmfdata_segment_table_t;
 
 #endif
 
-#endif
+#endif /* defined( HAVE_LOCAL_LIBMFDATA ) */
 
-#endif
+#endif /* !defined( _LIBMFDATA_INTERNAL_TYPES_H ) */
 

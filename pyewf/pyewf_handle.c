@@ -60,7 +60,8 @@ PyMethodDef pyewf_handle_object_methods[] = {
 	  "\n"
 	  "Signals the handle to abort the current activity." },
 
-	/* Functions to access the media data */
+	/* Functions to access the media data
+	 */
 
 	{ "open",
 	  (PyCFunction) pyewf_handle_open,
@@ -126,7 +127,8 @@ PyMethodDef pyewf_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves the current offset within the media data." },
 
-	/* Some Pythonesque aliases */
+	/* Some Pythonesque aliases
+	 */
 
 	{ "read",
 	  (PyCFunction) pyewf_handle_read_buffer,
@@ -156,7 +158,8 @@ PyMethodDef pyewf_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves the current offset within the media data." },
 
-	/* Functions to access the metadata */
+	/* Functions to access the metadata
+	 */
 
 	{ "get_media_size",
 	  (PyCFunction) pyewf_handle_get_media_size,
@@ -208,7 +211,8 @@ PyMethodDef pyewf_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves all hash values." },
 
-	/* Functions to access the (single) file entries */
+	/* Functions to access the (single) file entries
+	 */
 
 	{ "get_root_file_entry",
 	  (PyCFunction) pyewf_handle_get_root_file_entry,
@@ -242,95 +246,140 @@ PyGetSetDef pyewf_handle_object_get_set_definitions[] = {
 PyTypeObject pyewf_handle_type_object = {
 	PyVarObject_HEAD_INIT( NULL, 0 )
 
-	/* tp_name */
+	/* tp_name
+	 */
 	"pyewf.handle",
-	/* tp_basicsize */
+	/* tp_basicsize
+	 */
 	sizeof( pyewf_handle_t ),
-	/* tp_itemsize */
+	/* tp_itemsize
+	 */
 	0,
-	/* tp_dealloc */
+	/* tp_dealloc
+	 */
 	(destructor) pyewf_handle_free,
-	/* tp_print */
+	/* tp_print
+	 */
 	0,
-	/* tp_getattr */
+	/* tp_getattr
+	 */
 	0,
-	/* tp_setattr */
+	/* tp_setattr
+	 */
 	0,
-	/* tp_compare */
+	/* tp_compare
+	 */
 	0,
-	/* tp_repr */
+	/* tp_repr
+	 */
 	0,
-	/* tp_as_number */
+	/* tp_as_number
+	 */
 	0,
-	/* tp_as_sequence */
+	/* tp_as_sequence
+	 */
 	0,
-	/* tp_as_mapping */
+	/* tp_as_mapping
+	 */
 	0,
-	/* tp_hash */
+	/* tp_hash
+	 */
 	0,
-	/* tp_call */
+	/* tp_call
+	 */
 	0,
-	/* tp_str */
+	/* tp_str
+	 */
 	0,
-	/* tp_getattro */
+	/* tp_getattro
+	 */
 	0,
-	/* tp_setattro */
+	/* tp_setattro
+	 */
 	0,
-	/* tp_as_buffer */
+	/* tp_as_buffer
+	 */
 	0,
-        /* tp_flags */
+        /* tp_flags
+         */
 	Py_TPFLAGS_DEFAULT,
-	/* tp_doc */
+	/* tp_doc
+	 */
 	"pyewf handle object (wraps libewf_handle_t)",
-	/* tp_traverse */
+	/* tp_traverse
+	 */
 	0,
-	/* tp_clear */
+	/* tp_clear
+	 */
 	0,
-	/* tp_richcompare */
+	/* tp_richcompare
+	 */
 	0,
-	/* tp_weaklistoffset */
+	/* tp_weaklistoffset
+	 */
 	0,
-	/* tp_iter */
+	/* tp_iter
+	 */
 	0,
-	/* tp_iternext */
+	/* tp_iternext
+	 */
 	0,
-	/* tp_methods */
+	/* tp_methods
+	 */
 	pyewf_handle_object_methods,
-	/* tp_members */
+	/* tp_members
+	 */
 	0,
-	/* tp_getset */
+	/* tp_getset
+	 */
 	pyewf_handle_object_get_set_definitions,
-	/* tp_base */
+	/* tp_base
+	 */
 	0,
-	/* tp_dict */
+	/* tp_dict
+	 */
 	0,
-	/* tp_descr_get */
+	/* tp_descr_get
+	 */
 	0,
-	/* tp_descr_set */
+	/* tp_descr_set
+	 */
 	0,
-	/* tp_dictoffset */
+	/* tp_dictoffset
+	 */
 	0,
-	/* tp_init */
+	/* tp_init
+	 */
 	(initproc) pyewf_handle_init,
-	/* tp_alloc */
+	/* tp_alloc
+	 */
 	0,
-	/* tp_new */
+	/* tp_new
+	 */
 	0,
-	/* tp_free */
+	/* tp_free
+	 */
 	0,
-	/* tp_is_gc */
+	/* tp_is_gc
+	 */
 	0,
-	/* tp_bases */
+	/* tp_bases
+	 */
 	NULL,
-	/* tp_mro */
+	/* tp_mro
+	 */
 	NULL,
-	/* tp_cache */
+	/* tp_cache
+	 */
 	NULL,
-	/* tp_subclasses */
+	/* tp_subclasses
+	 */
 	NULL,
-	/* tp_weaklist */
+	/* tp_weaklist
+	 */
 	NULL,
-	/* tp_del */
+	/* tp_del
+	 */
 	0
 };
 
@@ -648,11 +697,11 @@ PyObject *pyewf_handle_open(
 	}
 	if( PyArg_ParseTupleAndKeywords(
 	     arguments,
-	      keywords,
-	      "O|s",
-	      keyword_list,
-	      &sequence_object,
-	      &mode ) == 0 )
+	     keywords,
+	     "O|s",
+	     keyword_list,
+	     &sequence_object,
+	     &mode ) == 0 )
 	{
 		return( NULL );
 	}
@@ -780,8 +829,8 @@ PyObject *pyewf_handle_open(
 		PyErr_Clear();
 
 		result = PyObject_IsInstance(
-			  string_object,
-			  (PyObject *) &PyUnicode_Type );
+		          string_object,
+		          (PyObject *) &PyUnicode_Type );
 
 		if( result == -1 )
 		{
@@ -799,12 +848,12 @@ PyObject *pyewf_handle_open(
 
 #if PY_MAJOR_VERSION >= 3
 			result = PyObject_IsInstance(
-				  string_object,
-				  (PyObject *) &PyBytes_Type );
+			          string_object,
+			          (PyObject *) &PyBytes_Type );
 #else
 			result = PyObject_IsInstance(
-				  string_object,
-				  (PyObject *) &PyString_Type );
+			          string_object,
+			          (PyObject *) &PyString_Type );
 #endif
 			if( result == -1 )
 			{
@@ -867,10 +916,10 @@ PyObject *pyewf_handle_open(
 			                      string_object );
 #endif
 			filename_string_object = PyUnicode_Decode(
-						  narrow_string,
-						  narrow_string_size,
-						  PyUnicode_GetDefaultEncoding(),
-						  NULL );
+			                          narrow_string,
+			                          narrow_string_size,
+			                          PyUnicode_GetDefaultEncoding(),
+			                          NULL );
 
 			if( filename_string_object == NULL )
 			{
@@ -983,7 +1032,8 @@ PyObject *pyewf_handle_open(
 
 			utf8_string_object = NULL;
 		}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 		/* The string object was reference by PySequence_GetItem
 		 */
 		Py_DecRef(
@@ -1064,10 +1114,12 @@ on_error:
 	}
 	if( filenames != NULL )
 	{
-		for( ; filename_index > 0; filename_index-- )
+		while( filename_index > 0 )
 		{
 			PyMem_Free(
 			 filenames[ filename_index - 1 ] );
+
+			filename_index--;
 		}
 		PyMem_Free(
 		 filenames );
@@ -1141,8 +1193,8 @@ PyObject *pyewf_handle_open_file_objects(
 
 	result = libewf_handle_open_file_io_pool(
 	          pyewf_handle->handle,
-                  pyewf_handle->file_io_pool,
-                  LIBEWF_OPEN_READ,
+	          pyewf_handle->file_io_pool,
+	          LIBEWF_OPEN_READ,
 	          &error );
 
 	Py_END_ALLOW_THREADS
@@ -1717,7 +1769,7 @@ PyObject *pyewf_handle_seek_offset(
 
 	Py_END_ALLOW_THREADS
 
- 	if( offset == -1 )
+	if( offset == -1 )
 	{
 		pyewf_error_raise(
 		 error,

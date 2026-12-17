@@ -110,7 +110,12 @@ int libewf_chunk_table_initialize(
 		 "%s: unable to clear chunk table.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *chunk_table );
+
+		*chunk_table = NULL;
+
+		return( -1 );
 	}
 	( *chunk_table )->io_handle = io_handle;
 
@@ -364,12 +369,12 @@ int libewf_chunk_table_read_chunk(
 		goto on_error;
 	}
 	read_count = libbfio_pool_read_buffer_at_offset(
-		      file_io_pool,
-		      file_io_pool_entry,
-		      chunk_data->data,
-		      (size_t) element_data_size,
-		      element_data_offset,
-		      error );
+	              file_io_pool,
+	              file_io_pool_entry,
+	              chunk_data->data,
+	              (size_t) element_data_size,
+	              element_data_offset,
+	              error );
 
 	if( read_count != (ssize_t) element_data_size )
 	{
@@ -500,11 +505,11 @@ int libewf_chunk_table_read_offsets(
 		goto on_error;
 	}
 	read_count = libewf_section_start_read(
-		      section,
-		      file_io_pool,
-		      file_io_pool_entry,
-		      element_group_offset,
-		      error );
+	              section,
+	              file_io_pool,
+	              file_io_pool_entry,
+	              element_group_offset,
+	              error );
 
 	if( read_count == -1 )
 	{
@@ -602,11 +607,11 @@ int libewf_chunk_table_read_offsets(
 		goto on_error;
 	}
 	read_count = libbfio_pool_read_buffer(
-		      file_io_pool,
-		      file_io_pool_entry,
-		      table_offsets_data,
-		      table_offsets_data_size,
-		      error );
+	              file_io_pool,
+	              file_io_pool_entry,
+	              table_offsets_data,
+	              table_offsets_data_size,
+	              error );
 
 	if( read_count != (ssize_t) table_offsets_data_size )
 	{
@@ -625,7 +630,7 @@ int libewf_chunk_table_read_offsets(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: table offsets data:\n",
+		 "%s: table offsets data:\n",
 		 function );
 		libcnotify_print_data(
 		 table_offsets_data,
@@ -649,11 +654,11 @@ int libewf_chunk_table_read_offsets(
 			goto on_error;
 		}
 		read_count = libbfio_pool_read_buffer(
-			      file_io_pool,
-			      file_io_pool_entry,
-			      table_offsets_checksum,
-			      sizeof( uint32_t ),
-			      error );
+		              file_io_pool,
+		              file_io_pool_entry,
+		              table_offsets_checksum,
+		              sizeof( uint32_t ),
+		              error );
 
 		if( read_count != (ssize_t) sizeof( uint32_t ) )
 		{
@@ -677,12 +682,12 @@ int libewf_chunk_table_read_offsets(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-	 		 "%s: table offsets checksum\t\t\t: 0x%" PRIx32 "\n",
+			 "%s: table offsets checksum\t\t\t: 0x%" PRIx32 "\n",
 			 function,
 			 table_offsets_checksum );
 
 			libcnotify_printf(
-	 		 "\n" );
+			 "\n" );
 		}
 #endif
 		if( libewf_checksum_calculate_adler32(
@@ -806,7 +811,7 @@ int libewf_chunk_table_read_offsets(
 				goto on_error;
 			}
 			libcnotify_printf(
-		 	 "%s: trailing data:\n",
+			 "%s: trailing data:\n",
 			 function );
 
 			trailing_data = (uint8_t *) memory_allocate(
@@ -824,11 +829,11 @@ int libewf_chunk_table_read_offsets(
 				goto on_error;
 			}
 			read_count = libbfio_pool_read_buffer(
-				      file_io_pool,
-				      file_io_pool_entry,
-				      trailing_data,
-				      (size_t) element_group_size,
-				      error );
+			              file_io_pool,
+			              file_io_pool_entry,
+			              trailing_data,
+			              (size_t) element_group_size,
+			              error );
 
 			if( read_count != (ssize_t) element_group_size )
 			{
@@ -842,7 +847,7 @@ int libewf_chunk_table_read_offsets(
 				goto on_error;
 			}
 			libcnotify_printf(
-		 	 "%s: trailing data:\n",
+			 "%s: trailing data:\n",
 			 function );
 			libcnotify_print_data(
 			 trailing_data,
@@ -856,12 +861,13 @@ int libewf_chunk_table_read_offsets(
 
 #elif defined( HAVE_VERBOSE_OUTPUT )
 			libcnotify_printf(
-		 	 "%s: trailing data after table section offsets.\n",
+			 "%s: trailing data after table section offsets.\n",
 			 function );
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 		}
 	}
-#endif
+#endif /* defined( HAVE_VERBOSE_OUTPUT ) || defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( table_offsets_corrupted != 0 )
 	{
 		return( 0 );
@@ -1102,7 +1108,8 @@ int libewf_chunk_table_fill(
 			 chunk_size,
 			 remarks );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		result = libmfdata_list_is_group(
 		          chunk_table_list,
 		          chunk_index,
@@ -1175,7 +1182,8 @@ int libewf_chunk_table_fill(
 
 				return( -1 );
 			}
-			/* No need to overwrite the data range of a delta chunk */
+			/* No need to overwrite the data range of a delta chunk
+			 */
 		}
 		/* This is to compensate for the crappy > 2 GiB segment file solution in EnCase 6.7
 		 */
@@ -1321,11 +1329,12 @@ int libewf_chunk_table_fill(
 		 last_chunk_size,
 		 remarks );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	result = libmfdata_list_is_group(
-		  chunk_table_list,
-		  chunk_index,
-		  error );
+	          chunk_table_list,
+	          chunk_index,
+	          error );
 
 	if( result == -1 )
 	{
@@ -1394,7 +1403,8 @@ int libewf_chunk_table_fill(
 
 			return( -1 );
 		}
-		/* No need to overwrite the data range of a delta chunk */
+		/* No need to overwrite the data range of a delta chunk
+		 */
 	}
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )
@@ -1620,7 +1630,8 @@ int libewf_chunk_table_correct(
 			 chunk_size,
 			 remarks );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		result = libmfdata_list_is_group(
 		          chunk_table_list,
 		          chunk_index,
@@ -1916,11 +1927,12 @@ int libewf_chunk_table_correct(
 		 last_chunk_size,
 		 remarks );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	result = libmfdata_list_is_group(
-		  chunk_table_list,
-		  chunk_index,
-		  error );
+	          chunk_table_list,
+	          chunk_index,
+	          error );
 
 	if( result == -1 )
 	{

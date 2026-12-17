@@ -7,6 +7,7 @@ MSVSCPP_FILES = \
 	ewf_test_compression/ewf_test_compression.vcproj \
 	ewf_test_date_time/ewf_test_date_time.vcproj \
 	ewf_test_date_time_values/ewf_test_date_time_values.vcproj \
+	ewf_test_debug/ewf_test_debug.vcproj \
 	ewf_test_deflate/ewf_test_deflate.vcproj \
 	ewf_test_empty_block/ewf_test_empty_block.vcproj \
 	ewf_test_error/ewf_test_error.vcproj \
@@ -16,17 +17,26 @@ MSVSCPP_FILES = \
 	ewf_test_handle/ewf_test_handle.vcproj \
 	ewf_test_hash_sections/ewf_test_hash_sections.vcproj \
 	ewf_test_hash_values/ewf_test_hash_values.vcproj \
+	ewf_test_header_sections/ewf_test_header_sections.vcproj \
+	ewf_test_header_values/ewf_test_header_values.vcproj \
 	ewf_test_huffman_tree/ewf_test_huffman_tree.vcproj \
 	ewf_test_io_handle/ewf_test_io_handle.vcproj \
+	ewf_test_legacy/ewf_test_legacy.vcproj \
 	ewf_test_media_values/ewf_test_media_values.vcproj \
+	ewf_test_metadata/ewf_test_metadata.vcproj \
 	ewf_test_notify/ewf_test_notify.vcproj \
 	ewf_test_read/ewf_test_read.vcproj \
 	ewf_test_read_io_handle/ewf_test_read_io_handle.vcproj \
 	ewf_test_read_write/ewf_test_read_write.vcproj \
 	ewf_test_read_write_delta/ewf_test_read_write_delta.vcproj \
+	ewf_test_section/ewf_test_section.vcproj \
 	ewf_test_sector_range/ewf_test_sector_range.vcproj \
 	ewf_test_seek/ewf_test_seek.vcproj \
+	ewf_test_segment_file/ewf_test_segment_file.vcproj \
+	ewf_test_segment_file_handle/ewf_test_segment_file_handle.vcproj \
 	ewf_test_segment_table/ewf_test_segment_table.vcproj \
+	ewf_test_single_file_entry/ewf_test_single_file_entry.vcproj \
+	ewf_test_single_file_tree/ewf_test_single_file_tree.vcproj \
 	ewf_test_single_files/ewf_test_single_files.vcproj \
 	ewf_test_support/ewf_test_support.vcproj \
 	ewf_test_truncate/ewf_test_truncate.vcproj \

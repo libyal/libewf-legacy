@@ -88,7 +88,8 @@ PyMethodDef pyewf_module_methods[] = {
           "Opens file(s) from a sequence (list) of all the segment filenames.\n"
           "Use pyewf.glob() to determine the segment filenames from first (E01)." },
 
-/* TODO: open file-like object using pool - list of file objects */
+/* TODO: open file-like object using pool - list of file objects
+ */
 
 	/* Sentinel */
 	{ NULL, NULL, 0, NULL }
@@ -427,21 +428,29 @@ on_error:
 PyModuleDef pyewf_module_definition = {
 	PyModuleDef_HEAD_INIT,
 
-	/* m_name */
+	/* m_name
+	 */
 	"pyewf",
-	/* m_doc */
+	/* m_doc
+	 */
 	"Python libewf module (pyewf).",
-	/* m_size */
+	/* m_size
+	 */
 	-1,
-	/* m_methods */
+	/* m_methods
+	 */
 	pyewf_module_methods,
-	/* m_reload */
+	/* m_reload
+	 */
 	NULL,
-	/* m_traverse */
+	/* m_traverse
+	 */
 	NULL,
-	/* m_clear */
+	/* m_clear
+	 */
 	NULL,
-	/* m_free */
+	/* m_free
+	 */
 	NULL,
 };
 
@@ -524,8 +533,8 @@ PyMODINIT_FUNC initpyewf(
 
 	PyModule_AddObject(
 	 module,
-	"file_entry",
-	(PyObject *) file_entry_type_object );
+	 "file_entry",
+	 (PyObject *) file_entry_type_object );
 
 	/* Setup the file entries type object
 	 */
@@ -543,8 +552,8 @@ PyMODINIT_FUNC initpyewf(
 
 	PyModule_AddObject(
 	 module,
-	"file_entries",
-	(PyObject *) file_entries_type_object );
+	 "file_entries",
+	 (PyObject *) file_entries_type_object );
 
 #if PY_MAJOR_VERSION >= 3
 	return( module );

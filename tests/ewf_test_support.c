@@ -520,6 +520,12 @@ int ewf_test_check_file_signature_file_io_handle(
      const system_character_t *source )
 {
 	uint8_t empty_block[ 8192 ];
+	uint8_t evf_signature[ 16 ] = {
+		0x45, 0x56, 0x46, 0x09, 0x0d, 0x0a, 0xff, 0x00,
+		0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+	uint8_t lvf_signature[ 16 ] = {
+		0x4c, 0x56, 0x46, 0x09, 0x0d, 0x0a, 0xff, 0x00,
+		0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
 	libbfio_handle_t *file_io_handle = NULL;
 	libcerror_error_t *error         = NULL;
@@ -746,6 +752,102 @@ int ewf_test_check_file_signature_file_io_handle(
 	 "result",
 	 result,
 	 0 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = ewf_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test check file signature with valid EVF signature
+	 */
+	result = ewf_test_open_file_io_handle(
+	          &file_io_handle,
+	          evf_signature,
+	          sizeof( evf_signature ),
+	          LIBBFIO_OPEN_READ,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libewf_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = ewf_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test check file signature with valid LVF signature
+	 */
+	result = ewf_test_open_file_io_handle(
+	          &file_io_handle,
+	          lvf_signature,
+	          sizeof( lvf_signature ),
+	          LIBBFIO_OPEN_READ,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libewf_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
 
 	EWF_TEST_ASSERT_IS_NULL(
 	 "error",
@@ -1031,9 +1133,9 @@ int ewf_test_glob(
 				if( filenames != NULL )
 				{
 					result = libewf_glob_free(
-						  filenames,
-						  number_of_filenames,
-						  &error );
+					          filenames,
+					          number_of_filenames,
+					          &error );
 
 					filenames           = NULL;
 					number_of_filenames = 0;
@@ -1388,9 +1490,9 @@ int ewf_test_glob_wide(
 				if( filenames != NULL )
 				{
 					result = libewf_glob_wide_free(
-						  filenames,
-						  number_of_filenames,
-						  &error );
+					          filenames,
+					          number_of_filenames,
+					          &error );
 
 					filenames           = NULL;
 					number_of_filenames = 0;

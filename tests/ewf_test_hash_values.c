@@ -268,7 +268,8 @@ int ewf_test_hash_values_parse_md5_hash(
 	 "error",
 	 error );
 
-/* TODO compare hash value */
+/* TODO compare hash value
+ */
 
 	/* Test error cases
 	 */
@@ -476,7 +477,8 @@ int ewf_test_hash_values_parse_sha1_hash(
 	 "error",
 	 error );
 
-/* TODO compare hash value */
+/* TODO compare hash value
+ */
 
 	/* Test error cases
 	 */
@@ -676,7 +678,8 @@ int ewf_test_hash_values_parse_xhash(
 	 "error",
 	 error );
 
-/* TODO compare hash value */
+/* TODO compare hash value
+ */
 
 	/* Test error cases
 	 */
@@ -1040,7 +1043,8 @@ int ewf_test_hash_values_generate_md5_hash(
 	 "error",
 	 error );
 
-/* TODO compare MD5 hash */
+/* TODO compare MD5 hash
+ */
 
 	/* Test error cases
 	 */
@@ -1223,7 +1227,8 @@ int ewf_test_hash_values_generate_sha1_hash(
 	 "error",
 	 error );
 
-/* TODO compare MD5 hash */
+/* TODO compare MD5 hash
+ */
 
 	/* Test error cases
 	 */
@@ -1510,6 +1515,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
+#endif
 }
 

@@ -61,5 +61,5 @@ struct ewf_file_header
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_FILE_HEADER_H ) */
 

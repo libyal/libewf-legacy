@@ -126,7 +126,8 @@ int storage_media_buffer_initialize(
 			 */
 			raw_buffer_size += 4;
 		}
-/* TODO can low level functions and direct IO be combined ? */
+/* TODO can low level functions and direct IO be combined ?
+ */
 #if defined( memory_allocate_aligned )
 		if( memory_allocate_aligned(
 		     (void **) &( ( *buffer )->raw_buffer ),
@@ -292,8 +293,8 @@ int storage_media_buffer_resize(
 	if( size > buffer->raw_buffer_size )
 	{
 		reallocation = memory_reallocate(
-				buffer->raw_buffer,
-				sizeof( uint8_t ) * size );
+		                buffer->raw_buffer,
+		                sizeof( uint8_t ) * size );
 
 		if( reallocation == NULL )
 		{

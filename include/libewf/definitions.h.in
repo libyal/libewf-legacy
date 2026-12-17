@@ -52,7 +52,8 @@ enum LIBEWF_ACCESS_FLAGS
 #define LIBEWF_OPEN_WRITE					( LIBEWF_ACCESS_FLAG_WRITE )
 #define LIBEWF_OPEN_WRITE_RESUME				( LIBEWF_ACCESS_FLAG_WRITE | LIBEWF_ACCESS_FLAG_RESUME )
 
-/* TODO deprecated remove after a while */
+/* TODO deprecated remove after a while
+ */
 #define LIBEWF_FLAG_READ					LIBEWF_ACCESS_FLAG_READ
 #define LIBEWF_FLAG_WRITE					LIBEWF_ACCESS_FLAG_WRITE
 #define LIBEWF_FLAG_RESUME					LIBEWF_ACCESS_FLAG_RESUME
@@ -90,7 +91,8 @@ enum LIBEWF_FORMAT
 	LIBEWF_FORMAT_EWFX					= 0x71
 };
 
-/* TODO deprecated remove after a while */
+/* TODO deprecated remove after a while
+ */
 #define LIBEWF_FORMAT_LVF					LIBEWF_FORMAT_LOGICAL_ENCASE5
 #define LIBEWF_FORMAT_FTK					LIBEWF_FORMAT_FTK_IMAGER
 
@@ -104,17 +106,17 @@ enum LIBEWF_COMPRESSION_METHODS
 {
 	LIBEWF_COMPRESSION_METHOD_NONE				= 0,
 	LIBEWF_COMPRESSION_METHOD_DEFLATE			= 1,
-	LIBEWF_COMPRESSION_METHOD_BZIP2				= 2,
+	LIBEWF_COMPRESSION_METHOD_BZIP2				= 2
 };
 
 /* The compression level definitions
  */
 enum LIBEWF_COMPRESSION_LEVELS
 {
-	LIBEWF_COMPRESSION_DEFAULT                              = -1,
+	LIBEWF_COMPRESSION_DEFAULT				= -1,
 	LIBEWF_COMPRESSION_NONE					= 0,
 	LIBEWF_COMPRESSION_FAST					= 1,
-	LIBEWF_COMPRESSION_BEST					= 2,
+	LIBEWF_COMPRESSION_BEST					= 2
 };
 
 /* The compression flags
@@ -125,10 +127,11 @@ enum LIBEWF_COMPRESSION_LEVELS
  */
 enum LIBEWF_COMPRESSION_FLAGS
 {
-	LIBEWF_COMPRESS_FLAG_USE_EMPTY_BLOCK_COMPRESSION	= (uint8_t) 0x01,
+	LIBEWF_COMPRESS_FLAG_USE_EMPTY_BLOCK_COMPRESSION	= (uint8_t) 0x01
 };
 
-/* TODO deprecated remove after a while */
+/* TODO deprecated remove after a while
+ */
 #define LIBEWF_FLAG_COMPRESS_EMPTY_BLOCK			LIBEWF_COMPRESS_FLAG_USE_EMPTY_BLOCK_COMPRESSION
 
 /* The media type definitions
@@ -177,13 +180,14 @@ enum LIBEWF_DATE_FORMATS
 #define LIBEWF_HEADER_VALUE_COMPRESSION_LEVEL_FAST		"f"
 #define LIBEWF_HEADER_VALUE_COMPRESSION_LEVEL_BEST		"b"
 
-/* TODO deprecated remove after a while */
+/* TODO deprecated remove after a while
+ */
 #define LIBEWF_COMPRESSION_LEVEL_NONE				"n"
 #define LIBEWF_COMPRESSION_LEVEL_FAST				"f"
 #define LIBEWF_COMPRESSION_LEVEL_BEST				"b"
 
-/* TODO deprecated remove after a while */
-/* The compression types
+/* TODO deprecated remove after a while
+ * The compression types
  */
 #define LIBEWF_COMPRESSION_TYPE_NONE				"n"
 #define LIBEWF_COMPRESSION_TYPE_FAST				"f"
@@ -214,7 +218,7 @@ enum LIBEWF_FILE_ENTRY_FLAGS
 {
 	LIBEWF_FILE_ENTRY_FLAG_ARCHIVE				= 0x00000008UL,
 
-	LIBEWF_FILE_ENTRY_FLAG_SPARSE_DATA			= 0x04000000UL,
+	LIBEWF_FILE_ENTRY_FLAG_SPARSE_DATA			= 0x04000000UL
 };
 
 /* The (single) file entry name separator

@@ -476,5 +476,5 @@ int libewf_handle_parse_hash_values(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_METADATA_H ) */
 

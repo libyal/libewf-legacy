@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #if !defined( _LIBMFDATA_INTERNAL_DEFINITIONS_H )
@@ -57,7 +57,7 @@ enum LIBMFDATA_FLAGS
 
 	/* The IO handle is not cloned, but passed as a reference
 	 */
-        LIBMFDATA_FLAG_IO_HANDLE_CLONE_BY_REFERENCE			= 0x02,
+	LIBMFDATA_FLAG_IO_HANDLE_CLONE_BY_REFERENCE			= 0x02
 };
 
 /* The cache value flags definitions
@@ -82,7 +82,7 @@ enum LIBMFDATA_LIST_FLAGS
 {
 	/* The value offsets need to be calculated
 	 */
-        LIBMFDATA_LIST_FLAG_CALCULATE_VALUE_OFFSETS			= 0x10,
+	LIBMFDATA_LIST_FLAG_CALCULATE_VALUE_OFFSETS			= 0x10
 };
 
 /* The list element flags definitions
@@ -91,7 +91,7 @@ enum LIBMFDATA_LIST_ELEMENT_FLAGS
 {
 	/* The list element is a group (element)
 	 */
-	LIBMFDATA_LIST_ELEMENT_FLAG_IS_GROUP				= 0x01,
+	LIBMFDATA_LIST_ELEMENT_FLAG_IS_GROUP				= 0x01
 };
 
 /* The list element value flags definitions
@@ -123,7 +123,7 @@ enum LIBMFDATA_RANGE_FLAGS
         LIBMFDATA_RANGE_FLAG_USER_DEFINED_5				= 0x00001000UL,
         LIBMFDATA_RANGE_FLAG_USER_DEFINED_6				= 0x00002000UL,
         LIBMFDATA_RANGE_FLAG_USER_DEFINED_7				= 0x00004000UL,
-        LIBMFDATA_RANGE_FLAG_USER_DEFINED_8				= 0x00008000UL,
+	LIBMFDATA_RANGE_FLAG_USER_DEFINED_8				= 0x00008000UL
 };
 
 #define LIBMFDATA_RANGE_FLAG_MAXIMUM \
@@ -148,7 +148,7 @@ enum LIBMFDATA_SEGMENT_TABLE_FLAGS
 {
 	/* The value offsets need to be calculated
 	 */
-        LIBMFDATA_SEGMENT_TABLE_FLAG_CALCULATE_VALUE_OFFSETS		= 0x10,
+	LIBMFDATA_SEGMENT_TABLE_FLAG_CALCULATE_VALUE_OFFSETS		= 0x10
 };
 
 /* Limiting the maximum size of the array entries to 1 GiB

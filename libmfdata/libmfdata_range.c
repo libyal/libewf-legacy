@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #include <common.h>
@@ -83,7 +83,12 @@ int libmfdata_range_initialize(
 		 "%s: unable to clear range.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *range );
+
+		*range = NULL;
+
+		return( -1 );
 	}
 	( *range )->file_io_pool_entry = -1;
 

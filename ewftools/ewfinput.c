@@ -308,17 +308,17 @@ int ewfinput_determine_sectors_per_chunk(
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "256" ),
-			  3 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "256" ),
+		          3 ) == 0 )
 		{
 			*sectors_per_chunk = 256;
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "512" ),
-			  3 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "512" ),
+		          3 ) == 0 )
 		{
 			*sectors_per_chunk = 512;
 			result             = 1;
@@ -335,25 +335,25 @@ int ewfinput_determine_sectors_per_chunk(
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "2048" ),
-			  4 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "2048" ),
+		          4 ) == 0 )
 		{
 			*sectors_per_chunk = 2048;
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "4096" ),
-			  4 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "4096" ),
+		          4 ) == 0 )
 		{
 			*sectors_per_chunk = 4096;
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "8192" ),
-			  4 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "8192" ),
+		          4 ) == 0 )
 		{
 			*sectors_per_chunk = 8192;
 			result             = 1;
@@ -493,18 +493,18 @@ int ewfinput_determine_compression_values(
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "fast" ),
-			  4 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "fast" ),
+		          4 ) == 0 )
 		{
 			*compression_level = LIBEWF_COMPRESSION_FAST;
 			*compression_flags = 0;
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "best" ),
-			  4 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "best" ),
+		          4 ) == 0 )
 		{
 			*compression_level = LIBEWF_COMPRESSION_BEST;
 			*compression_flags = 0;
@@ -523,9 +523,9 @@ int ewfinput_determine_compression_values(
 			result             = 1;
 		}
 		else if( system_string_compare(
-			  string,
-			  _SYSTEM_STRING( "empty_block" ),
-			  11 ) == 0 )
+		          string,
+		          _SYSTEM_STRING( "empty_block" ),
+		          11 ) == 0 )
 		{
 			*compression_level = LIBEWF_COMPRESSION_NONE;
 			*compression_flags = LIBEWF_COMPRESS_FLAG_USE_EMPTY_BLOCK_COMPRESSION;
@@ -577,7 +577,7 @@ int ewfinput_determine_media_type(
 		if( system_string_compare(
 		     string,
 		     _SYSTEM_STRING( "fixed" ),
-			  5 ) == 0 )
+		     5 ) == 0 )
 		{
 			*media_type = LIBEWF_MEDIA_TYPE_FIXED;
 			result      = 1;
@@ -749,9 +749,9 @@ int ewfinput_determine_header_codepage(
 			{
 			}
 			else if( system_string_compare(
-				  &( string[ 4 ] ),
-				  _SYSTEM_STRING( "8859" ),
-				  4 ) == 0 )
+			          &( string[ 4 ] ),
+			          _SYSTEM_STRING( "8859" ),
+			          4 ) == 0 )
 			{
 				if( ( string[ 8 ] != '-' )
 				 && ( string[ 8 ] != '_' ) )
@@ -768,65 +768,65 @@ int ewfinput_determine_header_codepage(
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "2" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "2" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_2;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "3" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "3" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_3;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "4" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "4" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_4;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "5" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "5" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_5;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "6" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "6" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_6;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "7" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "7" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_7;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "8" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "8" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_8;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "9" ),
-						  1 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "9" ),
+					          1 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_9;
 						result           = 1;
@@ -843,41 +843,41 @@ int ewfinput_determine_header_codepage(
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "11" ),
-						  2 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "11" ),
+					          2 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_11;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "13" ),
-						  2 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "13" ),
+					          2 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_13;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "14" ),
-						  2 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "14" ),
+					          2 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_14;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "15" ),
-						  2 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "15" ),
+					          2 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_15;
 						result           = 1;
 					}
 					else if( system_string_compare(
-						  &( string[ 9 ] ),
-						  _SYSTEM_STRING( "16" ),
-						  2 ) == 0 )
+					          &( string[ 9 ] ),
+					          _SYSTEM_STRING( "16" ),
+					          2 ) == 0 )
 					{
 						*header_codepage = LIBEWF_CODEPAGE_ISO_8859_16;
 						result           = 1;
@@ -886,7 +886,8 @@ int ewfinput_determine_header_codepage(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_ISO_CODEPAGES ) */
+
 	if( ( string_length == 11 )
 	 || ( string_length == 12 ) )
 	{
@@ -937,73 +938,73 @@ int ewfinput_determine_header_codepage(
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1251" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1251" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1251;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1252" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1252" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1252;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1253" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1253" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1253;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1253" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1253" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1253;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1254" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1254" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1254;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1255" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1255" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1255;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1256" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1256" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1256;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1257" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1257" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1257;
 					result           = 1;
 				}
 				else if( system_string_compare(
-					  &( string[ 8 ] ),
-					  _SYSTEM_STRING( "1258" ),
-					  4 ) == 0 )
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "1258" ),
+				          4 ) == 0 )
 				{
 					*header_codepage = LIBEWF_CODEPAGE_WINDOWS_1258;
 					result           = 1;
@@ -1088,8 +1089,8 @@ int ewfinput_get_string_variable(
 {
 	system_character_t *end_of_input  = NULL;
 	system_character_t *result_string = NULL;
-	static char *function                        = "ewfinput_get_string_variable";
-	ssize_t input_length                         = 0;
+	static char *function             = "ewfinput_get_string_variable";
+	ssize_t input_length              = 0;
 
 	if( stream == NULL )
 	{
@@ -1177,22 +1178,24 @@ int ewfinput_get_string_variable(
 				while( end_of_input == NULL )
 				{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
-					file_stream_get_string_wide(
-					 stdin,
-					 string_variable,
-					 (int) ( string_variable_size - 1 ) );
+					result_string = file_stream_get_string_wide(
+					                 stdin,
+					                 string_variable,
+					                 (int) ( string_variable_size - 1 ) );
 #else
-					file_stream_get_string(
-					 stdin,
-					 string_variable,
-					 (int) ( string_variable_size - 1 ) );
+					result_string = file_stream_get_string(
+					                 stdin,
+					                 string_variable,
+					                 (int) ( string_variable_size - 1 ) );
 #endif
-
+					if( result_string == NULL )
+					{
+						break;
+					}
 					end_of_input = system_string_search_character(
 					                string_variable,
 					                (system_character_t) '\n',
 					                string_variable_size );
-
 				}
 				return( -1 );
 			}
@@ -1238,8 +1241,8 @@ int ewfinput_get_size_variable(
 {
 	system_character_t *end_of_input  = NULL;
 	system_character_t *result_string = NULL;
-	static char *function                        = "ewfinput_get_size_variable";
-	ssize_t input_length                         = 0;
+	static char *function             = "ewfinput_get_size_variable";
+	ssize_t input_length              = 0;
 
 	if( stream == NULL )
 	{
@@ -1318,12 +1321,12 @@ int ewfinput_get_size_variable(
 		result_string = file_stream_get_string_wide(
 		                 stdin,
 		                 input_buffer,
-		                 (int)( input_buffer_size - 1 ) );
+		                 (int) ( input_buffer_size - 1 ) );
 #else
 		result_string = file_stream_get_string(
 		                 stdin,
 		                 input_buffer,
-		                 (int)( input_buffer_size - 1 ) );
+		                 (int) ( input_buffer_size - 1 ) );
 #endif
 		if( result_string != NULL )
 		{
@@ -1341,22 +1344,24 @@ int ewfinput_get_size_variable(
 				while( end_of_input == NULL )
 				{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
-					file_stream_get_string_wide(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string_wide(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #else
-					file_stream_get_string(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #endif
-
+					if( result_string == NULL )
+					{
+						break;
+					}
 					end_of_input = system_string_search_character(
 					                input_buffer,
 					                (system_character_t) '\n',
 					                input_buffer_size );
-
 				}
 				return( -1 );
 			}
@@ -1424,8 +1429,8 @@ int ewfinput_get_byte_size_variable(
 
 	system_character_t *end_of_input  = NULL;
 	system_character_t *result_string = NULL;
-	static char *function                        = "ewfinput_get_byte_size_variable";
-	ssize_t input_length                         = 0;
+	static char *function             = "ewfinput_get_byte_size_variable";
+	ssize_t input_length              = 0;
 
 	if( stream == NULL )
 	{
@@ -1576,22 +1581,24 @@ int ewfinput_get_byte_size_variable(
 				while( end_of_input == NULL )
 				{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
-					file_stream_get_string_wide(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string_wide(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #else
-					file_stream_get_string(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #endif
-
+					if( result_string == NULL )
+					{
+						break;
+					}
 					end_of_input = system_string_search_character(
 					                input_buffer,
 					                (system_character_t) '\n',
 					                input_buffer_size );
-
 				}
 				return( -1 );
 			}
@@ -1656,10 +1663,10 @@ int ewfinput_get_fixed_string_variable(
 
 	system_character_t *end_of_input  = NULL;
 	system_character_t *result_string = NULL;
-	static char *function                        = "ewfinput_get_fixed_value";
-	size_t value_length                          = 0;
-	ssize_t input_length                         = 0;
-	uint8_t value_iterator                       = 0;
+	static char *function             = "ewfinput_get_fixed_string_variable";
+	size_t value_length               = 0;
+	ssize_t input_length              = 0;
+	uint8_t value_iterator            = 0;
 
 	if( stream == NULL )
 	{
@@ -1786,22 +1793,24 @@ int ewfinput_get_fixed_string_variable(
 				while( end_of_input == NULL )
 				{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
-					file_stream_get_string_wide(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string_wide(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #else
-					file_stream_get_string(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #endif
-
+					if( result_string == NULL )
+					{
+						break;
+					}
 					end_of_input = system_string_search_character(
 					                input_buffer,
 					                (system_character_t) '\n',
 					                input_buffer_size );
-
 				}
 				return( -1 );
 			}
@@ -1822,7 +1831,7 @@ int ewfinput_get_fixed_string_variable(
 			     value_iterator++ )
 			{
 				value_length = system_string_length(
-						values[ value_iterator ] );
+				                values[ value_iterator ] );
 
 				if( ( value_length == (size_t) input_length )
 				 && ( system_string_compare(

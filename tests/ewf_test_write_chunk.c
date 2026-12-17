@@ -333,15 +333,15 @@ int ewf_test_write_chunk(
 			goto on_error;
 		}
 		process_count = libewf_handle_prepare_write_chunk(
-				 handle,
-				 chunk_buffer,
-				 chunk_buffer_size,
-				 compressed_chunk_buffer,
-				 &compressed_chunk_buffer_size,
-				 &is_compressed,
-				 &chunk_checksum,
-				 &process_checksum,
-				 error );
+		                 handle,
+		                 chunk_buffer,
+		                 chunk_buffer_size,
+		                 compressed_chunk_buffer,
+		                 &compressed_chunk_buffer_size,
+		                 &is_compressed,
+		                 &chunk_checksum,
+		                 &process_checksum,
+		                 error );
 
 		if( process_count == -1 )
 		{
@@ -357,28 +357,28 @@ int ewf_test_write_chunk(
 		if( is_compressed == 0 )
 		{
 			write_count = libewf_handle_write_chunk(
-				       handle,
-				       chunk_buffer,
-				       chunk_buffer_size,
-				       chunk_buffer_size,
-				       is_compressed,
-				       checksum_buffer,
-				       chunk_checksum,
-				       process_checksum,
-				       error );
+			               handle,
+			               chunk_buffer,
+			               chunk_buffer_size,
+			               chunk_buffer_size,
+			               is_compressed,
+			               checksum_buffer,
+			               chunk_checksum,
+			               process_checksum,
+			               error );
 		}
 		else
 		{
 			write_count = libewf_handle_write_chunk(
-				       handle,
-				       compressed_chunk_buffer,
-				       compressed_chunk_buffer_size,
-				       chunk_buffer_size,
-				       is_compressed,
-				       checksum_buffer,
-				       chunk_checksum,
-				       process_checksum,
-				       error );
+			               handle,
+			               compressed_chunk_buffer,
+			               compressed_chunk_buffer_size,
+			               chunk_buffer_size,
+			               is_compressed,
+			               checksum_buffer,
+			               chunk_checksum,
+			               process_checksum,
+			               error );
 		}
 		if( write_count < 0 )
 		{
@@ -535,7 +535,7 @@ int main( int argc, char * const argv[] )
 	if( option_chunk_size != NULL )
 	{
 		string_length = system_string_length(
-				 option_chunk_size );
+		                 option_chunk_size );
 
 		if( ewf_test_system_string_decimal_copy_to_64_bit(
 		     option_chunk_size,
@@ -553,7 +553,7 @@ int main( int argc, char * const argv[] )
 	if( option_compression_level != NULL )
 	{
 		string_length = system_string_length(
-				 option_compression_level );
+		                 option_compression_level );
 
 		if( string_length != 1 )
 		{
@@ -595,7 +595,7 @@ int main( int argc, char * const argv[] )
 	if( option_maximum_segment_size != NULL )
 	{
 		string_length = system_string_length(
-				 option_maximum_segment_size );
+		                 option_maximum_segment_size );
 
 		if( ewf_test_system_string_decimal_copy_to_64_bit(
 		     option_maximum_segment_size,
@@ -613,7 +613,7 @@ int main( int argc, char * const argv[] )
 	if( option_media_size != NULL )
 	{
 		string_length = system_string_length(
-				 option_media_size );
+		                 option_media_size );
 
 		if( ewf_test_system_string_decimal_copy_to_64_bit(
 		     option_media_size,

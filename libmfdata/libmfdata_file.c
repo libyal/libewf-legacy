@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #include <common.h>
@@ -113,7 +113,12 @@ int libmfdata_file_initialize(
 		 "%s: unable to clear file.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_file );
+
+		internal_file = NULL;
+
+		return( -1 );
 	}
 	internal_file->list               = list;
 	internal_file->element_index      = element_index;

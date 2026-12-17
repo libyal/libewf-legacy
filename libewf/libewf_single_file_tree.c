@@ -140,11 +140,11 @@ int libewf_single_file_tree_get_sub_node_by_utf8_name(
 		if( ( *sub_single_file_entry )->name != NULL )
 		{
 			result = libuna_utf8_string_compare_with_utf8_stream(
-				  utf8_string,
-				  utf8_string_length,
-				  ( *sub_single_file_entry )->name,
-				  (size_t) ( *sub_single_file_entry )->name_size,
-				  error );
+			          utf8_string,
+			          utf8_string_length,
+			          ( *sub_single_file_entry )->name,
+			          (size_t) ( *sub_single_file_entry )->name_size,
+			          error );
 		}
 		if( result == -1 )
 		{
@@ -305,11 +305,11 @@ int libewf_single_file_tree_get_sub_node_by_utf16_name(
 		if( ( *sub_single_file_entry )->name != NULL )
 		{
 			result = libuna_utf16_string_compare_with_utf8_stream(
-				  utf16_string,
-				  utf16_string_length,
-				  ( *sub_single_file_entry )->name,
-				  (size_t) ( *sub_single_file_entry )->name_size,
-				  error );
+			          utf16_string,
+			          utf16_string_length,
+			          ( *sub_single_file_entry )->name,
+			          (size_t) ( *sub_single_file_entry )->name_size,
+			          error );
 		}
 		if( result == -1 )
 		{

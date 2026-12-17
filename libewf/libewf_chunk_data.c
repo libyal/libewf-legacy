@@ -105,7 +105,12 @@ int libewf_chunk_data_initialize(
 		 "%s: unable to clear chunk data.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *chunk_data );
+
+		*chunk_data = NULL;
+
+		return( -1 );
 	}
 	( *chunk_data )->data = (uint8_t *) memory_allocate(
 	                                     sizeof( uint8_t ) * ( data_size + sizeof( uint32_t ) ) );
@@ -231,9 +236,9 @@ int libewf_chunk_data_pack(
 	 || ( ( compression_flags & LIBEWF_FLAG_COMPRESS_EMPTY_BLOCK ) != 0 ) )
 	{
 		result = libewf_empty_block_test(
-			  chunk_data->data,
-			  chunk_data->data_size,
-			  error );
+		          chunk_data->data,
+		          chunk_data->data_size,
+		          error );
 
 		if( result == -1 )
 		{
@@ -301,12 +306,12 @@ int libewf_chunk_data_pack(
 		else
 		{
 			result = libewf_compress_data(
-				  chunk_data->compressed_data,
-				  &( chunk_data->compressed_data_size ),
-				  compression_level,
-				  chunk_data->data,
-				  chunk_data->data_size,
-				  error );
+			          chunk_data->compressed_data,
+			          &( chunk_data->compressed_data_size ),
+			          compression_level,
+			          chunk_data->data,
+			          chunk_data->data_size,
+			          error );
 
 			/* Check if the compressed buffer was too small
 			 * and a new compressed data size buffer was passed back
@@ -318,8 +323,8 @@ int libewf_chunk_data_pack(
 				 error );
 
 				reallocation = memory_reallocate(
-						chunk_data->compressed_data,
-						sizeof( uint8_t ) * chunk_data->compressed_data_size );
+				                chunk_data->compressed_data,
+				                sizeof( uint8_t ) * chunk_data->compressed_data_size );
 
 				if( reallocation == NULL )
 				{
@@ -335,12 +340,12 @@ int libewf_chunk_data_pack(
 				chunk_data->compressed_data = (uint8_t *) reallocation;
 
 				result = libewf_compress_data(
-					  chunk_data->compressed_data,
-					  &( chunk_data->compressed_data_size ),
-					  compression_level,
-					  chunk_data->data,
-					  chunk_data->data_size,
-					  error );
+				          chunk_data->compressed_data,
+				          &( chunk_data->compressed_data_size ),
+				          compression_level,
+				          chunk_data->data,
+				          chunk_data->data_size,
+				          error );
 			}
 			if( result != 1 )
 			{
@@ -549,11 +554,11 @@ int libewf_chunk_data_unpack(
 		chunk_data->data_size = chunk_size;
 
 		result = libewf_decompress_data(
-			  chunk_data->compressed_data,
-			  chunk_data->compressed_data_size,
-			  chunk_data->data,
-			  &( chunk_data->data_size ),
-			  error );
+		          chunk_data->compressed_data,
+		          chunk_data->compressed_data_size,
+		          chunk_data->data,
+		          &( chunk_data->data_size ),
+		          error );
 
 		if( result == -1 )
 		{

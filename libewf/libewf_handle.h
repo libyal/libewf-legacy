@@ -29,14 +29,14 @@
 #include "libewf_chunk_table.h"
 #include "libewf_extern.h"
 #include "libewf_hash_sections.h"
+#include "libewf_header_sections.h"
+#include "libewf_io_handle.h"
 #include "libewf_libbfio.h"
 #include "libewf_libcdata.h"
 #include "libewf_libcerror.h"
-#include "libewf_libfvalue.h"
 #include "libewf_libfcache.h"
+#include "libewf_libfvalue.h"
 #include "libewf_libmfdata.h"
-#include "libewf_header_sections.h"
-#include "libewf_io_handle.h"
 #include "libewf_media_values.h"
 #include "libewf_read_io_handle.h"
 #include "libewf_segment_table.h"
@@ -44,7 +44,7 @@
 #include "libewf_types.h"
 #include "libewf_write_io_handle.h"
 
-#if defined( _MSC_VER ) || defined( __BORLANDC__ ) || defined( __MINGW32__ )
+#if defined( _MSC_VER ) || defined( __BORLANDC__ ) || defined( __MINGW32__ ) || defined( __CYGWIN__ )
 
 /* This inclusion is needed otherwise some linkers
  * mess up exporting the legacy functions
@@ -373,7 +373,7 @@ int libewf_handle_set_segment_filename_wide(
      const wchar_t *filename,
      size_t filename_length,
      libcerror_error_t **error );
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 LIBEWF_EXTERN \
 int libewf_handle_get_maximum_segment_size(
@@ -427,7 +427,7 @@ int libewf_handle_set_delta_segment_filename_wide(
      const wchar_t *filename,
      size_t filename_length,
      libcerror_error_t **error );
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 LIBEWF_EXTERN \
 int libewf_handle_get_maximum_delta_segment_size(
@@ -523,5 +523,5 @@ int libewf_file_get_file_entry_by_utf16_path(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_INTERNAL_HANDLE_H ) */
 

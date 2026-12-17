@@ -415,11 +415,11 @@ int device_handle_open_input(
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libsmdev_check_device_wide(
 		          filenames[ 0 ],
-	                  error );
+		          error );
 #else
 		result = libsmdev_check_device(
 		          filenames[ 0 ],
-	                  error );
+		          error );
 #endif
 		if( result == -1 )
 		{
@@ -808,7 +808,7 @@ on_error:
 	{
 		libodraw_data_file_free(
 		 &data_file,
-		 error );
+		 NULL );
 	}
 	if( device_handle->odraw_input_handle != NULL )
 	{
@@ -1021,9 +1021,9 @@ ssize_t device_handle_read_buffer(
 	if( device_handle->type == DEVICE_HANDLE_TYPE_DEVICE )
 	{
 		read_count = libsmdev_handle_read_buffer(
-			      device_handle->smdev_input_handle,
-			      buffer,
-			      read_size,
+		              device_handle->smdev_input_handle,
+		              buffer,
+		              read_size,
 		              error );
 
 		if( read_count < 0 )
@@ -1041,9 +1041,9 @@ ssize_t device_handle_read_buffer(
 	else if( device_handle->type == DEVICE_HANDLE_TYPE_OPTICAL_DISC_FILE )
 	{
 		read_count = libodraw_handle_read_buffer(
-			      device_handle->odraw_input_handle,
-			      buffer,
-			      read_size,
+		              device_handle->odraw_input_handle,
+		              buffer,
+		              read_size,
 		              error );
 
 		if( read_count < 0 )
@@ -1061,9 +1061,9 @@ ssize_t device_handle_read_buffer(
 	else if( device_handle->type == DEVICE_HANDLE_TYPE_FILE )
 	{
 		read_count = libsmraw_handle_read_buffer(
-			      device_handle->smraw_input_handle,
-			      buffer,
-			      read_size,
+		              device_handle->smraw_input_handle,
+		              buffer,
+		              read_size,
 		              error );
 
 		if( read_count < 0 )
@@ -1344,8 +1344,8 @@ int device_handle_prompt_for_zero_buffer_on_error(
      libcerror_error_t **error )
 {
 	system_character_t *fixed_string_variable = NULL;
-	static char *function                                = "device_handle_prompt_for_zero_buffer_on_error";
-	int result                                           = 0;
+	static char *function                     = "device_handle_prompt_for_zero_buffer_on_error";
+	int result                                = 0;
 
 	if( device_handle == NULL )
 	{
@@ -2726,11 +2726,11 @@ int device_handle_media_information_fprint(
 		return( -1 );
 	}
 	result = byte_size_string_create(
-		  byte_size_string,
-		  16,
-		  media_size,
-		  BYTE_SIZE_STRING_UNIT_MEGABYTE,
-		  NULL );
+	          byte_size_string,
+	          16,
+	          media_size,
+	          BYTE_SIZE_STRING_UNIT_MEGABYTE,
+	          NULL );
 
 	if( result == 1 )
 	{

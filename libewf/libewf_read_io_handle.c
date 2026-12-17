@@ -90,7 +90,12 @@ int libewf_read_io_handle_initialize(
 		 "%s: unable to clear read IO handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *read_io_handle );
+
+		*read_io_handle = NULL;
+
+		return( -1 );
 	}
 	if( libcdata_range_list_initialize(
 	     &( ( *read_io_handle )->checksum_errors ),

@@ -9,7 +9,7 @@ Imports EWF
 Module OpenClose
 
 Function Main(ByVal args() As String) As Integer
-        Dim handle As New EWF.Handle 
+        Dim handle As New EWF.Handle
 
 	Dim program As String = "OpenClose.exe"
 

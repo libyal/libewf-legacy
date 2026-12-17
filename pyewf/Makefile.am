@@ -9,7 +9,8 @@ AM_CPPFLAGS = \
 	@LIBUNA_CPPFLAGS@ \
 	@LIBCFILE_CPPFLAGS@ \
 	@LIBCPATH_CPPFLAGS@ \
-	@LIBBFIO_CPPFLAGS@
+	@LIBBFIO_CPPFLAGS@ \
+	@LIBEWF_DLL_IMPORT@
 
 pyexec_LTLIBRARIES = pyewf.la
 
@@ -34,7 +35,7 @@ pyewf_la_SOURCES = \
 
 pyewf_la_LIBADD = \
 	@LIBCERROR_LIBADD@ \
-	../libewf/libewf.la
+	../libewf/libewf.la \
 	@LIBCDATA_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCSPLIT_LIBADD@ \

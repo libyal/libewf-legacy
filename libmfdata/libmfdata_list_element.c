@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #include <common.h>
@@ -116,7 +116,12 @@ int libmfdata_list_element_initialize(
 		 "%s: unable to clear element.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_element );
+
+		internal_element = NULL;
+
+		return( -1 );
 	}
 	if( libmfdata_range_initialize(
 	     &( internal_element->data_range ),

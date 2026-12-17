@@ -2537,39 +2537,56 @@ int main(
 	 ewf_test_file_entry_get_utf16_hash_value_sha1,
 	 file_entry );
 
-	/* TODO: add tests for libewf_internal_file_entry_read_buffer */
+	/* TODO: add tests for libewf_internal_file_entry_read_buffer
+	 */
 
-	/* TODO: add tests for libewf_file_entry_read_buffer */
+	/* TODO: add tests for libewf_file_entry_read_buffer
+	 */
 
-	/* TODO: add tests for libewf_file_entry_read_buffer_at_offset */
+	/* TODO: add tests for libewf_file_entry_read_buffer_at_offset
+	 */
 
-	/* TODO: add tests for libewf_internal_file_entry_seek_offset */
+	/* TODO: add tests for libewf_internal_file_entry_seek_offset
+	 */
 
-	/* TODO: add tests for libewf_file_entry_seek_offset */
+	/* TODO: add tests for libewf_file_entry_seek_offset
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_offset */
+	/* TODO: add tests for libewf_file_entry_get_offset
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_number_of_sub_file_entries */
+	/* TODO: add tests for libewf_file_entry_get_number_of_sub_file_entries
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_sub_file_entry */
+	/* TODO: add tests for libewf_file_entry_get_sub_file_entry
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf8_name */
+	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf8_name
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf8_path */
+	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf8_path
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf16_name */
+	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf16_name
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf16_path */
+	/* TODO: add tests for libewf_file_entry_get_sub_file_entry_by_utf16_path
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_number_of_attributes */
+	/* TODO: add tests for libewf_file_entry_get_number_of_attributes
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_attribute */
+	/* TODO: add tests for libewf_file_entry_get_attribute
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_number_of_access_control_entries */
+	/* TODO: add tests for libewf_file_entry_get_number_of_access_control_entries
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_access_control_entry */
+	/* TODO: add tests for libewf_file_entry_get_access_control_entry
+	 */
 
-	/* TODO: add tests for libewf_file_entry_get_source */
+	/* TODO: add tests for libewf_file_entry_get_source
+	 */
 
 	/* Clean up
 	 */

@@ -570,7 +570,8 @@ int main(
 	 "libewf_hash_sections_clone",
 	 ewf_test_hash_sections_clone );
 
-	/* TODO: add tests for libewf_hash_sections_set_digest_from_hash_values */
+	/* TODO: add tests for libewf_hash_sections_set_digest_from_hash_values
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 

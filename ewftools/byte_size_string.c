@@ -42,13 +42,13 @@ int byte_size_string_create(
 {
 	const system_character_t *factor_string = NULL;
 	const system_character_t *units_string  = NULL;
-	static char *function                              = "byte_size_string_create";
-	ssize_t print_count                                = 0;
-	uint64_t factored_size                             = 0;
-	uint64_t last_factored_size                        = 0;
-	int8_t factor                                      = 0;
-	int8_t remainder                                   = -1;
-	int decimal_point                                  = 0;
+	static char *function                   = "byte_size_string_create";
+	ssize_t print_count                     = 0;
+	uint64_t factored_size                  = 0;
+	uint64_t last_factored_size             = 0;
+	int8_t factor                           = 0;
+	int8_t remainder                        = -1;
+	int decimal_point                       = 0;
 
 	if( byte_size_string == NULL )
 	{
@@ -393,9 +393,11 @@ int byte_size_string_convert(
 
 			byte_size += ( remainder * 10 );
 		}
-		for( ; factor > 0; factor-- )
+		while( factor > 0 )
 		{
 			byte_size *= units;
+
+			factor--;
 		}
 	}
 #if defined( HAVE_VERBOSE_OUTPUT )

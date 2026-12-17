@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <narrow_string.h>
 #include <system_string.h>
 #include <types.h>
@@ -39,12 +40,15 @@
 #include "ewf_test_functions.h"
 #include "ewf_test_getopt.h"
 #include "ewf_test_libbfio.h"
+#include "ewf_test_libcdata.h"
 #include "ewf_test_libcerror.h"
 #include "ewf_test_libewf.h"
 #include "ewf_test_macros.h"
 #include "ewf_test_memory.h"
 
 #include "../libewf/libewf_handle.h"
+#include "../libewf/libewf_single_file_entry.h"
+#include "../libewf/libewf_single_files.h"
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER ) && SIZEOF_WCHAR_T != 2 && SIZEOF_WCHAR_T != 4
 #error Unsupported size of wchar_t
@@ -3193,8 +3197,9 @@ int ewf_test_handle_get_root_file_entry(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
-/* TODO fix test */
+#if defined( TODO )
+/* TODO fix test
+ */
 	result = libewf_handle_get_root_file_entry(
 	          handle,
 	          &root_file_entry,
@@ -3230,7 +3235,8 @@ int ewf_test_handle_get_root_file_entry(
 		 "error",
 		 error );
 	}
-#endif
+#endif /* defined( TODO ) */
+
 	/* Test error cases
 	 */
 	result = libewf_handle_get_root_file_entry(
@@ -4462,6 +4468,1664 @@ on_error:
 	return( 0 );
 }
 
+#if defined( HAVE_WRITE_SUPPORT )
+
+/* Creates a temporary EWF image for unit testing
+ * Returns 1 if successful or 0 if not
+ */
+int ewf_test_handle_create_temp_image(
+     const char *base_filename,
+     uint8_t format,
+     int8_t compression_level,
+     uint8_t compression_flags )
+{
+	uint8_t buffer[ 65536 ];
+	uint8_t md5_hash[ 16 ] = {
+		0x01, 0x23, 0x45, 0x67, 0x89, 0xab, 0xcd, 0xef,
+		0xfe, 0xdc, 0xba, 0x98, 0x76, 0x54, 0x32, 0x10 };
+	uint8_t sha1_hash[ 20 ] = {
+		0x01, 0x23, 0x45, 0x67, 0x89, 0xab, 0xcd, 0xef,
+		0xfe, 0xdc, 0xba, 0x98, 0x76, 0x54, 0x32, 0x10,
+		0x11, 0x22, 0x33, 0x44 };
+	char *filenames[ 1 ];
+
+	libcerror_error_t *error = NULL;
+	libewf_handle_t *handle  = NULL;
+	size_t byte_index        = 0;
+	ssize_t write_count      = 0;
+	int result               = 0;
+
+	filenames[ 0 ] = (char *) base_filename;
+
+	for( byte_index = 0;
+	     byte_index < sizeof( buffer );
+	     byte_index++ )
+	{
+		buffer[ byte_index ] = (uint8_t) ( ( byte_index * 31 + 17 ) & 0xff );
+	}
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBEWF_OPEN_WRITE,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_format(
+	          handle,
+	          format,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_media_size(
+	          handle,
+	          (size64_t) sizeof( buffer ),
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_bytes_per_sector(
+	          handle,
+	          512,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_sectors_per_chunk(
+	          handle,
+	          64,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_compression_values(
+	          handle,
+	          compression_level,
+	          compression_flags,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_utf8_header_value(
+	          handle,
+	          (const uint8_t *) "case_number",
+	          11,
+	          (const uint8_t *) "CASE-1",
+	          6,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_utf8_header_value(
+	          handle,
+	          (const uint8_t *) "description",
+	          11,
+	          (const uint8_t *) "Test image",
+	          10,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_utf8_header_value(
+	          handle,
+	          (const uint8_t *) "examiner_name",
+	          13,
+	          (const uint8_t *) "Examiner",
+	          8,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_utf8_header_value(
+	          handle,
+	          (const uint8_t *) "evidence_number",
+	          15,
+	          (const uint8_t *) "EV-1",
+	          4,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_utf8_header_value(
+	          handle,
+	          (const uint8_t *) "notes",
+	          5,
+	          (const uint8_t *) "Notes",
+	          5,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_md5_hash(
+	          handle,
+	          md5_hash,
+	          16,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_sha1_hash(
+	          handle,
+	          sha1_hash,
+	          20,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_append_acquiry_error(
+	          handle,
+	          10,
+	          2,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_append_session(
+	          handle,
+	          0,
+	          128,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_append_track(
+	          handle,
+	          0,
+	          128,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	write_count = libewf_handle_write_buffer(
+	               handle,
+	               buffer,
+	               sizeof( buffer ),
+	               &error );
+
+	EWF_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) sizeof( buffer ) );
+
+	write_count = libewf_handle_write_finalize(
+	               handle,
+	               &error );
+
+	EWF_TEST_ASSERT_NOT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( handle != NULL )
+	{
+		libewf_handle_free(
+		 &handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests write and read roundtrips across EWF formats plus additional handle APIs
+ * Returns 1 if successful or 0 if not
+ */
+int ewf_test_handle_read_write_formats(
+     void )
+{
+	uint8_t formats[ 7 ] = {
+		LIBEWF_FORMAT_ENCASE6,
+		LIBEWF_FORMAT_SMART,
+		LIBEWF_FORMAT_EWFX,
+		LIBEWF_FORMAT_ENCASE5,
+		LIBEWF_FORMAT_LINEN6,
+		LIBEWF_FORMAT_FTK_IMAGER,
+		LIBEWF_FORMAT_ENCASE1 };
+	const char *base_names[ 7 ] = {
+		"ewf_test_fmt_e01",
+		"ewf_test_fmt_s01",
+		"ewf_test_fmt_ex01",
+		"ewf_test_fmt_e01_5",
+		"ewf_test_fmt_linen6",
+		"ewf_test_fmt_ftk",
+		"ewf_test_fmt_e01_1" };
+	const char *output_names[ 7 ] = {
+		"ewf_test_fmt_e01.E01",
+		"ewf_test_fmt_s01.s01",
+		"ewf_test_fmt_ex01.e01",
+		"ewf_test_fmt_e01_5.E01",
+		"ewf_test_fmt_linen6.E01",
+		"ewf_test_fmt_ftk.E01",
+		"ewf_test_fmt_e01_1.E01" };
+	uint8_t read_buffer[ 1024 ];
+	char filename_buffer[ 256 ];
+	char *filenames[ 1 ];
+
+	libcerror_error_t *error         = NULL;
+	libewf_handle_t *cloned_handle   = NULL;
+	libewf_handle_t *handle          = NULL;
+	size64_t maximum_segment_size    = 0;
+	size_t filename_size             = 0;
+	ssize_t read_count               = 0;
+	off64_t offset                   = 0;
+	int format_index                 = 0;
+	int result                       = 0;
+
+	for( format_index = 0;
+	     format_index < 7;
+	     format_index++ )
+	{
+		result = ewf_test_handle_create_temp_image(
+		          base_names[ format_index ],
+		          formats[ format_index ],
+		          LIBEWF_COMPRESSION_FAST,
+		          0 );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libewf_handle_initialize(
+		          &handle,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libewf_handle_set_maximum_number_of_open_handles(
+		          handle,
+		          16,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		filenames[ 0 ] = (char *) output_names[ format_index ];
+
+		result = libewf_handle_open(
+		          handle,
+		          filenames,
+		          1,
+		          LIBEWF_OPEN_READ,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libewf_handle_segment_files_corrupted(
+		          handle,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 0 );
+
+		result = libewf_handle_get_segment_filename_size(
+		          handle,
+		          &filename_size,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libewf_handle_get_segment_filename(
+		          handle,
+		          filename_buffer,
+		          sizeof( filename_buffer ),
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libewf_handle_get_filename_size(
+		          handle,
+		          &filename_size,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libewf_handle_get_filename(
+		          handle,
+		          filename_buffer,
+		          sizeof( filename_buffer ),
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libewf_handle_get_maximum_segment_size(
+		          handle,
+		          &maximum_segment_size,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		read_count = libewf_handle_read_buffer(
+		              handle,
+		              read_buffer,
+		              sizeof( read_buffer ),
+		              &error );
+
+		EWF_TEST_ASSERT_EQUAL_SSIZE(
+		 "read_count",
+		 read_count,
+		 (ssize_t) sizeof( read_buffer ) );
+
+		read_count = libewf_handle_read_random(
+		              handle,
+		              read_buffer,
+		              sizeof( read_buffer ),
+		              32768,
+		              &error );
+
+		EWF_TEST_ASSERT_EQUAL_SSIZE(
+		 "read_count",
+		 read_count,
+		 (ssize_t) sizeof( read_buffer ) );
+
+		offset = libewf_handle_seek_offset(
+		          handle,
+		          0,
+		          SEEK_END,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT64(
+		 "offset",
+		 (int64_t) offset,
+		 (int64_t) 65536 );
+
+		result = libewf_handle_clone(
+		          &cloned_handle,
+		          handle,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		EWF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libewf_handle_close(
+		          handle,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 0 );
+
+		result = libewf_handle_free(
+		          &handle,
+		          &error );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		remove(
+		 output_names[ format_index ] );
+	}
+	/* Test write-handle segment and delta segment filename / size getters and setters
+	 */
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	filenames[ 0 ] = (char *) "ewf_test_fmt_seg";
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBEWF_OPEN_WRITE,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_segment_filename(
+	          handle,
+	          "ewf_test_fmt_seg2",
+	          17,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_maximum_segment_size(
+	          handle,
+	          (size64_t) ( 10 * 1024 * 1024 ),
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_delta_segment_filename(
+	          handle,
+	          "ewf_test_fmt_delta",
+	          18,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_get_delta_segment_filename_size(
+	          handle,
+	          &filename_size,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_get_delta_segment_filename(
+	          handle,
+	          filename_buffer,
+	          sizeof( filename_buffer ),
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_maximum_delta_segment_size(
+	          handle,
+	          (size64_t) ( 10 * 1024 * 1024 ),
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_get_maximum_delta_segment_size(
+	          handle,
+	          &maximum_segment_size,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	remove(
+	 "ewf_test_fmt_seg2.E01" );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( cloned_handle != NULL )
+	{
+		libewf_handle_free(
+		 &cloned_handle,
+		 NULL );
+	}
+	if( handle != NULL )
+	{
+		libewf_handle_free(
+		 &handle,
+		 NULL );
+	}
+	for( format_index = 0;
+	     format_index < 7;
+	     format_index++ )
+	{
+		remove(
+		 output_names[ format_index ] );
+	}
+	remove(
+	 "ewf_test_fmt_seg2.E01" );
+
+	return( 0 );
+}
+
+/* Tests chunk reading, delta segment read/write, and write resume
+ * Returns 1 if successful or 0 if not
+ */
+int ewf_test_handle_chunk_delta_resume(
+     void )
+{
+	uint8_t chunk_buffer[ 65536 ];
+	uint8_t uncompressed_buffer[ 65536 ];
+	uint8_t checksum_buffer[ 4 ];
+	uint8_t patch_buffer[ 32768 ];
+	uint8_t verify_buffer[ 512 ];
+	char *filenames[ 2 ];
+
+	libcerror_error_t *error = NULL;
+	libewf_handle_t *handle  = NULL;
+	size_t uncompressed_size = sizeof( uncompressed_buffer );
+	ssize_t read_count       = 0;
+	ssize_t write_count      = 0;
+	uint32_t chunk_checksum  = 0;
+	int8_t is_compressed     = 0;
+	int8_t read_checksum     = 0;
+	int result               = 0;
+
+	if( memory_set(
+	     patch_buffer,
+	     0xaa,
+	     sizeof( patch_buffer ) ) == NULL )
+	{
+		goto on_error;
+	}
+	/* 1. Create base E01 image and test read_chunk + prepare_read_chunk
+	 */
+	result = ewf_test_handle_create_temp_image(
+	          "ewf_test_delta_base",
+	          LIBEWF_FORMAT_ENCASE6,
+	          LIBEWF_COMPRESSION_FAST,
+	          0 );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	filenames[ 0 ] = (char *) "ewf_test_delta_base.E01";
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBEWF_OPEN_READ,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	read_count = libewf_handle_read_chunk(
+	              handle,
+	              chunk_buffer,
+	              sizeof( chunk_buffer ),
+	              &is_compressed,
+	              checksum_buffer,
+	              &chunk_checksum,
+	              &read_checksum,
+	              &error );
+
+	EWF_TEST_ASSERT_NOT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	uncompressed_size = sizeof( uncompressed_buffer );
+
+	read_count = libewf_handle_prepare_read_chunk(
+	              handle,
+	              chunk_buffer,
+	              (size_t) read_count,
+	              uncompressed_buffer,
+	              &uncompressed_size,
+	              is_compressed,
+	              chunk_checksum,
+	              read_checksum,
+	              &error );
+
+	EWF_TEST_ASSERT_NOT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 2. Open READ_WRITE with delta segment file, write patched bytes, close, and re-open
+	 */
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBEWF_OPEN_READ_WRITE,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_delta_segment_filename(
+	          handle,
+	          "ewf_test_delta_seg",
+	          18,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	write_count = libewf_handle_write_random(
+	               handle,
+	               patch_buffer,
+	               sizeof( patch_buffer ),
+	               0,
+	               &error );
+
+	EWF_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) sizeof( patch_buffer ) );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Re-open with both base E01 and delta d01 and verify patched bytes
+	 */
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	filenames[ 0 ] = (char *) "ewf_test_delta_base.E01";
+	filenames[ 1 ] = (char *) "ewf_test_delta_seg.d01";
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          2,
+	          LIBEWF_OPEN_READ,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	read_count = libewf_handle_read_random(
+	              handle,
+	              verify_buffer,
+	              sizeof( verify_buffer ),
+	              0,
+	              &error );
+
+	EWF_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) sizeof( verify_buffer ) );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 3. Test WRITE_RESUME on an unfinalized E01 image
+	 */
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	filenames[ 0 ] = (char *) "ewf_test_resume";
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBEWF_OPEN_WRITE,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_set_media_size(
+	          handle,
+	          (size64_t) 65536,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	write_count = libewf_handle_write_buffer(
+	               handle,
+	               uncompressed_buffer,
+	               32768,
+	               &error );
+
+	EWF_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) 32768 );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	filenames[ 0 ] = (char *) "ewf_test_resume.E01";
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBEWF_OPEN_WRITE_RESUME,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	write_count = libewf_handle_write_buffer(
+	               handle,
+	               uncompressed_buffer,
+	               32768,
+	               &error );
+
+	EWF_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) 32768 );
+
+	write_count = libewf_handle_write_finalize(
+	               handle,
+	               &error );
+
+	EWF_TEST_ASSERT_NOT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	remove(
+	 "ewf_test_delta_base.E01" );
+	remove(
+	 "ewf_test_delta_seg.d01" );
+	remove(
+	 "ewf_test_resume.E01" );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( handle != NULL )
+	{
+		libewf_handle_free(
+		 &handle,
+		 NULL );
+	}
+	remove(
+	 "ewf_test_delta_base.E01" );
+	remove(
+	 "ewf_test_delta_seg.d01" );
+	remove(
+	 "ewf_test_resume.E01" );
+
+	return( 0 );
+}
+
+#if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
+
+/* Tests single file entries and path lookups on an open handle
+ * Returns 1 if successful or 0 if not
+ */
+int ewf_test_handle_file_entries(
+     void )
+{
+	uint8_t read_buffer[ 256 ];
+	uint16_t utf16_dir_name[ 4 ]  = { 'd', 'i', 'r', 0 };
+	uint16_t utf16_file_name[ 9 ] = { 'f', 'i', 'l', 'e', '.', 't', 'x', 't', 0 };
+	uint16_t utf16_path[ 14 ]     = { '\\', 'd', 'i', 'r', '\\', 'f', 'i', 'l', 'e', '.', 't', 'x', 't', 0 };
+	uint16_t utf16_sub_path[ 13 ] = { 'd', 'i', 'r', '\\', 'f', 'i', 'l', 'e', '.', 't', 'x', 't', 0 };
+	char *filenames[ 1 ];
+
+	libcdata_tree_node_t *dir_node                = NULL;
+	libcdata_tree_node_t *file_node               = NULL;
+	libcdata_tree_node_t *root_node               = NULL;
+	libcerror_error_t *error                      = NULL;
+	libewf_file_entry_t *dir_file_entry           = NULL;
+	libewf_file_entry_t *file_entry               = NULL;
+	libewf_file_entry_t *root_file_entry          = NULL;
+	libewf_handle_t *handle                       = NULL;
+	libewf_internal_handle_t *internal_handle     = NULL;
+	libewf_single_file_entry_t *dir_single_entry  = NULL;
+	libewf_single_file_entry_t *file_single_entry = NULL;
+	libewf_single_file_entry_t *root_single_entry = NULL;
+	uint8_t *name_copy                            = NULL;
+	ssize_t read_count                            = 0;
+	off64_t offset                                = 0;
+	int number_of_sub_entries                     = 0;
+	int result                                    = 0;
+
+	result = ewf_test_handle_create_temp_image(
+	          "ewf_test_fe_base",
+	          LIBEWF_FORMAT_ENCASE6,
+	          LIBEWF_COMPRESSION_NONE,
+	          0 );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_initialize(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	filenames[ 0 ] = (char *) "ewf_test_fe_base.E01";
+
+	result = libewf_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBEWF_OPEN_READ,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_handle = (libewf_internal_handle_t *) handle;
+
+	/* Build root -> dir -> file.txt tree on internal_handle->single_files
+	 */
+	result = libewf_single_file_entry_initialize(
+	          &root_single_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	root_single_entry->type = LIBEWF_FILE_ENTRY_TYPE_DIRECTORY;
+
+	result = libcdata_tree_node_initialize(
+	          &root_node,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcdata_tree_node_set_value(
+	          root_node,
+	          (intptr_t *) root_single_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	root_single_entry = NULL;
+
+	result = libewf_single_file_entry_initialize(
+	          &dir_single_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	dir_single_entry->type = LIBEWF_FILE_ENTRY_TYPE_DIRECTORY;
+
+	name_copy = (uint8_t *) memory_allocate(
+	                         4 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "name_copy",
+	 name_copy );
+
+	if( memory_copy(
+	     name_copy,
+	     "dir",
+	     4 ) == NULL )
+	{
+		memory_free(
+		 name_copy );
+
+		goto on_error;
+	}
+	dir_single_entry->name      = name_copy;
+	dir_single_entry->name_size = 4;
+	name_copy                   = NULL;
+
+	result = libcdata_tree_node_initialize(
+	          &dir_node,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcdata_tree_node_set_value(
+	          dir_node,
+	          (intptr_t *) dir_single_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	dir_single_entry = NULL;
+
+	result = libewf_single_file_entry_initialize(
+	          &file_single_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	file_single_entry->type        = LIBEWF_FILE_ENTRY_TYPE_FILE;
+	file_single_entry->size        = 1024;
+	file_single_entry->data_offset = 0;
+	file_single_entry->data_size   = 1024;
+
+	name_copy = (uint8_t *) memory_allocate(
+	                         9 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "name_copy",
+	 name_copy );
+
+	if( memory_copy(
+	     name_copy,
+	     "file.txt",
+	     9 ) == NULL )
+	{
+		memory_free(
+		 name_copy );
+
+		goto on_error;
+	}
+	file_single_entry->name      = name_copy;
+	file_single_entry->name_size = 9;
+	name_copy                    = NULL;
+
+	result = libcdata_tree_node_initialize(
+	          &file_node,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcdata_tree_node_set_value(
+	          file_node,
+	          (intptr_t *) file_single_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	file_single_entry = NULL;
+
+	result = libcdata_tree_node_append_node(
+	          dir_node,
+	          file_node,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	file_node = NULL;
+
+	result = libcdata_tree_node_append_node(
+	          root_node,
+	          dir_node,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	dir_node = NULL;
+
+	internal_handle->single_files->root_file_entry_node = root_node;
+	root_node                                           = NULL;
+
+	/* Test root file entry, sub entries, name/path lookups, and read/seek
+	 */
+	result = libewf_handle_get_root_file_entry(
+	          handle,
+	          &root_file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_get_number_of_sub_file_entries(
+	          root_file_entry,
+	          &number_of_sub_entries,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "number_of_sub_entries",
+	 number_of_sub_entries,
+	 1 );
+
+	result = libewf_file_entry_get_sub_file_entry(
+	          root_file_entry,
+	          0,
+	          &dir_file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_get_sub_file_entry_by_utf8_name(
+	          dir_file_entry,
+	          (const uint8_t *) "file.txt",
+	          8,
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_get_sub_file_entry_by_utf16_name(
+	          dir_file_entry,
+	          utf16_file_name,
+	          8,
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_get_sub_file_entry_by_utf8_path(
+	          root_file_entry,
+	          (const uint8_t *) "dir\\file.txt",
+	          12,
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_get_sub_file_entry_by_utf16_path(
+	          root_file_entry,
+	          utf16_sub_path,
+	          12,
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_get_sub_file_entry_by_utf16_name(
+	          root_file_entry,
+	          utf16_dir_name,
+	          3,
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_get_file_entry_by_utf8_path(
+	          handle,
+	          (const uint8_t *) "\\dir\\file.txt",
+	          13,
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test file_entry read_buffer, seek_offset, get_offset, read_random
+	 */
+	read_count = libewf_file_entry_read_buffer(
+	              file_entry,
+	              read_buffer,
+	              sizeof( read_buffer ),
+	              &error );
+
+	EWF_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) sizeof( read_buffer ) );
+
+	result = libewf_file_entry_get_offset(
+	          file_entry,
+	          &offset,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 (int64_t) offset,
+	 (int64_t) sizeof( read_buffer ) );
+
+	offset = libewf_file_entry_seek_offset(
+	          file_entry,
+	          128,
+	          SEEK_SET,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 (int64_t) offset,
+	 (int64_t) 128 );
+
+	offset = libewf_file_entry_seek_offset(
+	          file_entry,
+	          0,
+	          SEEK_END,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 (int64_t) offset,
+	 (int64_t) 1024 );
+
+	read_count = libewf_file_entry_read_random(
+	              file_entry,
+	              read_buffer,
+	              sizeof( read_buffer ),
+	              64,
+	              &error );
+
+	EWF_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) sizeof( read_buffer ) );
+
+	result = libewf_file_entry_free(
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_get_file_entry_by_utf16_path(
+	          handle,
+	          utf16_path,
+	          13,
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &dir_file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_file_entry_free(
+	          &root_file_entry,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_handle_close(
+	          handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libewf_handle_free(
+	          &handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	remove(
+	 "ewf_test_fe_base.E01" );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_entry != NULL )
+	{
+		libewf_file_entry_free(
+		 &file_entry,
+		 NULL );
+	}
+	if( dir_file_entry != NULL )
+	{
+		libewf_file_entry_free(
+		 &dir_file_entry,
+		 NULL );
+	}
+	if( root_file_entry != NULL )
+	{
+		libewf_file_entry_free(
+		 &root_file_entry,
+		 NULL );
+	}
+	if( file_node != NULL )
+	{
+		libcdata_tree_node_free(
+		 &file_node,
+		 (int (*)(intptr_t **, libcerror_error_t **)) &libewf_single_file_entry_free,
+		 NULL );
+	}
+	if( dir_node != NULL )
+	{
+		libcdata_tree_node_free(
+		 &dir_node,
+		 (int (*)(intptr_t **, libcerror_error_t **)) &libewf_single_file_entry_free,
+		 NULL );
+	}
+	if( root_node != NULL )
+	{
+		libcdata_tree_node_free(
+		 &root_node,
+		 (int (*)(intptr_t **, libcerror_error_t **)) &libewf_single_file_entry_free,
+		 NULL );
+	}
+	if( file_single_entry != NULL )
+	{
+		libewf_single_file_entry_free(
+		 &file_single_entry,
+		 NULL );
+	}
+	if( dir_single_entry != NULL )
+	{
+		libewf_single_file_entry_free(
+		 &dir_single_entry,
+		 NULL );
+	}
+	if( root_single_entry != NULL )
+	{
+		libewf_single_file_entry_free(
+		 &root_single_entry,
+		 NULL );
+	}
+	if( handle != NULL )
+	{
+		libewf_handle_free(
+		 &handle,
+		 NULL );
+	}
+	remove(
+	 "ewf_test_fe_base.E01" );
+
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
+
+#endif /* defined( HAVE_WRITE_SUPPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -4485,6 +6149,9 @@ int main(
 	int filename_index               = 0;
 	int number_of_filenames          = 0;
 	int result                       = 0;
+#if defined( HAVE_WRITE_SUPPORT )
+	int use_temp_source              = 0;
+#endif
 
 	while( ( option = ewf_test_getopt(
 	                   argc,
@@ -4527,7 +6194,45 @@ int main(
 	 "libewf_handle_clone",
 	 ewf_test_handle_clone );
 
+#if defined( HAVE_WRITE_SUPPORT )
+
+	EWF_TEST_RUN(
+	 "ewf_test_handle_read_write_formats",
+	 ewf_test_handle_read_write_formats );
+
+	EWF_TEST_RUN(
+	 "ewf_test_handle_chunk_delta_resume",
+	 ewf_test_handle_chunk_delta_resume );
+
+#if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
+
+	EWF_TEST_RUN(
+	 "ewf_test_handle_file_entries",
+	 ewf_test_handle_file_entries );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
+
+#endif /* defined( HAVE_WRITE_SUPPORT ) */
+
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
+#if defined( HAVE_WRITE_SUPPORT )
+	if( source == NULL )
+	{
+		result = ewf_test_handle_create_temp_image(
+		          "ewf_test_handle_tmp",
+		          LIBEWF_FORMAT_ENCASE6,
+		          LIBEWF_COMPRESSION_FAST,
+		          0 );
+
+		EWF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		source          = _SYSTEM_STRING( "ewf_test_handle_tmp.E01" );
+		use_temp_source = 1;
+	}
+#endif
 	if( source != NULL )
 	{
 		string_length = system_string_length(
@@ -4707,13 +6412,17 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_open_read_segment_file_section_data */
+		/* TODO: add tests for libewf_internal_handle_open_read_segment_file_section_data
+		 */
 
-		/* TODO: add tests for libewf_internal_handle_open_read_segment_files */
+		/* TODO: add tests for libewf_internal_handle_open_read_segment_files
+		 */
 
-		/* TODO: add tests for libewf_internal_handle_open_file_io_pool */
+		/* TODO: add tests for libewf_internal_handle_open_file_io_pool
+		 */
 
-		/* TODO: add tests for libewf_internal_handle_read_buffer_from_file_io_pool */
+		/* TODO: add tests for libewf_internal_handle_read_buffer_from_file_io_pool
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -4729,41 +6438,51 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_write_buffer_to_file_io_pool */
+		/* TODO: add tests for libewf_internal_handle_write_buffer_to_file_io_pool
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
-		/* TODO: add tests for libewf_handle_write_buffer */
+		/* TODO: add tests for libewf_handle_write_buffer
+		 */
 
-		/* TODO: add tests for libewf_handle_write_random */
+		/* TODO: add tests for libewf_handle_write_random
+		 */
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_read_data_chunk_from_file_io_pool */
+		/* TODO: add tests for libewf_internal_handle_read_data_chunk_from_file_io_pool
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
-		/* TODO: add tests for libewf_handle_read_data_chunk */
+		/* TODO: add tests for libewf_handle_read_data_chunk
+		 */
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_write_data_chunk_to_file_io_pool */
+		/* TODO: add tests for libewf_internal_handle_write_data_chunk_to_file_io_pool
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
-		/* TODO: add tests for libewf_handle_write_data_chunk */
+		/* TODO: add tests for libewf_handle_write_data_chunk
+		 */
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_write_finalize_file_io_pool */
+		/* TODO: add tests for libewf_internal_handle_write_finalize_file_io_pool
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
-		/* TODO: add tests for libewf_handle_write_finalize */
+		/* TODO: add tests for libewf_handle_write_finalize
+		 */
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_seek_offset */
+		/* TODO: add tests for libewf_internal_handle_seek_offset
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -4777,20 +6496,25 @@ int main(
 		 ewf_test_handle_get_offset,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_maximum_number_of_open_handles */
+		/* TODO: add tests for libewf_handle_set_maximum_number_of_open_handles
+		 */
 
-		/* TODO: add tests for libewf_handle_segment_files_corrupted */
+		/* TODO: add tests for libewf_handle_segment_files_corrupted
+		 */
 
-		/* TODO: add tests for libewf_handle_segment_files_encrypted */
+		/* TODO: add tests for libewf_handle_segment_files_encrypted
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_segment_filename_size",
 		 ewf_test_handle_get_segment_filename_size,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_segment_filename */
+		/* TODO: add tests for libewf_handle_get_segment_filename
+		 */
 
-		/* TODO: add tests for libewf_handle_set_segment_filename */
+		/* TODO: add tests for libewf_handle_set_segment_filename
+		 */
 
 #if defined( HAVE_WIDE_CHARACTER_TYPE )
 
@@ -4799,9 +6523,11 @@ int main(
 		 ewf_test_handle_get_segment_filename_size_wide,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_segment_filename_wide */
+		/* TODO: add tests for libewf_handle_get_segment_filename_wide
+		 */
 
-		/* TODO: add tests for libewf_handle_set_segment_filename_wide */
+		/* TODO: add tests for libewf_handle_set_segment_filename_wide
+		 */
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
@@ -4810,14 +6536,16 @@ int main(
 		 ewf_test_handle_get_maximum_segment_size,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_maximum_segment_size */
+		/* TODO: add tests for libewf_handle_set_maximum_segment_size
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_filename_size",
 		 ewf_test_handle_get_filename_size,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_filename */
+		/* TODO: add tests for libewf_handle_get_filename
+		 */
 
 #if defined( HAVE_WIDE_CHARACTER_TYPE )
 
@@ -4826,13 +6554,15 @@ int main(
 		 ewf_test_handle_get_filename_size_wide,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_filename_wide */
+		/* TODO: add tests for libewf_handle_get_filename_wide
+		 */
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_get_file_io_handle */
+		/* TODO: add tests for libewf_internal_handle_get_file_io_handle
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -4843,9 +6573,11 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_get_media_values */
+		/* TODO: add tests for libewf_internal_handle_get_media_values
+		 */
 
-		/* TODO: add tests for libewf_internal_handle_set_media_values */
+		/* TODO: add tests for libewf_internal_handle_set_media_values
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -4856,33 +6588,39 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_get_file_entry_by_utf8_path */
+		/* TODO: add tests for libewf_internal_handle_get_file_entry_by_utf8_path
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
-		/* TODO: add tests for libewf_handle_get_file_entry_by_utf8_path */
+		/* TODO: add tests for libewf_handle_get_file_entry_by_utf8_path
+		 */
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_get_file_entry_by_utf16_path */
+		/* TODO: add tests for libewf_internal_handle_get_file_entry_by_utf16_path
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
-		/* TODO: add tests for libewf_handle_get_file_entry_by_utf16_path */
+		/* TODO: add tests for libewf_handle_get_file_entry_by_utf16_path
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_sectors_per_chunk",
 		 ewf_test_handle_get_sectors_per_chunk,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_sectors_per_chunk */
+		/* TODO: add tests for libewf_handle_set_sectors_per_chunk
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_bytes_per_sector",
 		 ewf_test_handle_get_bytes_per_sector,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_bytes_per_sector */
+		/* TODO: add tests for libewf_handle_set_bytes_per_sector
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_number_of_sectors",
@@ -4899,133 +6637,171 @@ int main(
 		 ewf_test_handle_get_error_granularity,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_error_granularity */
+		/* TODO: add tests for libewf_handle_set_error_granularity
+		 */
 
-		/* TODO: add tests for libewf_handle_set_compression_method */
+		/* TODO: add tests for libewf_handle_set_compression_method
+		 */
 
-		/* TODO: add tests for libewf_handle_get_compression_values */
+		/* TODO: add tests for libewf_handle_get_compression_values
+		 */
 
-		/* TODO: add tests for libewf_handle_set_compression_values */
+		/* TODO: add tests for libewf_handle_set_compression_values
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_media_size",
 		 ewf_test_handle_get_media_size,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_media_size */
+		/* TODO: add tests for libewf_handle_set_media_size
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_media_type",
 		 ewf_test_handle_get_media_type,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_media_type */
+		/* TODO: add tests for libewf_handle_set_media_type
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_media_flags",
 		 ewf_test_handle_get_media_flags,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_media_flags */
+		/* TODO: add tests for libewf_handle_set_media_flags
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_format",
 		 ewf_test_handle_get_format,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_format */
+		/* TODO: add tests for libewf_handle_set_format
+		 */
 
-		/* TODO: add tests for libewf_handle_get_segment_file_version */
+		/* TODO: add tests for libewf_handle_get_segment_file_version
+		 */
 
-		/* TODO: add tests for libewf_handle_get_segment_file_set_identifier */
+		/* TODO: add tests for libewf_handle_get_segment_file_set_identifier
+		 */
 
-		/* TODO: add tests for libewf_handle_set_segment_file_set_identifier */
+		/* TODO: add tests for libewf_handle_set_segment_file_set_identifier
+		 */
 
-		/* TODO: add tests for libewf_handle_get_md5_hash */
+		/* TODO: add tests for libewf_handle_get_md5_hash
+		 */
 
-		/* TODO: add tests for libewf_handle_set_md5_hash */
+		/* TODO: add tests for libewf_handle_set_md5_hash
+		 */
 
-		/* TODO: add tests for libewf_handle_get_sha1_hash */
+		/* TODO: add tests for libewf_handle_get_sha1_hash
+		 */
 
-		/* TODO: add tests for libewf_handle_set_sha1_hash */
+		/* TODO: add tests for libewf_handle_set_sha1_hash
+		 */
 
-		/* TODO: add tests for libewf_handle_set_read_zero_chunk_on_error */
+		/* TODO: add tests for libewf_handle_set_read_zero_chunk_on_error
+		 */
 
-		/* TODO: add tests for libewf_handle_copy_media_values */
+		/* TODO: add tests for libewf_handle_copy_media_values
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_number_of_acquiry_errors",
 		 ewf_test_handle_get_number_of_acquiry_errors,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_acquiry_error */
+		/* TODO: add tests for libewf_handle_get_acquiry_error
+		 */
 
-		/* TODO: add tests for libewf_handle_append_acquiry_error */
+		/* TODO: add tests for libewf_handle_append_acquiry_error
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_number_of_checksum_errors",
 		 ewf_test_handle_get_number_of_checksum_errors,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_checksum_error */
+		/* TODO: add tests for libewf_handle_get_checksum_error
+		 */
 
-		/* TODO: add tests for libewf_handle_append_checksum_error */
+		/* TODO: add tests for libewf_handle_append_checksum_error
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_number_of_sessions",
 		 ewf_test_handle_get_number_of_sessions,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_session */
+		/* TODO: add tests for libewf_handle_get_session
+		 */
 
-		/* TODO: add tests for libewf_handle_append_session */
+		/* TODO: add tests for libewf_handle_append_session
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_number_of_tracks",
 		 ewf_test_handle_get_number_of_tracks,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_track */
+		/* TODO: add tests for libewf_handle_get_track
+		 */
 
-		/* TODO: add tests for libewf_handle_append_track */
+		/* TODO: add tests for libewf_handle_append_track
+		 */
 
-		/* TODO: add tests for libewf_handle_get_header_codepage */
+		/* TODO: add tests for libewf_handle_get_header_codepage
+		 */
 
-		/* TODO: add tests for libewf_handle_set_header_codepage */
+		/* TODO: add tests for libewf_handle_set_header_codepage
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_header_values_date_format",
 		 ewf_test_handle_get_header_values_date_format,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_set_header_values_date_format */
+		/* TODO: add tests for libewf_handle_set_header_values_date_format
+		 */
 
 		EWF_TEST_RUN_WITH_ARGS(
 		 "libewf_handle_get_number_of_header_values",
 		 ewf_test_handle_get_number_of_header_values,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_header_value_identifier_size */
+		/* TODO: add tests for libewf_handle_get_header_value_identifier_size
+		 */
 
-		/* TODO: add tests for libewf_handle_get_header_value_identifier */
+		/* TODO: add tests for libewf_handle_get_header_value_identifier
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf8_header_value_size */
+		/* TODO: add tests for libewf_handle_get_utf8_header_value_size
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf8_header_value */
+		/* TODO: add tests for libewf_handle_get_utf8_header_value
+		 */
 
-		/* TODO: add tests for libewf_handle_set_utf8_header_value */
+		/* TODO: add tests for libewf_handle_set_utf8_header_value
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf16_header_value_size */
+		/* TODO: add tests for libewf_handle_get_utf16_header_value_size
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf16_header_value */
+		/* TODO: add tests for libewf_handle_get_utf16_header_value
+		 */
 
-		/* TODO: add tests for libewf_handle_set_utf16_header_value */
+		/* TODO: add tests for libewf_handle_set_utf16_header_value
+		 */
 
-		/* TODO: add tests for libewf_handle_copy_header_values */
+		/* TODO: add tests for libewf_handle_copy_header_values
+		 */
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
-		/* TODO: add tests for libewf_internal_handle_parse_hash_values */
+		/* TODO: add tests for libewf_internal_handle_parse_hash_values
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -5034,21 +6810,29 @@ int main(
 		 ewf_test_handle_get_number_of_hash_values,
 		 handle );
 
-		/* TODO: add tests for libewf_handle_get_hash_value_identifier_size */
+		/* TODO: add tests for libewf_handle_get_hash_value_identifier_size
+		 */
 
-		/* TODO: add tests for libewf_handle_get_hash_value_identifier */
+		/* TODO: add tests for libewf_handle_get_hash_value_identifier
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf8_hash_value_size */
+		/* TODO: add tests for libewf_handle_get_utf8_hash_value_size
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf8_hash_value */
+		/* TODO: add tests for libewf_handle_get_utf8_hash_value
+		 */
 
-		/* TODO: add tests for libewf_handle_set_utf8_hash_value */
+		/* TODO: add tests for libewf_handle_set_utf8_hash_value
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf16_hash_value_size */
+		/* TODO: add tests for libewf_handle_get_utf16_hash_value_size
+		 */
 
-		/* TODO: add tests for libewf_handle_get_utf16_hash_value */
+		/* TODO: add tests for libewf_handle_get_utf16_hash_value
+		 */
 
-		/* TODO: add tests for libewf_handle_set_utf16_hash_value */
+		/* TODO: add tests for libewf_handle_set_utf16_hash_value
+		 */
 
 		/* Clean up
 		 */
@@ -5109,9 +6893,23 @@ int main(
 	}
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 
+#if defined( HAVE_WRITE_SUPPORT )
+	if( use_temp_source != 0 )
+	{
+		remove(
+		 "ewf_test_handle_tmp.E01" );
+	}
+#endif
 	return( EXIT_SUCCESS );
 
 on_error:
+#if defined( HAVE_WRITE_SUPPORT )
+	if( use_temp_source != 0 )
+	{
+		remove(
+		 "ewf_test_handle_tmp.E01" );
+	}
+#endif
 	if( error != NULL )
 	{
 		libcerror_error_free(

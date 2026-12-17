@@ -170,7 +170,7 @@ int platform_get_operating_system(
 	/* Have configure determine the operating system
 	 */
 	operating_system = LIBEWF_OPERATING_SYSTEM;
-#endif
+#endif /* defined( WINAPI ) */
 
 	operating_system_size = 1 + narrow_string_length(
 	                             operating_system );
@@ -261,7 +261,8 @@ int platform_get_operating_system(
 			return( -1 );
 		}
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 

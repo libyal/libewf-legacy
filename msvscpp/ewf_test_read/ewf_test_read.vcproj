@@ -176,6 +176,10 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
+				RelativePath="..\..\tests\ewf_test_getopt.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\tests\ewf_test_read.c"
 				>
 			</File>
@@ -190,11 +194,19 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\tests\ewf_test_getopt.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\tests\ewf_test_libcerror.h"
 				>
 			</File>
 			<File
 				RelativePath="..\..\tests\ewf_test_libewf.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\tests\ewf_test_macros.h"
 				>
 			</File>
 		</Filter>

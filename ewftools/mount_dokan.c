@@ -879,11 +879,11 @@ NTSTATUS __stdcall mount_dokan_ReadFile(
 		goto on_error;
 	}
 	read_count = mount_file_entry_read_buffer_at_offset(
-		      (mount_file_entry_t *) file_info->Context,
-		      buffer,
-		      (size_t) number_of_bytes_to_read,
-		      (off64_t) offset,
-		      &error );
+	              (mount_file_entry_t *) file_info->Context,
+	              buffer,
+	              (size_t) number_of_bytes_to_read,
+	              (off64_t) offset,
+	              &error );
 
 	if( read_count < 0 )
 	{
@@ -1479,7 +1479,8 @@ NTSTATUS __stdcall mount_dokan_GetVolumeInformation(
                     wchar_t *file_system_name,
                     DWORD file_system_name_size,
                     DOKAN_FILE_INFO *file_info EWFTOOLS_ATTRIBUTE_UNUSED )
-#endif
+#endif /* ( DOKAN_VERSION >= 600 ) && ( DOKAN_VERSION < 800 ) */
+
 {
 	libcerror_error_t *error = NULL;
 	const wchar_t *name      = NULL;

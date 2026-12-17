@@ -496,7 +496,7 @@ int libewf_file_entry_get_name(
 	         error ) );
 }
 
-#endif
+#endif /* !defined( HAVE_LOCAL_LIBEWF ) */
 
 #if defined( HAVE_V1_API )
 
@@ -509,7 +509,7 @@ void libewf_set_notify_values(
       int verbose )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_notify_values";
+	static char *function    = "libewf_set_notify_values";
 
 	if( libewf_notify_set_stream(
 	     stream,
@@ -531,7 +531,7 @@ void libewf_set_notify_values(
 	 verbose );
 }
 
-#endif
+#endif /* !defined( HAVE_LOCAL_LIBEWF ) */
 
 /* Signals the libewf handle to abort its current activity
  * Returns 1 if successful or -1 on error
@@ -540,7 +540,7 @@ int libewf_signal_abort(
      libewf_handle_t *handle )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_signal_abort";
+	static char *function    = "libewf_signal_abort";
 
 	if( libewf_handle_signal_abort(
 	     handle,
@@ -574,8 +574,8 @@ libewf_handle_t *libewf_open(
                   uint8_t flags )
 {
 	libcerror_error_t *error = NULL;
-	libewf_handle_t *handle = NULL;
-	static char *function   = "libewf_open";
+	libewf_handle_t *handle  = NULL;
+	static char *function    = "libewf_open";
 
 	if( libewf_handle_initialize(
 	     &handle,
@@ -636,8 +636,8 @@ libewf_handle_t *libewf_open_wide(
                   uint8_t flags )
 {
 	libcerror_error_t *error = NULL;
-	libewf_handle_t *handle = NULL;
-	static char *function   = "libewf_open_wide";
+	libewf_handle_t *handle  = NULL;
+	static char *function    = "libewf_open_wide";
 
 	if( libewf_handle_initialize(
 	     &handle,
@@ -680,7 +680,7 @@ libewf_handle_t *libewf_open_wide(
 	}
 	return( handle );
 }
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 /* Closes the EWF handle and frees memory used within the handle
  * Returns 0 if successful or -1 on error
@@ -689,7 +689,7 @@ int libewf_close(
      libewf_handle_t *handle )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_close";
+	static char *function    = "libewf_close";
 
 	if( libewf_handle_close(
 	     handle,
@@ -739,7 +739,7 @@ off64_t libewf_seek_offset(
          off64_t offset )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_seek_offset";
+	static char *function    = "libewf_seek_offset";
 
 	offset = libewf_handle_seek_offset(
 	          handle,
@@ -773,8 +773,8 @@ off64_t libewf_get_offset(
          libewf_handle_t *handle )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_offset";
-	off64_t offset          = 0;
+	static char *function    = "libewf_get_offset";
+	off64_t offset           = 0;
 
 	if( libewf_handle_get_offset(
 	     handle,
@@ -814,8 +814,8 @@ ssize_t libewf_raw_read_prepare_buffer(
          int8_t read_checksum )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_raw_read_prepare_buffer";
-	ssize_t chunk_data_size = 0;
+	static char *function    = "libewf_raw_read_prepare_buffer";
+	ssize_t chunk_data_size  = 0;
 
 	chunk_data_size = libewf_handle_prepare_read_chunk(
 	                   handle,
@@ -863,8 +863,8 @@ ssize_t libewf_raw_read_buffer(
 	uint8_t checksum_buffer[ 4 ];
 
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_raw_read_buffer";
-	ssize_t read_count      = 0;
+	static char *function    = "libewf_raw_read_buffer";
+	ssize_t read_count       = 0;
 
 	read_count = libewf_handle_read_chunk(
 	              handle,
@@ -904,8 +904,8 @@ ssize_t libewf_read_buffer(
          size_t buffer_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_read_buffer";
-	ssize_t read_count      = 0;
+	static char *function    = "libewf_read_buffer";
+	ssize_t read_count       = 0;
 
 	read_count = libewf_handle_read_buffer(
 	              handle,
@@ -942,8 +942,8 @@ ssize_t libewf_read_random(
          off64_t offset )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_read_random";
-	ssize_t read_count      = 0;
+	static char *function    = "libewf_read_random";
+	ssize_t read_count       = 0;
 
 	read_count = libewf_handle_read_random(
 	              handle,
@@ -988,8 +988,8 @@ ssize_t libewf_raw_write_prepare_buffer(
          int8_t *write_checksum )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_raw_write_prepare_buffer";
-	ssize_t chunk_data_size = 0;
+	static char *function    = "libewf_raw_write_prepare_buffer";
+	ssize_t chunk_data_size  = 0;
 
 	chunk_data_size = libewf_handle_prepare_write_chunk(
 	                   handle,
@@ -1040,8 +1040,8 @@ ssize_t libewf_raw_write_buffer(
 	uint8_t checksum_buffer[ 4 ];
 
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_raw_write_buffer";
-	ssize_t write_count     = 0;
+	static char *function    = "libewf_raw_write_buffer";
+	ssize_t write_count      = 0;
 
 	write_count = libewf_handle_write_chunk(
 	               handle,
@@ -1084,8 +1084,8 @@ ssize_t libewf_write_buffer(
          size_t buffer_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_write_buffer";
-	ssize_t write_count     = 0;
+	static char *function    = "libewf_write_buffer";
+	ssize_t write_count      = 0;
 
 	write_count = libewf_handle_write_buffer(
 	               handle,
@@ -1124,8 +1124,8 @@ ssize_t libewf_write_random(
          off64_t offset )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_write_random";
-	ssize_t write_count     = 0;
+	static char *function    = "libewf_write_random";
+	ssize_t write_count      = 0;
 
 	write_count = libewf_handle_write_random(
 	               handle,
@@ -1161,8 +1161,8 @@ ssize_t libewf_write_finalize(
          libewf_handle_t *handle )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_write_finalize";
-	ssize_t write_count     = 0;
+	static char *function    = "libewf_write_finalize";
+	ssize_t write_count      = 0;
 
 	write_count = libewf_handle_write_finalize(
 	               handle,
@@ -1197,8 +1197,8 @@ int libewf_get_segment_filename(
      size_t filename_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_segment_filename";
-	int result              = 0;
+	static char *function    = "libewf_get_segment_filename";
+	int result               = 0;
 
 	result = libewf_handle_get_segment_filename(
 	          handle,
@@ -1234,7 +1234,7 @@ int libewf_set_segment_filename(
      size_t filename_length )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_segment_filename";
+	static char *function    = "libewf_set_segment_filename";
 
 	if( libewf_handle_set_segment_filename(
 	     handle,
@@ -1271,8 +1271,8 @@ int libewf_get_segment_filename_wide(
      size_t filename_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_segment_filename_wide";
-	int result              = 0;
+	static char *function    = "libewf_get_segment_filename_wide";
+	int result               = 0;
 
 	result = libewf_handle_get_segment_filename_wide(
 	          handle,
@@ -1308,7 +1308,7 @@ int libewf_set_segment_filename_wide(
      size_t filename_length )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_segment_filename_wide";
+	static char *function    = "libewf_set_segment_filename_wide";
 
 	if( libewf_handle_set_segment_filename_wide(
 	     handle,
@@ -1333,7 +1333,7 @@ int libewf_set_segment_filename_wide(
 	return( 1 );
 }
 
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 /* Retrieves the segment file size
  * Returns 1 if successful or -1 on error
@@ -1343,7 +1343,7 @@ int libewf_get_segment_file_size(
      size64_t *segment_file_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_segment_file_size";
+	static char *function    = "libewf_get_segment_file_size";
 
 	if( libewf_handle_get_segment_file_size(
 	     handle,
@@ -1375,7 +1375,7 @@ int libewf_set_segment_file_size(
      size64_t segment_file_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_segment_file_size";
+	static char *function    = "libewf_set_segment_file_size";
 
 	if( libewf_handle_set_segment_file_size(
 	     handle,
@@ -1409,8 +1409,8 @@ int libewf_get_delta_segment_filename(
      size_t filename_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_delta_segment_filename";
-	int result              = 0;
+	static char *function    = "libewf_get_delta_segment_filename";
+	int result               = 0;
 
 	result = libewf_handle_get_delta_segment_filename(
 	          handle,
@@ -1446,7 +1446,7 @@ int libewf_set_delta_segment_filename(
      size_t filename_length )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_delta_segment_filename";
+	static char *function    = "libewf_set_delta_segment_filename";
 
 	if( libewf_handle_set_delta_segment_filename(
 	     handle,
@@ -1483,8 +1483,8 @@ int libewf_get_delta_segment_filename_wide(
      size_t filename_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_delta_segment_filename_wide";
-	int result              = 0;
+	static char *function    = "libewf_get_delta_segment_filename_wide";
+	int result               = 0;
 
 	result = libewf_handle_get_delta_segment_filename_wide(
 	          handle,
@@ -1520,7 +1520,7 @@ int libewf_set_delta_segment_filename_wide(
      size_t filename_length )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_delta_segment_filename_wide";
+	static char *function    = "libewf_set_delta_segment_filename_wide";
 
 	if( libewf_handle_set_delta_segment_filename_wide(
 	     handle,
@@ -1545,7 +1545,7 @@ int libewf_set_delta_segment_filename_wide(
 	return( 1 );
 }
 
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 /* Retrieves the delta segment file size
  * Returns 1 if successful or -1 on error
@@ -1555,7 +1555,7 @@ int libewf_get_delta_segment_file_size(
      size64_t *delta_segment_file_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_delta_segment_file_size";
+	static char *function    = "libewf_get_delta_segment_file_size";
 
 	if( libewf_handle_get_delta_segment_file_size(
 	     handle,
@@ -1587,7 +1587,7 @@ int libewf_set_delta_segment_file_size(
      size64_t delta_segment_file_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_delta_segment_file_size";
+	static char *function    = "libewf_set_delta_segment_file_size";
 
 	if( libewf_handle_set_delta_segment_file_size(
 	     handle,
@@ -1619,7 +1619,7 @@ int libewf_get_sectors_per_chunk(
      uint32_t *sectors_per_chunk )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_sectors_per_chunk";
+	static char *function    = "libewf_get_sectors_per_chunk";
 
 	if( libewf_handle_get_sectors_per_chunk(
 	     handle,
@@ -1651,7 +1651,7 @@ int libewf_set_sectors_per_chunk(
      uint32_t sectors_per_chunk )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_sectors_per_chunk";
+	static char *function    = "libewf_set_sectors_per_chunk";
 
 	if( libewf_handle_set_sectors_per_chunk(
 	     handle,
@@ -1683,7 +1683,7 @@ int libewf_get_bytes_per_sector(
      uint32_t *bytes_per_sector )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_bytes_per_sector";
+	static char *function    = "libewf_get_bytes_per_sector";
 
 	if( libewf_handle_get_bytes_per_sector(
 	     handle,
@@ -1715,7 +1715,7 @@ int libewf_set_bytes_per_sector(
      uint32_t bytes_per_sector )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_bytes_per_sector";
+	static char *function    = "libewf_set_bytes_per_sector";
 
 	if( libewf_handle_set_bytes_per_sector(
 	     handle,
@@ -1746,7 +1746,7 @@ int libewf_get_amount_of_sectors(
      libewf_handle_t *handle,
      uint32_t *amount_of_sectors )
 {
-	libcerror_error_t *error         = NULL;
+	libcerror_error_t *error        = NULL;
 	static char *function           = "libewf_get_amount_of_sectors";
 	uint64_t safe_amount_of_sectors = 0;
 
@@ -1814,7 +1814,7 @@ int libewf_get_chunk_size(
      size32_t *chunk_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_chunk_size";
+	static char *function    = "libewf_get_chunk_size";
 
 	if( libewf_handle_get_chunk_size(
 	     handle,
@@ -1846,7 +1846,7 @@ int libewf_get_error_granularity(
      uint32_t *error_granularity )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_error_granularity";
+	static char *function    = "libewf_get_error_granularity";
 
 	if( libewf_handle_get_error_granularity(
 	     handle,
@@ -1878,7 +1878,7 @@ int libewf_set_error_granularity(
      uint32_t error_granularity )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_error_granularity";
+	static char *function    = "libewf_set_error_granularity";
 
 	if( libewf_handle_set_error_granularity(
 	     handle,
@@ -1910,7 +1910,7 @@ int libewf_get_compression_values(
      int8_t *compression_level,
      uint8_t *compress_empty_block )
 {
-	libcerror_error_t *error   = NULL;
+	libcerror_error_t *error  = NULL;
 	static char *function     = "libewf_get_compression_values";
 	uint8_t compression_flags = 0;
 
@@ -1953,7 +1953,7 @@ int libewf_set_compression_values(
      int8_t compression_level,
      uint8_t compress_empty_block )
 {
-	libcerror_error_t *error   = NULL;
+	libcerror_error_t *error  = NULL;
 	static char *function     = "libewf_set_compression_values";
 	uint8_t compression_flags = 0;
 
@@ -1992,7 +1992,7 @@ int libewf_get_media_size(
      size64_t *media_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_media_size";
+	static char *function    = "libewf_get_media_size";
 
 	if( libewf_handle_get_media_size(
 	     handle,
@@ -2024,7 +2024,7 @@ int libewf_set_media_size(
      size64_t media_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_media_size";
+	static char *function    = "libewf_set_media_size";
 
 	if( libewf_handle_set_media_size(
 	     handle,
@@ -2056,7 +2056,7 @@ int libewf_get_media_type(
      uint8_t *media_type )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_media_type";
+	static char *function    = "libewf_get_media_type";
 
 	if( libewf_handle_get_media_type(
 	     handle,
@@ -2088,7 +2088,7 @@ int libewf_set_media_type(
      uint8_t media_type )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_media_type";
+	static char *function    = "libewf_set_media_type";
 
 	if( libewf_handle_set_media_type(
 	     handle,
@@ -2120,7 +2120,7 @@ int libewf_get_media_flags(
      uint8_t *media_flags )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_media_flags";
+	static char *function    = "libewf_get_media_flags";
 
 	if( libewf_handle_get_media_flags(
 	     handle,
@@ -2152,7 +2152,7 @@ int libewf_set_media_flags(
      uint8_t media_flags )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_media_flags";
+	static char *function    = "libewf_set_media_flags";
 
 	if( libewf_handle_set_media_flags(
 	     handle,
@@ -2183,7 +2183,7 @@ int libewf_get_volume_type(
      libewf_handle_t *handle,
      uint8_t *volume_type )
 {
-	libcerror_error_t *error                   = NULL;
+	libcerror_error_t *error                  = NULL;
 	libewf_internal_handle_t *internal_handle = NULL;
 	static char *function                     = "libewf_get_volume_type";
 
@@ -2255,7 +2255,7 @@ int libewf_set_volume_type(
      libewf_handle_t *handle,
      uint8_t volume_type )
 {
-	libcerror_error_t *error                   = NULL;
+	libcerror_error_t *error                  = NULL;
 	libewf_internal_handle_t *internal_handle = NULL;
 	static char *function                     = "libewf_set_volume_type";
 
@@ -2348,7 +2348,7 @@ int libewf_get_format(
      uint8_t *format )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_format";
+	static char *function    = "libewf_get_format";
 
 	if( libewf_handle_get_format(
 	     handle,
@@ -2380,7 +2380,7 @@ int libewf_set_format(
      uint8_t format )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_format";
+	static char *function    = "libewf_set_format";
 
 	if( libewf_handle_set_format(
 	     handle,
@@ -2413,7 +2413,7 @@ int libewf_get_guid(
      size_t size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_guid";
+	static char *function    = "libewf_get_guid";
 
 	if( libewf_handle_get_guid(
 	     handle,
@@ -2447,7 +2447,7 @@ int libewf_set_guid(
      size_t size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_guid";
+	static char *function    = "libewf_set_guid";
 
 	if( libewf_handle_set_guid(
 	     handle,
@@ -2644,7 +2644,7 @@ int libewf_get_md5_hash(
      size_t size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_md5_hash";
+	static char *function    = "libewf_get_md5_hash";
 
 	if( libewf_handle_get_md5_hash(
 	     handle,
@@ -2678,7 +2678,7 @@ int libewf_set_md5_hash(
      size_t size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_md5_hash";
+	static char *function    = "libewf_set_md5_hash";
 
 	if( libewf_handle_set_md5_hash(
 	     handle,
@@ -2712,7 +2712,7 @@ int libewf_get_sha1_hash(
      size_t size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_sha1_hash";
+	static char *function    = "libewf_get_sha1_hash";
 
 	if( libewf_handle_get_sha1_hash(
 	     handle,
@@ -2746,7 +2746,7 @@ int libewf_set_sha1_hash(
      size_t size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_sha1_hash";
+	static char *function    = "libewf_set_sha1_hash";
 
 	if( libewf_handle_set_sha1_hash(
 	     handle,
@@ -2779,7 +2779,7 @@ int libewf_get_write_amount_of_chunks(
      uint32_t *amount_of_chunks )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_write_amount_of_chunks";
+	static char *function    = "libewf_get_write_amount_of_chunks";
 
 	if( libewf_handle_get_write_amount_of_chunks(
 	     handle,
@@ -2812,7 +2812,7 @@ int libewf_set_read_wipe_chunk_on_error(
      uint8_t wipe_on_error )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_read_wipe_chunk_on_error";
+	static char *function    = "libewf_set_read_wipe_chunk_on_error";
 
 	if( libewf_handle_set_read_wipe_chunk_on_error(
 	     handle,
@@ -2844,7 +2844,7 @@ int libewf_copy_media_values(
      libewf_handle_t *source_handle )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_copy_media_values";
+	static char *function    = "libewf_copy_media_values";
 
 	if( libewf_handle_copy_media_values(
 	     destination_handle,
@@ -2876,7 +2876,7 @@ int libewf_get_amount_of_acquiry_errors(
      uint32_t *amount_of_errors )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_amount_of_acquiry_errors";
+	static char *function    = "libewf_get_amount_of_acquiry_errors";
 
 	if( libewf_handle_get_amount_of_acquiry_errors(
 	     handle,
@@ -2909,7 +2909,7 @@ int libewf_get_acquiry_error(
      off64_t *start_sector,
      uint32_t *amount_of_sectors )
 {
-	libcerror_error_t *error         = NULL;
+	libcerror_error_t *error        = NULL;
 	static char *function           = "libewf_get_acquiry_error";
 	uint64_t safe_amount_of_sectors = 0;
 	int result                      = 0;
@@ -2985,7 +2985,7 @@ int libewf_add_acquiry_error(
      uint32_t amount_of_sectors )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_add_acquiry_error";
+	static char *function    = "libewf_add_acquiry_error";
 
 	if( libewf_handle_add_acquiry_error(
 	     handle,
@@ -3018,7 +3018,7 @@ int libewf_get_amount_of_crc_errors(
      uint32_t *amount_of_errors )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_amount_of_crc_errors";
+	static char *function    = "libewf_get_amount_of_crc_errors";
 
 	if( libewf_handle_get_number_of_checksum_errors(
 	     handle,
@@ -3051,7 +3051,7 @@ int libewf_get_crc_error(
      off64_t *start_sector,
      uint32_t *amount_of_sectors )
 {
-	libcerror_error_t *error         = NULL;
+	libcerror_error_t *error        = NULL;
 	static char *function           = "libewf_get_crc_error";
 	uint64_t safe_amount_of_sectors = 0;
 	int result                      = 0;
@@ -3127,7 +3127,7 @@ int libewf_add_crc_error(
      uint32_t amount_of_sectors )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_add_crc_error";
+	static char *function    = "libewf_add_crc_error";
 
 	if( libewf_handle_append_checksum_error(
 	     handle,
@@ -3160,7 +3160,7 @@ int libewf_get_amount_of_sessions(
      uint32_t *amount_of_sessions )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_amount_of_sessions";
+	static char *function    = "libewf_get_amount_of_sessions";
 
 	if( libewf_handle_get_amount_of_sessions(
 	     handle,
@@ -3193,7 +3193,7 @@ int libewf_get_session(
      off64_t *start_sector,
      uint32_t *amount_of_sectors )
 {
-	libcerror_error_t *error         = NULL;
+	libcerror_error_t *error        = NULL;
 	static char *function           = "libewf_get_session";
 	uint64_t safe_amount_of_sectors = 0;
 	int result                      = 0;
@@ -3269,7 +3269,7 @@ int libewf_add_session(
      uint32_t amount_of_sectors )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_add_session";
+	static char *function    = "libewf_add_session";
 
 	if( libewf_handle_add_session(
 	     handle,
@@ -3302,7 +3302,7 @@ int libewf_get_header_codepage(
      int *header_codepage )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_header_codepage";
+	static char *function    = "libewf_get_header_codepage";
 
 	if( libewf_handle_get_header_codepage(
 	     handle,
@@ -3334,7 +3334,7 @@ int libewf_set_header_codepage(
      int header_codepage )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_set_header_codepage";
+	static char *function    = "libewf_set_header_codepage";
 
 	if( libewf_handle_set_header_codepage(
 	     handle,
@@ -3366,8 +3366,8 @@ int libewf_get_amount_of_header_values(
      uint32_t *amount_of_values )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_amount_of_header_values";
-	int result              = 0;
+	static char *function    = "libewf_get_amount_of_header_values";
+	int result               = 0;
 
 	result = libewf_handle_get_amount_of_header_values(
 	          handle,
@@ -3403,8 +3403,8 @@ int libewf_get_header_value_identifier_size(
      size_t *identifier_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_header_value_identifier_size";
-	int result              = 0;
+	static char *function    = "libewf_get_header_value_identifier_size";
+	int result               = 0;
 
 	result = libewf_handle_get_header_value_identifier_size(
 	          handle,
@@ -3441,8 +3441,8 @@ int libewf_get_header_value_identifier(
      size_t identifier_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_header_value_identifier";
-	int result              = 0;
+	static char *function    = "libewf_get_header_value_identifier";
+	int result               = 0;
 
 	result = libewf_handle_get_header_value_identifier(
 	          handle,
@@ -3477,7 +3477,7 @@ int libewf_get_header_value_size(
      const char *identifier,
      size_t *value_size )
 {
-	libcerror_error_t *error  = NULL;
+	libcerror_error_t *error = NULL;
 	static char *function    = "libewf_get_header_value_size";
 	size_t identifier_length = 0;
 	int result               = 0;
@@ -3537,7 +3537,7 @@ int libewf_get_header_value(
      char *value,
      size_t value_size )
 {
-	libcerror_error_t *error  = NULL;
+	libcerror_error_t *error = NULL;
 	static char *function    = "libewf_get_header_value";
 	size_t identifier_length = 0;
 	int result               = 0;
@@ -3562,12 +3562,12 @@ int libewf_get_header_value(
 	                     identifier );
 
 	result = libewf_handle_get_header_value(
-		  handle,
-		  (uint8_t *) identifier,
-		  identifier_length,
-		  (uint8_t *) value,
-		  value_size,
-		  &error );
+	          handle,
+	          (uint8_t *) identifier,
+	          identifier_length,
+	          (uint8_t *) value,
+	          value_size,
+	          &error );
 
 	if( result == -1 )
 	{
@@ -3599,7 +3599,7 @@ int libewf_set_header_value(
      const char *value,
      size_t value_length )
 {
-	libcerror_error_t *error  = NULL;
+	libcerror_error_t *error = NULL;
 	static char *function    = "libewf_set_header_value";
 	size_t identifier_length = 0;
 
@@ -3656,7 +3656,7 @@ int libewf_copy_header_values(
      libewf_handle_t *source_handle )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_copy_header_values";
+	static char *function    = "libewf_copy_header_values";
 
 	if( libewf_handle_copy_header_values(
 	     destination_handle,
@@ -3689,7 +3689,7 @@ int libewf_parse_header_values(
      uint8_t date_format )
 {
 	libewf_internal_handle_t *internal_handle = NULL;
-	libcerror_error_t *error                   = NULL;
+	libcerror_error_t *error                  = NULL;
 	static char *function                     = "libewf_parse_header_values";
 
 	if( handle == NULL )
@@ -3765,7 +3765,7 @@ int libewf_get_amount_of_hash_values(
      uint32_t *amount_of_values )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_amount_of_hash_values";
+	static char *function    = "libewf_get_amount_of_hash_values";
 
 	if( libewf_handle_get_amount_of_hash_values(
 	     handle,
@@ -3799,8 +3799,8 @@ int libewf_get_hash_value_identifier_size(
      size_t *identifier_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_hash_value_identifier_size";
-	int result              = 0;
+	static char *function    = "libewf_get_hash_value_identifier_size";
+	int result               = 0;
 
 	result = libewf_handle_get_hash_value_identifier_size(
 	          handle,
@@ -3838,8 +3838,8 @@ int libewf_get_hash_value_identifier(
      size_t identifier_size )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "libewf_get_hash_value_identifier";
-	int result              = 0;
+	static char *function    = "libewf_get_hash_value_identifier";
+	int result               = 0;
 
 	result = libewf_handle_get_hash_value_identifier(
 	          handle,
@@ -3876,7 +3876,7 @@ int libewf_get_hash_value(
      char *value,
      size_t value_size )
 {
-	libcerror_error_t *error  = NULL;
+	libcerror_error_t *error = NULL;
 	static char *function    = "libewf_get_hash_value";
 	size_t identifier_length = 0;
 	int result               = 0;
@@ -3935,7 +3935,7 @@ int libewf_get_hash_value_size(
      const char *identifier,
      size_t *value_size )
 {
-	libcerror_error_t *error  = NULL;
+	libcerror_error_t *error = NULL;
 	static char *function    = "libewf_get_hash_value_size";
 	size_t identifier_length = 0;
 	int result               = 0;
@@ -3994,7 +3994,7 @@ int libewf_set_hash_value(
      const char *value,
      size_t value_length )
 {
-	libcerror_error_t *error  = NULL;
+	libcerror_error_t *error = NULL;
 	static char *function    = "libewf_set_hash_value";
 	size_t identifier_length = 0;
 
@@ -4050,7 +4050,7 @@ int libewf_parse_hash_values(
      libewf_handle_t *handle )
 {
 	libewf_internal_handle_t *internal_handle = NULL;
-	libcerror_error_t *error                   = NULL;
+	libcerror_error_t *error                  = NULL;
 	static char *function                     = "libewf_parse_hash_values";
 
 	if( handle == NULL )
@@ -4098,5 +4098,5 @@ int libewf_parse_hash_values(
 	return( 1 );
 }
 
-#endif
+#endif /* defined( HAVE_V1_API ) */
 

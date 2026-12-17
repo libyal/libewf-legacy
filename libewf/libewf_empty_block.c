@@ -77,8 +77,9 @@ int libewf_empty_block_test(
 	return( 1 );
 }
 
-/* Previous version keep for now */
-#ifdef TEST_EMPTY_BLOCK_MEMCMP
+/* Previous version keep for now
+ */
+#if defined( TEST_EMPTY_BLOCK_MEMCMP )
 
 /* The largest primary (or scalar) available
  * supported by a single load and store instruction

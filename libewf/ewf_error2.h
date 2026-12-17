@@ -78,5 +78,5 @@ struct ewf_error2_sector
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_ERROR2_H ) */
 

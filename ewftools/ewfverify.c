@@ -109,7 +109,7 @@ void ewfverify_signal_handler(
       ewftools_signal_t signal EWFTOOLS_ATTRIBUTE_UNUSED )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "ewfverify_signal_handler";
+	static char *function    = "ewfverify_signal_handler";
 
 	EWFTOOLS_UNREFERENCED_PARAMETER( signal )
 
@@ -158,12 +158,12 @@ int main( int argc, char * const argv[] )
 #if defined( HAVE_GETRLIMIT )
 	struct rlimit limit_data;
 #endif
-	libcerror_error_t *error                                      = NULL;
+	libcerror_error_t *error                           = NULL;
 
 	system_character_t * const *argv_filenames         = NULL;
 
 #if !defined( HAVE_GLOB_H )
-	ewftools_glob_t *glob                                         = NULL;
+	ewftools_glob_t *glob                              = NULL;
 #endif
 
 	system_character_t *log_filename                   = NULL;
@@ -173,16 +173,16 @@ int main( int argc, char * const argv[] )
 	system_character_t *option_header_codepage         = NULL;
 	system_character_t *option_process_buffer_size     = NULL;
 
-	log_handle_t *log_handle                                      = NULL;
+	log_handle_t *log_handle                           = NULL;
 
 	system_integer_t option                            = 0;
-	uint8_t calculate_md5                                         = 1;
-	uint8_t print_status_information                              = 1;
-	uint8_t use_chunk_data_functions                              = 0;
-	uint8_t verbose                                               = 0;
-	uint8_t zero_chunk_on_error                                   = 0;
-	int number_of_filenames                                       = 0;
-	int result                                                    = 0;
+	uint8_t calculate_md5                              = 1;
+	uint8_t print_status_information                   = 1;
+	uint8_t use_chunk_data_functions                   = 0;
+	uint8_t verbose                                    = 0;
+	uint8_t zero_chunk_on_error                        = 0;
+	int number_of_filenames                            = 0;
+	int result                                         = 0;
 
 #if defined( __MINGW32__ ) && defined( HAVE_MINGW_BINMODE )
 	_setmode( _fileno( stdout ), _O_BINARY );
@@ -196,7 +196,7 @@ int main( int argc, char * const argv[] )
 	 1 );
 
 	if( libclocale_initialize(
-             "ewftools",
+	     "ewftools",
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -340,9 +340,9 @@ int main( int argc, char * const argv[] )
 	if( option_header_codepage != NULL )
 	{
 		result = verification_handle_set_header_codepage(
-			  ewfverify_verification_handle,
+		          ewfverify_verification_handle,
 		          option_header_codepage,
-			  &error );
+		          &error );
 
 		if( result == -1 )
 		{
@@ -362,9 +362,9 @@ int main( int argc, char * const argv[] )
 	if( option_format != NULL )
 	{
 		result = verification_handle_set_format(
-			  ewfverify_verification_handle,
-			  option_format,
-			  &error );
+		          ewfverify_verification_handle,
+		          option_format,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -384,9 +384,9 @@ int main( int argc, char * const argv[] )
 	if( option_process_buffer_size != NULL )
 	{
 		result = verification_handle_set_process_buffer_size(
-			  ewfverify_verification_handle,
-			  option_process_buffer_size,
-			  &error );
+		          ewfverify_verification_handle,
+		          option_process_buffer_size,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -409,9 +409,9 @@ int main( int argc, char * const argv[] )
 	if( option_additional_digest_types != NULL )
 	{
 		result = verification_handle_set_additional_digest_types(
-			  ewfverify_verification_handle,
-			  option_additional_digest_types,
-			  &error );
+		          ewfverify_verification_handle,
+		          option_additional_digest_types,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -460,12 +460,12 @@ int main( int argc, char * const argv[] )
 #else
 	argv_filenames      = &( argv[ optind ] );
 	number_of_filenames = argc - optind;
-#endif
+#endif /* !defined( HAVE_GLOB_H ) */
 
 #if defined( HAVE_GETRLIMIT )
 	if( getrlimit(
-            RLIMIT_NOFILE,
-            &limit_data ) != 0 )
+	     RLIMIT_NOFILE,
+	     &limit_data ) != 0 )
 	{
 		fprintf(
 		 stderr,
@@ -490,7 +490,8 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( HAVE_GETRLIMIT ) */
+
 	if( ewftools_signal_attach(
 	     ewfverify_signal_handler,
 	     &error ) != 1 )

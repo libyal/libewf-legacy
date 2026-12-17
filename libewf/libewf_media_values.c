@@ -85,7 +85,12 @@ int libewf_media_values_initialize(
 		 "%s: unable to clear media values.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *media_values );
+
+		*media_values = NULL;
+
+		return( -1 );
 	}
 	( *media_values )->chunk_size        = EWF_MINIMUM_CHUNK_SIZE;
 	( *media_values )->sectors_per_chunk = 64;

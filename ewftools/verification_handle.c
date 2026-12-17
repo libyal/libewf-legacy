@@ -124,8 +124,9 @@ int verification_handle_initialize(
 
 		goto on_error;
 	}
-#ifdef TODO
-	/* TODO: have application determine limit value and set to value - 4 */
+#if defined( TODO )
+	/* TODO: have application determine limit value and set to value - 4
+	 */
 	if( libewf_handle_set_maximum_number_of_open_handles(
 	     ( *verification_handle )->input_handle,
 	     1000,
@@ -144,7 +145,7 @@ int verification_handle_initialize(
 	if( calculate_md5 != 0 )
 	{
 		( *verification_handle )->calculated_md5_hash_string = system_string_allocate(
-									33 );
+		                                                        33 );
 
 		if( ( *verification_handle )->calculated_md5_hash_string == NULL )
 		{
@@ -159,7 +160,7 @@ int verification_handle_initialize(
 		}
 	}
 	( *verification_handle )->stored_md5_hash_string = system_string_allocate(
-							    33 );
+	                                                    33 );
 
 	if( ( *verification_handle )->stored_md5_hash_string == NULL )
 	{
@@ -173,7 +174,7 @@ int verification_handle_initialize(
 		goto on_error;
 	}
 	( *verification_handle )->stored_sha1_hash_string = system_string_allocate(
-							     41 );
+	                                                     41 );
 
 	if( ( *verification_handle )->stored_sha1_hash_string == NULL )
 	{
@@ -187,7 +188,7 @@ int verification_handle_initialize(
 		goto on_error;
 	}
 	( *verification_handle )->stored_sha256_hash_string = system_string_allocate(
-							       65 );
+	                                                       65 );
 
 	if( ( *verification_handle )->stored_sha256_hash_string == NULL )
 	{
@@ -458,8 +459,8 @@ int verification_handle_open_input(
      libcerror_error_t **error )
 {
 	system_character_t **libewf_filenames = NULL;
-	static char *function                            = "verification_handle_open_input";
-	size_t first_filename_length                     = 0;
+	static char *function                 = "verification_handle_open_input";
+	size_t first_filename_length          = 0;
 
 	if( verification_handle == NULL )
 	{
@@ -842,9 +843,9 @@ ssize_t verification_handle_read_buffer(
 	if( storage_media_buffer->mode == STORAGE_MEDIA_BUFFER_MODE_CHUNK_DATA )
 	{
 		read_count = libewf_handle_read_chunk(
-	                      verification_handle->input_handle,
-	                      storage_media_buffer->compression_buffer,
-	                      storage_media_buffer->compression_buffer_size,
+		              verification_handle->input_handle,
+		              storage_media_buffer->compression_buffer,
+		              storage_media_buffer->compression_buffer_size,
 		              &( storage_media_buffer->is_compressed ),
 		              &( storage_media_buffer->compression_buffer[ storage_media_buffer->raw_buffer_size ] ),
 		              &( storage_media_buffer->checksum ),
@@ -854,9 +855,9 @@ ssize_t verification_handle_read_buffer(
 	else
 	{
 		read_count = libewf_handle_read_buffer(
-	                      verification_handle->input_handle,
-	                      storage_media_buffer->raw_buffer,
-	                      read_size,
+		              verification_handle->input_handle,
+		              storage_media_buffer->raw_buffer,
+		              read_size,
 		              error );
 	}
 	if( read_count == -1 )
@@ -1455,7 +1456,7 @@ int verification_handle_verify_input(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_IO,
 			 LIBCERROR_IO_ERROR_READ_FAILED,
-			"%s: unable to read data.",
+			 "%s: unable to read data.",
 			 function );
 
 			goto on_error;
@@ -1482,7 +1483,7 @@ int verification_handle_verify_input(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_IO,
 			 LIBCERROR_IO_ERROR_READ_FAILED,
-			"%s: unable to prepare buffer after read.",
+			 "%s: unable to prepare buffer after read.",
 			 function );
 
 			goto on_error;
@@ -1558,7 +1559,7 @@ int verification_handle_verify_input(
 		{
 			break;
 		}
-  	}
+	}
 	if( storage_media_buffer_free(
 	     &storage_media_buffer,
 	     error ) != 1 )
@@ -2000,20 +2001,20 @@ int verification_handle_verify_file_entry(
 {
 	system_character_t *name        = NULL;
 	system_character_t *target_path = NULL;
-	uint8_t *file_entry_data                   = NULL;
-	static char *function                      = "verification_handle_verify_file_entry";
-	size64_t file_entry_data_size              = 0;
-	size_t name_size                           = 0;
-	size_t process_buffer_size                 = 0;
-	size_t read_size                           = 0;
-	size_t target_path_size                    = 0;
-	ssize_t read_count                         = 0;
-	uint8_t file_entry_type                    = 0;
-	int md5_hash_compare                       = 0;
-	int result                                 = 0;
-	int return_value                           = 0;
-	int sha1_hash_compare                      = 0;
-	int sha256_hash_compare                    = 0;
+	uint8_t *file_entry_data        = NULL;
+	static char *function           = "verification_handle_verify_file_entry";
+	size64_t file_entry_data_size   = 0;
+	size_t name_size                = 0;
+	size_t process_buffer_size      = 0;
+	size_t read_size                = 0;
+	size_t target_path_size         = 0;
+	ssize_t read_count              = 0;
+	uint8_t file_entry_type         = 0;
+	int md5_hash_compare            = 0;
+	int result                      = 0;
+	int return_value                = 0;
+	int sha1_hash_compare           = 0;
+	int sha256_hash_compare         = 0;
 
 	if( verification_handle == NULL )
 	{
@@ -2061,14 +2062,14 @@ int verification_handle_verify_file_entry(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libewf_file_entry_get_utf16_name_size(
-		  file_entry,
-		  &name_size,
-		  error );
+	          file_entry,
+	          &name_size,
+	          error );
 #else
 	result = libewf_file_entry_get_utf8_name_size(
-		  file_entry,
-		  &name_size,
-		  error );
+	          file_entry,
+	          &name_size,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -2084,7 +2085,7 @@ int verification_handle_verify_file_entry(
 	if( name_size > 0 )
 	{
 		name = system_string_allocate(
-			name_size );
+		        name_size );
 
 		if( name == NULL )
 		{
@@ -2099,16 +2100,16 @@ int verification_handle_verify_file_entry(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libewf_file_entry_get_utf16_name(
-			  file_entry,
-			  (uint16_t *) name,
-			  name_size,
-			  error );
+		          file_entry,
+		          (uint16_t *) name,
+		          name_size,
+		          error );
 #else
 		result = libewf_file_entry_get_utf8_name(
-			  file_entry,
-			  (uint8_t *) name,
-			  name_size,
-			  error );
+		          file_entry,
+		          (uint8_t *) name,
+		          name_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -2385,25 +2386,25 @@ int verification_handle_verify_file_entry(
 			 && ( verification_handle->stored_md5_hash_available != 0 ) )
 			{
 				md5_hash_compare = system_string_compare(
-						    verification_handle->stored_md5_hash_string,
-						    verification_handle->calculated_md5_hash_string,
-						    33 );
+				                    verification_handle->stored_md5_hash_string,
+				                    verification_handle->calculated_md5_hash_string,
+				                    33 );
 			}
 			if( ( verification_handle->calculate_sha1 != 0 )
 			 && ( verification_handle->stored_sha1_hash_available != 0 ) )
 			{
 				sha1_hash_compare = system_string_compare(
-						     verification_handle->stored_sha1_hash_string,
-						     verification_handle->calculated_sha1_hash_string,
-						     41 );
+				                     verification_handle->stored_sha1_hash_string,
+				                     verification_handle->calculated_sha1_hash_string,
+				                     41 );
 			}
 			if( ( verification_handle->calculate_sha256 != 0 )
 			 && ( verification_handle->stored_sha256_hash_available != 0 ) )
 			{
 				sha256_hash_compare = system_string_compare(
-						       verification_handle->stored_sha256_hash_string,
-						       verification_handle->calculated_sha256_hash_string,
-						       65 );
+				                       verification_handle->stored_sha256_hash_string,
+				                       verification_handle->calculated_sha256_hash_string,
+				                       65 );
 			}
 		}
 		if( ( result != 0 )
@@ -2649,10 +2650,10 @@ int verification_handle_get_integrity_hash_from_input(
 	}
 #if defined( USE_LIBEWF_GET_MD5_HASH )
 	result = libewf_handle_get_md5_hash(
-		  verification_handle->input_handle,
-		  md5_hash,
-		  DIGEST_HASH_SIZE_MD5,
-		  error );
+	          verification_handle->input_handle,
+	          md5_hash,
+	          DIGEST_HASH_SIZE_MD5,
+	          error );
 
 	if( result == -1 )
 	{
@@ -2685,20 +2686,20 @@ int verification_handle_get_integrity_hash_from_input(
 #else
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libewf_handle_get_utf16_hash_value(
-		  verification_handle->input_handle,
-		  (uint8_t *) "MD5",
-		  3,
-		  (uint16_t *) verification_handle->stored_md5_hash_string,
-		  33,
-		  error );
+	          verification_handle->input_handle,
+	          (uint8_t *) "MD5",
+	          3,
+	          (uint16_t *) verification_handle->stored_md5_hash_string,
+	          33,
+	          error );
 #else
 	result = libewf_handle_get_utf8_hash_value(
-		  verification_handle->input_handle,
-		  (uint8_t *) "MD5",
-		  3,
-		  (uint8_t *) verification_handle->stored_md5_hash_string,
-		  33,
-		  error );
+	          verification_handle->input_handle,
+	          (uint8_t *) "MD5",
+	          3,
+	          (uint8_t *) verification_handle->stored_md5_hash_string,
+	          33,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -2712,23 +2713,24 @@ int verification_handle_get_integrity_hash_from_input(
 		return( -1 );
 	}
 	verification_handle->stored_md5_hash_available = result;
-#endif
+#endif /* defined( USE_LIBEWF_GET_MD5_HASH ) */
+
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libewf_handle_get_utf16_hash_value(
-		  verification_handle->input_handle,
-		  (uint8_t *) "SHA1",
-		  4,
-		  (uint16_t *) verification_handle->stored_sha1_hash_string,
-		  41,
-		  error );
+	          verification_handle->input_handle,
+	          (uint8_t *) "SHA1",
+	          4,
+	          (uint16_t *) verification_handle->stored_sha1_hash_string,
+	          41,
+	          error );
 #else
 	result = libewf_handle_get_utf8_hash_value(
-		  verification_handle->input_handle,
-		  (uint8_t *) "SHA1",
-		  4,
-		  (uint8_t *) verification_handle->stored_sha1_hash_string,
-		  41,
-		  error );
+	          verification_handle->input_handle,
+	          (uint8_t *) "SHA1",
+	          4,
+	          (uint8_t *) verification_handle->stored_sha1_hash_string,
+	          41,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -2745,20 +2747,20 @@ int verification_handle_get_integrity_hash_from_input(
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libewf_handle_get_utf16_hash_value(
-		  verification_handle->input_handle,
-		  (uint8_t *) "SHA256",
-		  6,
-		  (uint16_t *) verification_handle->stored_sha256_hash_string,
-		  65,
-		  error );
+	          verification_handle->input_handle,
+	          (uint8_t *) "SHA256",
+	          6,
+	          (uint16_t *) verification_handle->stored_sha256_hash_string,
+	          65,
+	          error );
 #else
 	result = libewf_handle_get_utf8_hash_value(
-		  verification_handle->input_handle,
-		  (uint8_t *) "SHA256",
-		  6,
-		  (uint8_t *) verification_handle->stored_sha256_hash_string,
-		  65,
-		  error );
+	          verification_handle->input_handle,
+	          (uint8_t *) "SHA256",
+	          6,
+	          (uint8_t *) verification_handle->stored_sha256_hash_string,
+	          65,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -2811,16 +2813,16 @@ int verification_handle_get_integrity_hash_from_file_entry(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libewf_file_entry_get_utf16_hash_value_md5(
-		  file_entry,
-		  (uint16_t *) verification_handle->stored_md5_hash_string,
-		  33,
-		  error );
+	          file_entry,
+	          (uint16_t *) verification_handle->stored_md5_hash_string,
+	          33,
+	          error );
 #else
 	result = libewf_file_entry_get_utf8_hash_value_md5(
-		  file_entry,
-		  (uint8_t *) verification_handle->stored_md5_hash_string,
-		  33,
-		  error );
+	          file_entry,
+	          (uint8_t *) verification_handle->stored_md5_hash_string,
+	          33,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -3020,7 +3022,7 @@ int verification_handle_set_additional_digest_types(
      const system_character_t *string,
      libcerror_error_t **error )
 {
-	system_character_t *string_segment    = NULL;
+	system_character_t *string_segment               = NULL;
 	static char *function                            = "verification_handle_set_additional_digest_types";
 	size_t string_length                             = 0;
 	size_t string_segment_size                       = 0;
@@ -3712,16 +3714,16 @@ int verification_handle_checksum_errors_fprint(
 {
 	system_character_t *filename      = NULL;
 	system_character_t *last_filename = NULL;
-	static char *function                        = "verification_handle_checksum_errors_fprint";
-	size_t filename_size                         = 0;
-	size_t last_filename_size                    = 0;
-	uint64_t start_sector                        = 0;
-	uint64_t last_sector                         = 0;
-	uint64_t number_of_sectors                   = 0;
-	uint32_t number_of_errors                    = 0;
-	uint32_t error_index                         = 0;
-	int result                                   = 0;
-	int return_value                             = 1;
+	static char *function             = "verification_handle_checksum_errors_fprint";
+	size_t filename_size              = 0;
+	size_t last_filename_size         = 0;
+	uint64_t start_sector             = 0;
+	uint64_t last_sector              = 0;
+	uint64_t number_of_sectors        = 0;
+	uint32_t number_of_errors         = 0;
+	uint32_t error_index              = 0;
+	int result                        = 0;
+	int return_value                  = 1;
 
 	if( verification_handle == NULL )
 	{
@@ -3762,7 +3764,7 @@ int verification_handle_checksum_errors_fprint(
 	if( number_of_errors > 0 )
 	{
 		fprintf(
-		stream,
+		 stream,
 		 "Sector validation errors:\n" );
 		fprintf(
 		 stream,
@@ -3902,9 +3904,9 @@ int verification_handle_checksum_errors_fprint(
 					}
 					else if( ( last_filename_size != filename_size )
 					      || ( memory_compare(
-						    last_filename,
-						    filename,
-						    filename_size ) != 0 ) )
+					            last_filename,
+					            filename,
+					            filename_size ) != 0 ) )
 					{
 						fprintf(
 						 stream,

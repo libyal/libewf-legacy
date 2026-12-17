@@ -163,7 +163,7 @@ int imaging_handle_initialize(
 	if( calculate_md5 != 0 )
 	{
 		( *imaging_handle )->calculated_md5_hash_string = system_string_allocate(
-								   33 );
+		                                                   33 );
 
 		if( ( *imaging_handle )->calculated_md5_hash_string == NULL )
 		{
@@ -944,9 +944,9 @@ ssize_t imaging_handle_read_buffer(
 	if( storage_media_buffer->mode == STORAGE_MEDIA_BUFFER_MODE_CHUNK_DATA )
 	{
 		read_count = libewf_handle_read_chunk(
-	                      imaging_handle->output_handle,
-	                      storage_media_buffer->compression_buffer,
-	                      storage_media_buffer->compression_buffer_size,
+		              imaging_handle->output_handle,
+		              storage_media_buffer->compression_buffer,
+		              storage_media_buffer->compression_buffer_size,
 		              &( storage_media_buffer->is_compressed ),
 		              &( storage_media_buffer->compression_buffer[ storage_media_buffer->raw_buffer_size ] ),
 		              &( storage_media_buffer->checksum ),
@@ -956,9 +956,9 @@ ssize_t imaging_handle_read_buffer(
 	else
 	{
 		read_count = libewf_handle_read_buffer(
-	                      imaging_handle->output_handle,
-	                      storage_media_buffer->raw_buffer,
-	                      read_size,
+		              imaging_handle->output_handle,
+		              storage_media_buffer->raw_buffer,
+		              read_size,
 		              error );
 	}
 	if( read_count == -1 )
@@ -977,14 +977,14 @@ ssize_t imaging_handle_read_buffer(
 		if( storage_media_buffer->mode == STORAGE_MEDIA_BUFFER_MODE_CHUNK_DATA )
 		{
 			secondary_read_count = libewf_handle_read_chunk(
-				                imaging_handle->secondary_output_handle,
-				                storage_media_buffer->compression_buffer,
-				                storage_media_buffer->compression_buffer_size,
-				                &( storage_media_buffer->is_compressed ),
-				                &( storage_media_buffer->compression_buffer[ storage_media_buffer->raw_buffer_size ] ),
-				                &( storage_media_buffer->checksum ),
-				                &( storage_media_buffer->process_checksum ),
-				                error );
+			                        imaging_handle->secondary_output_handle,
+			                        storage_media_buffer->compression_buffer,
+			                        storage_media_buffer->compression_buffer_size,
+			                        &( storage_media_buffer->is_compressed ),
+			                        &( storage_media_buffer->compression_buffer[ storage_media_buffer->raw_buffer_size ] ),
+			                        &( storage_media_buffer->checksum ),
+			                        &( storage_media_buffer->process_checksum ),
+			                        error );
 		}
 		else
 		{
@@ -1186,7 +1186,8 @@ ssize_t imaging_handle_write_buffer(
 		{
 			return( -1 );
 		}
-/* TODO ask for alternative segment file location and try again */
+/* TODO ask for alternative segment file location and try again
+ */
 		return( -1 );
 	}
 	if( imaging_handle->secondary_output_handle != NULL )
@@ -1229,7 +1230,8 @@ ssize_t imaging_handle_write_buffer(
 			{
 				return( -1 );
 			}
-/* TODO ask for alternative segment file location and try again */
+/* TODO ask for alternative segment file location and try again
+ */
 			return( -1 );
 		}
 	}
@@ -1435,7 +1437,9 @@ int imaging_handle_swap_byte_pairs(
 
 		return( -1 );
 	}
-	for( iterator = 0; iterator < read_size; iterator += 2 )
+	for( iterator = 0;
+	     iterator < read_size;
+	     iterator += 2 )
 	{
 		byte                 = data[ iterator ];
 		data[ iterator ]     = data[ iterator + 1 ];
@@ -2014,9 +2018,9 @@ int imaging_handle_prompt_for_compression_method(
 	else if( result != 0 )
 	{
 		result = ewfinput_determine_compression_method(
-			  fixed_string_variable,
-			  &( imaging_handle->compression_method ),
-			  error );
+		          fixed_string_variable,
+		          &( imaging_handle->compression_method ),
+		          error );
 
 		if( result == -1 )
 		{
@@ -2042,8 +2046,8 @@ int imaging_handle_prompt_for_compression_level(
      libcerror_error_t **error )
 {
 	system_character_t *fixed_string_variable = NULL;
-	static char *function                                = "imaging_handle_prompt_for_compression_level";
-	int result                                           = 0;
+	static char *function                     = "imaging_handle_prompt_for_compression_level";
+	int result                                = 0;
 
 	if( imaging_handle == NULL )
 	{
@@ -2081,10 +2085,10 @@ int imaging_handle_prompt_for_compression_level(
 	else if( result != 0 )
 	{
 		result = ewfinput_determine_compression_values(
-			  fixed_string_variable,
-			  &( imaging_handle->compression_level ),
-			  &( imaging_handle->compression_flags ),
-			  error );
+		          fixed_string_variable,
+		          &( imaging_handle->compression_level ),
+		          &( imaging_handle->compression_flags ),
+		          error );
 
 		if( result == -1 )
 		{
@@ -2110,8 +2114,8 @@ int imaging_handle_prompt_for_format(
      libcerror_error_t **error )
 {
 	system_character_t *fixed_string_variable = NULL;
-	static char *function                                = "imaging_handle_prompt_for_format";
-	int result                                           = 0;
+	static char *function                     = "imaging_handle_prompt_for_format";
+	int result                                = 0;
 
 	if( imaging_handle == NULL )
 	{
@@ -2149,9 +2153,9 @@ int imaging_handle_prompt_for_format(
 	else if( result != 0 )
 	{
 		result = ewfinput_determine_ewf_format(
-			  fixed_string_variable,
-			  &( imaging_handle->ewf_format ),
-			  error );
+		          fixed_string_variable,
+		          &( imaging_handle->ewf_format ),
+		          error );
 
 		if( result != 1 )
 		{
@@ -2177,9 +2181,9 @@ int imaging_handle_prompt_for_media_type(
      libcerror_error_t **error )
 {
 	system_character_t *fixed_string_variable = NULL;
-	static char *function                                = "imaging_handle_prompt_for_media_type";
-	uint8_t default_value                                = 0;
-	int result                                           = 0;
+	static char *function                     = "imaging_handle_prompt_for_media_type";
+	uint8_t default_value                     = 0;
+	int result                                = 0;
 
 	if( imaging_handle == NULL )
 	{
@@ -2233,9 +2237,9 @@ int imaging_handle_prompt_for_media_type(
 	else if( result != 0 )
 	{
 		result = ewfinput_determine_media_type(
-			  fixed_string_variable,
-			  &( imaging_handle->media_type ),
-			  error );
+		          fixed_string_variable,
+		          &( imaging_handle->media_type ),
+		          error );
 
 		if( result == -1 )
 		{
@@ -2261,9 +2265,9 @@ int imaging_handle_prompt_for_media_flags(
      libcerror_error_t **error )
 {
 	system_character_t *fixed_string_variable = NULL;
-	static char *function                                = "imaging_handle_prompt_for_media_flags";
-	uint8_t default_value                                = 0;
-	int result                                           = 0;
+	static char *function                     = "imaging_handle_prompt_for_media_flags";
+	uint8_t default_value                     = 0;
+	int result                                = 0;
 
 	if( imaging_handle == NULL )
 	{
@@ -2310,9 +2314,9 @@ int imaging_handle_prompt_for_media_flags(
 	else if( result != 0 )
 	{
 		result = ewfinput_determine_media_flags(
-			  fixed_string_variable,
-			  &( imaging_handle->media_flags ),
-			  error );
+		          fixed_string_variable,
+		          &( imaging_handle->media_flags ),
+		          error );
 
 		if( result == -1 )
 		{
@@ -2390,8 +2394,8 @@ int imaging_handle_prompt_for_sectors_per_chunk(
      libcerror_error_t **error )
 {
 	system_character_t *fixed_string_variable = NULL;
-	static char *function                                = "imaging_handle_prompt_for_sectors_per_chunk";
-	int result                                           = 0;
+	static char *function                     = "imaging_handle_prompt_for_sectors_per_chunk";
+	int result                                = 0;
 
 	if( imaging_handle == NULL )
 	{
@@ -2429,9 +2433,9 @@ int imaging_handle_prompt_for_sectors_per_chunk(
 	else if( result != 0 )
 	{
 		result = ewfinput_determine_sectors_per_chunk(
-			  fixed_string_variable,
-			  &( imaging_handle->sectors_per_chunk ),
-			  error );
+		          fixed_string_variable,
+		          &( imaging_handle->sectors_per_chunk ),
+		          error );
 
 		if( result == -1 )
 		{
@@ -2532,15 +2536,15 @@ int imaging_handle_prompt_for_maximum_segment_size(
 	if( imaging_handle->ewf_format == LIBEWF_FORMAT_ENCASE6 )
 	{
 		maximum_size = EWFCOMMON_MAXIMUM_SEGMENT_FILE_SIZE_64BIT;
-       	}
+	}
 	else
-       	{
+	{
 		maximum_size = EWFCOMMON_MAXIMUM_SEGMENT_FILE_SIZE_32BIT;
-       	}
-       	if( default_size == 0 )
-       	{
+	}
+	if( default_size == 0 )
+	{
 		default_size = EWFCOMMON_DEFAULT_SEGMENT_FILE_SIZE;
-       	}
+	}
 	result = ewfinput_get_byte_size_variable(
 	          imaging_handle->notify_stream,
 	          imaging_handle->input_buffer,
@@ -3169,9 +3173,9 @@ int imaging_handle_set_compression_values(
 			goto on_error;
 		}
 		result = ewfinput_determine_compression_method(
-			  string_segment,
-			  &( imaging_handle->compression_method ),
-			  error );
+		          string_segment,
+		          &( imaging_handle->compression_method ),
+		          error );
 
 		if( result == -1 )
 		{
@@ -3670,7 +3674,7 @@ int imaging_handle_set_acquiry_offset(
 	if( string[ 0 ] != (system_character_t) '-' )
 	{
 		string_length = system_string_length(
-				 string );
+		                 string );
 
 		if( ewftools_system_string_decimal_copy_to_64_bit(
 		     string,
@@ -3729,7 +3733,7 @@ int imaging_handle_set_acquiry_size(
 	if( string[ 0 ] != (system_character_t) '-' )
 	{
 		string_length = system_string_length(
-				 string );
+		                 string );
 
 		if( ewftools_system_string_decimal_copy_to_64_bit(
 		     string,
@@ -3775,7 +3779,7 @@ int imaging_handle_set_header_codepage(
 	}
 	result = ewfinput_determine_header_codepage(
 	          string,
-	          &imaging_handle->header_codepage,
+	          &( imaging_handle->header_codepage ),
 	          error );
 
 	if( result == -1 )
@@ -3860,7 +3864,7 @@ int imaging_handle_set_additional_digest_types(
      const system_character_t *string,
      libcerror_error_t **error )
 {
-	system_character_t *string_segment    = NULL;
+	system_character_t *string_segment               = NULL;
 	static char *function                            = "imaging_handle_set_additional_digest_types";
 	size_t string_length                             = 0;
 	size_t string_segment_size                       = 0;
@@ -4767,7 +4771,8 @@ int imaging_handle_set_output_values(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_GUID_SUPPORT ) || defined( WINAPI ) */
+
 	return( 1 );
 }
 
@@ -4873,20 +4878,20 @@ int imaging_handle_get_header_value(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libewf_handle_get_utf16_header_value(
-			  imaging_handle->output_handle,
-			  identifier,
-			  identifier_size,
-			  (uint16_t *) *header_value,
-			  *header_value_size,
-			  error );
+		          imaging_handle->output_handle,
+		          identifier,
+		          identifier_size,
+		          (uint16_t *) *header_value,
+		          *header_value_size,
+		          error );
 #else
 		result = libewf_handle_get_utf8_header_value(
-			  imaging_handle->output_handle,
-			  identifier,
-			  identifier_size,
-			  (uint8_t *) *header_value,
-			  *header_value_size,
-			  error );
+		          imaging_handle->output_handle,
+		          identifier,
+		          identifier_size,
+		          (uint8_t *) *header_value,
+		          *header_value_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -4959,20 +4964,20 @@ int imaging_handle_set_header_value(
 	{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libewf_handle_set_utf16_header_value(
-			  imaging_handle->output_handle,
-			  identifier,
-			  identifier_length,
-			  (uint16_t *) header_value,
-			  header_value_length,
-			  error );
+		          imaging_handle->output_handle,
+		          identifier,
+		          identifier_length,
+		          (uint16_t *) header_value,
+		          header_value_length,
+		          error );
 #else
 		result = libewf_handle_set_utf8_header_value(
-			  imaging_handle->output_handle,
-			  identifier,
-			  identifier_length,
-			  (uint8_t *) header_value,
-			  header_value_length,
-			  error );
+		          imaging_handle->output_handle,
+		          identifier,
+		          identifier_length,
+		          (uint8_t *) header_value,
+		          header_value_length,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -4990,20 +4995,20 @@ int imaging_handle_set_header_value(
 		{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libewf_handle_set_utf16_header_value(
-				  imaging_handle->secondary_output_handle,
-				  identifier,
-				  identifier_length,
-				  (uint16_t *) header_value,
-				  header_value_length,
-				  error );
+			          imaging_handle->secondary_output_handle,
+			          identifier,
+			          identifier_length,
+			          (uint16_t *) header_value,
+			          header_value_length,
+			          error );
 #else
 			result = libewf_handle_set_utf8_header_value(
-				  imaging_handle->secondary_output_handle,
-				  identifier,
-				  identifier_length,
-				  (uint8_t *) header_value,
-				  header_value_length,
-				  error );
+			          imaging_handle->secondary_output_handle,
+			          identifier,
+			          identifier_length,
+			          (uint8_t *) header_value,
+			          header_value_length,
+			          error );
 #endif
 			if( result != 1 )
 			{

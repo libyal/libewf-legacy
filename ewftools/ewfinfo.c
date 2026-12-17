@@ -103,7 +103,7 @@ void ewfinfo_signal_handler(
       ewftools_signal_t signal EWFTOOLS_ATTRIBUTE_UNUSED )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "ewfinfo_signal_handler";
+	static char *function    = "ewfinfo_signal_handler";
 
 	EWFTOOLS_UNREFERENCED_PARAMETER( signal )
 
@@ -153,9 +153,9 @@ int main( int argc, char * const argv[] )
 	system_character_t * const *argv_filenames = NULL;
 
 #if !defined( HAVE_GLOB_H )
-	ewftools_glob_t *glob                                 = NULL;
+	ewftools_glob_t *glob                      = NULL;
 #endif
-	libcerror_error_t *error                              = NULL;
+	libcerror_error_t *error                   = NULL;
 
 	system_character_t *option_date_format     = NULL;
 	system_character_t *option_header_codepage = NULL;
@@ -163,11 +163,11 @@ int main( int argc, char * const argv[] )
 	system_character_t *program                = _SYSTEM_STRING( "ewfinfo" );
 
 	system_integer_t option                    = 0;
-	uint8_t verbose                                       = 0;
-	char info_option                                      = 'a';
-	int number_of_filenames                               = 0;
-	int print_header                                      = 1;
-	int result                                            = 0;
+	uint8_t verbose                            = 0;
+	char info_option                           = 'a';
+	int number_of_filenames                    = 0;
+	int print_header                           = 1;
+	int result                                 = 0;
 
 #if defined( __MINGW32__ ) && defined( HAVE_MINGW_BINMODE )
 	_setmode( _fileno( stdout ), _O_BINARY );
@@ -181,7 +181,7 @@ int main( int argc, char * const argv[] )
 	 1 );
 
 	if( libclocale_initialize(
-             "ewftools",
+	     "ewftools",
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -558,11 +558,12 @@ int main( int argc, char * const argv[] )
 	argv_filenames      = &( argv[ optind ] );
 	number_of_filenames = argc - optind;
 
-#endif
+#endif /* !defined( HAVE_GLOB_H ) */
+
 #if defined( HAVE_GETRLIMIT )
 	if( getrlimit(
-            RLIMIT_NOFILE,
-            &limit_data ) != 0 )
+	     RLIMIT_NOFILE,
+	     &limit_data ) != 0 )
 	{
 		fprintf(
 		 stderr,
@@ -587,7 +588,8 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( HAVE_GETRLIMIT ) */
+
 	if( ewftools_signal_attach(
 	     ewfinfo_signal_handler,
 	     &error ) != 1 )

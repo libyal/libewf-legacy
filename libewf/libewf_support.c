@@ -374,7 +374,7 @@ on_error:
 	}
 	return( -1 );
 }
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 /* Determines if a file is an EWF file (check for the EWF file signature) using a Basic File IO (bfio) handle
  * Returns 1 if true, 0 if not or -1 on error
@@ -683,7 +683,7 @@ int libewf_glob(
 		segment_filename_length = filename_length + additional_length;
 
 		segment_filename = (char * ) memory_allocate(
-			                      sizeof( char ) * ( segment_filename_length + 1 ) );
+		                              sizeof( char ) * ( segment_filename_length + 1 ) );
 
 		if( segment_filename == NULL )
 		{
@@ -1064,7 +1064,7 @@ int libewf_glob_wide(
 		segment_filename_length = filename_length + additional_length;
 
 		segment_filename = (wchar_t *) memory_allocate(
-			                        sizeof( wchar_t ) * ( segment_filename_length + 1 ) );
+		                                sizeof( wchar_t ) * ( segment_filename_length + 1 ) );
 
 		if( segment_filename == NULL )
 		{

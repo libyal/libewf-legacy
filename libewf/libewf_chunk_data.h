@@ -96,5 +96,5 @@ int libewf_chunk_data_unpack(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_CHUNK_DATA_H ) */
 

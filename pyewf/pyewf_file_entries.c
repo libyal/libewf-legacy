@@ -33,120 +33,175 @@
 #include "pyewf_python.h"
 
 PySequenceMethods pyewf_file_entries_sequence_methods = {
-	/* sq_length */
+	/* sq_length
+	 */
 	(lenfunc) pyewf_file_entries_len,
-	/* sq_concat */
+	/* sq_concat
+	 */
 	0,
-	/* sq_repeat */
+	/* sq_repeat
+	 */
 	0,
-	/* sq_item */
+	/* sq_item
+	 */
 	(ssizeargfunc) pyewf_file_entries_getitem,
-	/* sq_slice */
+	/* sq_slice
+	 */
 	0,
-	/* sq_ass_item */
+	/* sq_ass_item
+	 */
 	0,
-	/* sq_ass_slice */
+	/* sq_ass_slice
+	 */
 	0,
-	/* sq_contains */
+	/* sq_contains
+	 */
 	0,
-	/* sq_inplace_concat */
+	/* sq_inplace_concat
+	 */
 	0,
-	/* sq_inplace_repeat */
+	/* sq_inplace_repeat
+	 */
 	0
 };
 
 PyTypeObject pyewf_file_entries_type_object = {
 	PyVarObject_HEAD_INIT( NULL, 0 )
 
-	/* tp_name */
+	/* tp_name
+	 */
 	"pyewf.file_entries",
-	/* tp_basicsize */
+	/* tp_basicsize
+	 */
 	sizeof( pyewf_file_entries_t ),
-	/* tp_itemsize */
+	/* tp_itemsize
+	 */
 	0,
-	/* tp_dealloc */
+	/* tp_dealloc
+	 */
 	(destructor) pyewf_file_entries_free,
-	/* tp_print */
+	/* tp_print
+	 */
 	0,
-	/* tp_getattr */
+	/* tp_getattr
+	 */
 	0,
-	/* tp_setattr */
+	/* tp_setattr
+	 */
 	0,
-	/* tp_compare */
+	/* tp_compare
+	 */
 	0,
-	/* tp_repr */
+	/* tp_repr
+	 */
 	0,
-	/* tp_as_number */
+	/* tp_as_number
+	 */
 	0,
-	/* tp_as_sequence */
+	/* tp_as_sequence
+	 */
 	&pyewf_file_entries_sequence_methods,
-	/* tp_as_mapping */
+	/* tp_as_mapping
+	 */
 	0,
-	/* tp_hash */
+	/* tp_hash
+	 */
 	0,
-	/* tp_call */
+	/* tp_call
+	 */
 	0,
-	/* tp_str */
+	/* tp_str
+	 */
 	0,
-	/* tp_getattro */
+	/* tp_getattro
+	 */
 	0,
-	/* tp_setattro */
+	/* tp_setattro
+	 */
 	0,
-	/* tp_as_buffer */
+	/* tp_as_buffer
+	 */
 	0,
-	/* tp_flags */
+	/* tp_flags
+	 */
 	Py_TPFLAGS_DEFAULT | Py_TPFLAGS_HAVE_ITER,
-	/* tp_doc */
+	/* tp_doc
+	 */
 	"pyewf sequence and iterator object of file entries",
-	/* tp_traverse */
+	/* tp_traverse
+	 */
 	0,
-	/* tp_clear */
+	/* tp_clear
+	 */
 	0,
-	/* tp_richcompare */
+	/* tp_richcompare
+	 */
 	0,
-	/* tp_weaklistoffset */
+	/* tp_weaklistoffset
+	 */
 	0,
-	/* tp_iter */
+	/* tp_iter
+	 */
 	(getiterfunc) pyewf_file_entries_iter,
-	/* tp_iternext */
+	/* tp_iternext
+	 */
 	(iternextfunc) pyewf_file_entries_iternext,
-	/* tp_methods */
+	/* tp_methods
+	 */
 	0,
-	/* tp_members */
+	/* tp_members
+	 */
 	0,
-	/* tp_getset */
+	/* tp_getset
+	 */
 	0,
-	/* tp_base */
+	/* tp_base
+	 */
 	0,
-	/* tp_dict */
+	/* tp_dict
+	 */
 	0,
-	/* tp_descr_get */
+	/* tp_descr_get
+	 */
 	0,
-	/* tp_descr_set */
+	/* tp_descr_set
+	 */
 	0,
-	/* tp_dictoffset */
+	/* tp_dictoffset
+	 */
 	0,
-	/* tp_init */
+	/* tp_init
+	 */
 	(initproc) pyewf_file_entries_init,
-	/* tp_alloc */
+	/* tp_alloc
+	 */
 	0,
-	/* tp_new */
+	/* tp_new
+	 */
 	0,
-	/* tp_free */
+	/* tp_free
+	 */
 	0,
-	/* tp_is_gc */
+	/* tp_is_gc
+	 */
 	0,
-	/* tp_bases */
+	/* tp_bases
+	 */
 	NULL,
-	/* tp_mro */
+	/* tp_mro
+	 */
 	NULL,
-	/* tp_cache */
+	/* tp_cache
+	 */
 	NULL,
-	/* tp_subclasses */
+	/* tp_subclasses
+	 */
 	NULL,
-	/* tp_weaklist */
+	/* tp_weaklist
+	 */
 	NULL,
-	/* tp_del */
+	/* tp_del
+	 */
 	0
 };
 

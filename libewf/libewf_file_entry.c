@@ -118,7 +118,12 @@ int libewf_file_entry_initialize(
 		 "%s: unable to clear file entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_file_entry );
+
+		internal_file_entry = NULL;
+
+		return( -1 );
 	}
 	internal_file_entry->internal_handle = internal_handle;
 	internal_file_entry->flags           = flags;
@@ -450,7 +455,7 @@ int libewf_file_entry_get_duplicate_media_data_offset(
 {
 	libewf_internal_file_entry_t *internal_file_entry = NULL;
 	libewf_single_file_entry_t *single_file_entry     = NULL;
-	static char *function                             = "libewf_file_entry_get_media_data_offset";
+	static char *function                             = "libewf_file_entry_get_duplicate_media_data_offset";
 
 	if( file_entry == NULL )
 	{
@@ -565,7 +570,7 @@ int libewf_file_entry_get_utf8_name(
 {
 	libewf_internal_file_entry_t *internal_file_entry = NULL;
 	libewf_single_file_entry_t *single_file_entry     = NULL;
-	static char *function                             = "libewf_file_entry_get_utf8_name_size";
+	static char *function                             = "libewf_file_entry_get_utf8_name";
 
 	if( file_entry == NULL )
 	{
@@ -681,7 +686,7 @@ int libewf_file_entry_get_utf16_name(
 {
 	libewf_internal_file_entry_t *internal_file_entry = NULL;
 	libewf_single_file_entry_t *single_file_entry     = NULL;
-	static char *function                             = "libewf_file_entry_get_utf16_name_size";
+	static char *function                             = "libewf_file_entry_get_utf16_name";
 
 	if( file_entry == NULL )
 	{
@@ -1473,10 +1478,10 @@ ssize_t libewf_file_entry_read_buffer(
 		return( -1 );
 	}
 	read_count = libewf_handle_read_buffer(
-		      (libewf_handle_t *) internal_file_entry->internal_handle,
-		      buffer,
-		      read_size,
-		      error );
+	              (libewf_handle_t *) internal_file_entry->internal_handle,
+	              buffer,
+	              read_size,
+	              error );
 
 	if( read_count <= -1 )
 	{
@@ -1817,8 +1822,8 @@ int libewf_file_entry_get_sub_file_entry(
 	}
 	if( libcdata_tree_node_get_sub_node_by_index(
 	     internal_file_entry->file_entry_tree_node,
-             sub_file_entry_index,
-             &sub_node,
+	     sub_file_entry_index,
+	     &sub_node,
 	     error ) != 1 )
 	{
 		libcerror_error_set(
@@ -2113,12 +2118,12 @@ int libewf_file_entry_get_sub_file_entry_by_utf8_path(
 			return( -1 );
 		}
 		result = libewf_single_file_tree_get_sub_node_by_utf8_name(
-			  node,
-			  utf8_string_segment,
-			  utf8_string_segment_length,
-			  &sub_node,
-			  &sub_single_file_entry,
-			  error );
+		          node,
+		          utf8_string_segment,
+		          utf8_string_segment_length,
+		          &sub_node,
+		          &sub_single_file_entry,
+		          error );
 
 		if( result == -1 )
 		{
@@ -2412,12 +2417,12 @@ int libewf_file_entry_get_sub_file_entry_by_utf16_path(
 			return( -1 );
 		}
 		result = libewf_single_file_tree_get_sub_node_by_utf16_name(
-			  node,
-			  utf16_string_segment,
-			  utf16_string_segment_length,
-			  &sub_node,
-			  &sub_single_file_entry,
-			  error );
+		          node,
+		          utf16_string_segment,
+		          utf16_string_segment_length,
+		          &sub_node,
+		          &sub_single_file_entry,
+		          error );
 
 		if( result == -1 )
 		{

@@ -20,6 +20,7 @@
  */
 
 #include <common.h>
+#include <byte_stream.h>
 #include <file_stream.h>
 #include <types.h>
 
@@ -34,8 +35,10 @@
 #include "ewf_test_memory.h"
 #include "ewf_test_unused.h"
 
+#include "../libewf/ewf_definitions.h"
 #include "../libewf/libewf_chunk_table.h"
 #include "../libewf/libewf_io_handle.h"
+#include "../libewf/libewf_section.h"
 
 #if defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT )
 
@@ -650,6 +653,468 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libewf_chunk_table_fill, libewf_chunk_table_correct
+ * and libewf_chunk_table_fill_offsets functions
+ * Returns 1 if successful or 0 if not
+ */
+int ewf_test_chunk_table_fill_and_correct(
+     void )
+{
+	ewf_table_offset_t out_offsets[ 4 ];
+	ewf_table_offset_t table_offsets[ 4 ];
+
+	libcerror_error_t *error          = NULL;
+	libewf_chunk_table_t *chunk_table = NULL;
+	libewf_io_handle_t *io_handle     = NULL;
+	libewf_section_t *table_section   = NULL;
+	libmfdata_list_t *chunk_list      = NULL;
+	int result                        = 0;
+
+	/* Initialize test
+	 */
+	result = libewf_io_handle_initialize(
+	          &io_handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_chunk_table_initialize(
+	          &chunk_table,
+	          io_handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_section_initialize(
+	          &table_section,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	table_section->start_offset = 1000;
+	table_section->end_offset   = 2000;
+	table_section->size         = 100;
+
+	result = libmfdata_list_initialize(
+	          &chunk_list,
+	          (intptr_t *) io_handle,
+	          NULL,
+	          NULL,
+	          &libewf_chunk_table_read_chunk,
+	          NULL,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libmfdata_list_resize(
+	          chunk_list,
+	          4,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libmfdata_list_set_group_by_index(
+	          chunk_list,
+	          0,
+	          4,
+	          0,
+	          0,
+	          1000,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 0 ].offset,
+	 (uint32_t) 100 );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 1 ].offset,
+	 (uint32_t) ( 300 | EWF_OFFSET_COMPRESSED_WRITE_MASK ) );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 2 ].offset,
+	 (uint32_t) 500 );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 3 ].offset,
+	 (uint32_t) ( 700 | EWF_OFFSET_COMPRESSED_WRITE_MASK ) );
+
+	/* Test error cases for libewf_chunk_table_correct
+	 */
+	result = libewf_chunk_table_correct(
+	          NULL,
+	          chunk_list,
+	          0,
+	          0,
+	          table_section,
+	          0,
+	          table_offsets,
+	          4,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_chunk_table_correct(
+	          chunk_table,
+	          chunk_list,
+	          0,
+	          0,
+	          NULL,
+	          0,
+	          table_offsets,
+	          4,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_chunk_table_correct(
+	          chunk_table,
+	          chunk_list,
+	          0,
+	          0,
+	          table_section,
+	          -1,
+	          table_offsets,
+	          4,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_chunk_table_correct(
+	          chunk_table,
+	          chunk_list,
+	          0,
+	          0,
+	          table_section,
+	          0,
+	          NULL,
+	          4,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Fill chunk table as tainted, then correct with matching,
+	 * offset-mismatched, size-mismatched, and compression-mismatched tables
+	 */
+	result = libewf_chunk_table_fill(
+	          chunk_table,
+	          chunk_list,
+	          0,
+	          0,
+	          table_section,
+	          0,
+	          table_offsets,
+	          4,
+	          1,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Correct with identical clean offsets (clears tainted flag)
+	 */
+	result = libewf_chunk_table_correct(
+	          chunk_table,
+	          chunk_list,
+	          0,
+	          0,
+	          table_section,
+	          0,
+	          table_offsets,
+	          4,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Correct with modified offsets (offset, size, compression mismatch)
+	 * and last chunk between start_offset and end_offset
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 0 ].offset,
+	 (uint32_t) ( 100 | EWF_OFFSET_COMPRESSED_WRITE_MASK ) );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 1 ].offset,
+	 (uint32_t) 320 );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 2 ].offset,
+	 (uint32_t) 320 );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 3 ].offset,
+	 (uint32_t) 1200 );
+
+	result = libewf_chunk_table_correct(
+	          chunk_table,
+	          chunk_list,
+	          0,
+	          0,
+	          table_section,
+	          0,
+	          table_offsets,
+	          4,
+	          0,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Correct again with clean offsets after corrupted chunk
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 0 ].offset,
+	 (uint32_t) 100 );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 1 ].offset,
+	 (uint32_t) 300 );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 2 ].offset,
+	 (uint32_t) 500 );
+	byte_stream_copy_from_uint32_little_endian(
+	 table_offsets[ 3 ].offset,
+	 (uint32_t) 700 );
+
+	result = libewf_chunk_table_correct(
+	          chunk_table,
+	          chunk_list,
+	          0,
+	          0,
+	          table_section,
+	          0,
+	          table_offsets,
+	          4,
+	          1,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test libewf_chunk_table_fill_offsets regular & error cases
+	 */
+	result = libewf_chunk_table_fill_offsets(
+	          NULL,
+	          0,
+	          0,
+	          out_offsets,
+	          4,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_chunk_table_fill_offsets(
+	          chunk_list,
+	          0,
+	          -1,
+	          out_offsets,
+	          4,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_chunk_table_fill_offsets(
+	          chunk_list,
+	          0,
+	          0,
+	          NULL,
+	          4,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_chunk_table_fill_offsets(
+	          chunk_list,
+	          0,
+	          0,
+	          out_offsets,
+	          4,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EWF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 */
+	result = libmfdata_list_free(
+	          &chunk_list,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_section_free(
+	          &table_section,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_chunk_table_free(
+	          &chunk_table,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libewf_io_handle_free(
+	          &io_handle,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( chunk_list != NULL )
+	{
+		libmfdata_list_free(
+		 &chunk_list,
+		 NULL );
+	}
+	if( table_section != NULL )
+	{
+		libewf_section_free(
+		 &table_section,
+		 NULL );
+	}
+	if( chunk_table != NULL )
+	{
+		libewf_chunk_table_free(
+		 &chunk_table,
+		 NULL );
+	}
+	if( io_handle != NULL )
+	{
+		libewf_io_handle_free(
+		 &io_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
 /* The main program
@@ -681,15 +1146,15 @@ int main(
 	 "libewf_chunk_table_clone",
 	 ewf_test_chunk_table_clone );
 
-	/* TODO add tests for libewf_chunk_table_read_chunk */
+	EWF_TEST_RUN(
+	 "libewf_chunk_table_fill_and_correct",
+	 ewf_test_chunk_table_fill_and_correct );
 
-	/* TODO add tests for libewf_chunk_table_read_offsets */
+	/* TODO add tests for libewf_chunk_table_read_chunk
+	 */
 
-	/* TODO add tests for libewf_chunk_table_fill */
-
-	/* TODO add tests for libewf_chunk_table_correct */
-
-	/* TODO add tests for libewf_chunk_table_fill_offsets */
+	/* TODO add tests for libewf_chunk_table_read_offsets
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
@@ -700,6 +1165,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
+#endif
 }
 

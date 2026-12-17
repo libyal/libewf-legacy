@@ -48,7 +48,7 @@
 
 #include <libmfdata.h>
 
-#endif
+#endif /* defined( HAVE_LOCAL_LIBMFDATA ) */
 
-#endif
+#endif /* !defined( _LIBEWF_LIBMFDATA_H ) */
 

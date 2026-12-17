@@ -275,10 +275,10 @@ int ewf_test_read_write_delta(
 			read_size = (size_t) write_size;
 		}
 		read_count = libewf_handle_read_buffer(
-			      handle,
-			      buffer,
-			      read_size,
-			      error );
+		              handle,
+		              buffer,
+		              read_size,
+		              error );
 
 		if( read_count < 0 )
 		{
@@ -322,10 +322,10 @@ int ewf_test_read_write_delta(
 			goto on_error;
 		}
 		write_count = libewf_handle_write_buffer(
-			       handle,
-			       buffer,
-			       (size_t) read_count,
-			       error );
+		               handle,
+		               buffer,
+		               (size_t) read_count,
+		               error );
 
 		if( write_count < 0 )
 		{
@@ -465,7 +465,7 @@ int main( int argc, char * const argv[] )
 	if( option_offset != NULL )
 	{
 		string_length = system_string_length(
-				 option_offset );
+		                 option_offset );
 
 		if( ewf_test_system_string_decimal_copy_to_64_bit(
 		     option_offset,
@@ -483,7 +483,7 @@ int main( int argc, char * const argv[] )
 	if( option_size != NULL )
 	{
 		string_length = system_string_length(
-				 option_size );
+		                 option_size );
 
 		if( ewf_test_system_string_decimal_copy_to_64_bit(
 		     option_size,

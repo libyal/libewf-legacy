@@ -161,10 +161,10 @@ int ewf_test_read_buffer(
 			read_size = (size_t) remaining_size;
 		}
 		read_count = libewf_handle_read_buffer(
-			      handle,
-			      buffer,
-			      read_size,
-			      error );
+		              handle,
+		              buffer,
+		              read_size,
+		              error );
 
 		if( read_count < 0 )
 		{
@@ -233,14 +233,14 @@ int ewf_test_read_chunk(
 	while( remaining_size > 0 )
 	{
 		read_count = libewf_handle_read_chunk(
-			      handle,
-			      chunk_buffer,
-			      chunk_buffer_size,
-			      &is_compressed,
-			      (void *) checksum_buffer,
-			      &chunk_checksum,
-			      &process_checksum,
-			      error );
+		              handle,
+		              chunk_buffer,
+		              chunk_buffer_size,
+		              &is_compressed,
+		              (void *) checksum_buffer,
+		              &chunk_checksum,
+		              &process_checksum,
+		              error );
 
 		if( read_count < 0 )
 		{
@@ -329,11 +329,11 @@ int ewf_test_read_buffer_at_offset(
 		if( input_offset >= 0 )
 		{
 			result = ewf_test_read_buffer(
-				  handle,
-				  buffer,
-				  EWF_TEST_BUFFER_SIZE,
-				  input_size,
-				  expected_size,
+			          handle,
+			          buffer,
+			          EWF_TEST_BUFFER_SIZE,
+			          input_size,
+			          expected_size,
 			          &error );
 		}
 	}
@@ -415,13 +415,13 @@ int ewf_test_read_chunk_at_offset(
 		if( input_offset >= 0 )
 		{
 			result = ewf_test_read_chunk(
-				  handle,
-				  data_buffer,
-				  data_buffer_size,
-				  chunk_buffer,
-				  chunk_buffer_size,
-				  input_size,
-				  expected_size,
+			          handle,
+			          data_buffer,
+			          data_buffer_size,
+			          chunk_buffer,
+			          chunk_buffer_size,
+			          input_size,
+			          expected_size,
 			          &error );
 		}
 	}

@@ -235,7 +235,7 @@ int libewf_file_entry_get_name(
      uint8_t *name,
      size_t name_size,
      libcerror_error_t **error );
-#endif
+#endif /* !defined( HAVE_LOCAL_LIBEWF ) */
 
 #if defined( HAVE_V1_API )
 
@@ -747,11 +747,11 @@ LIBEWF_EXTERN \
 int libewf_parse_hash_values(
      libewf_handle_t *handle );
 
-#endif
+#endif /* defined( HAVE_V1_API ) */
 
 #if defined( __cplusplus )
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_LEGACY_H ) */
 

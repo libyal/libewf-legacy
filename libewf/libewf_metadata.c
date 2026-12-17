@@ -3345,8 +3345,8 @@ int libewf_handle_get_utf8_header_value_size(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  header_value,
-		  error );
+	          header_value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -3365,14 +3365,14 @@ int libewf_handle_get_utf8_header_value_size(
 	}
 	if( ( ( identifier_length == 11 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "system_date",
-		 11 ) == 0 ) )
+	         (char *) identifier,
+	         "system_date",
+	         11 ) == 0 ) )
 	 || ( ( identifier_length == 12 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "acquiry_date",
-		 12 ) == 0 ) ) )
+	         (char *) identifier,
+	         "acquiry_date",
+	         12 ) == 0 ) ) )
 	{
 		if( libfvalue_value_get_data(
 		     header_value,
@@ -3556,8 +3556,8 @@ int libewf_handle_get_utf8_header_value(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  header_value,
-		  error );
+	          header_value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -3576,14 +3576,14 @@ int libewf_handle_get_utf8_header_value(
 	}
 	if( ( ( identifier_length == 11 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "system_date",
-		 11 ) == 0 ) )
+	         (char *) identifier,
+	         "system_date",
+	         11 ) == 0 ) )
 	 || ( ( identifier_length == 12 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "acquiry_date",
-		 12 ) == 0 ) ) )
+	         (char *) identifier,
+	         "acquiry_date",
+	         12 ) == 0 ) ) )
 	{
 		if( libfvalue_value_get_data(
 		     header_value,
@@ -3822,7 +3822,7 @@ int libewf_handle_get_utf16_header_value_size(
 	libewf_internal_handle_t *internal_handle = NULL;
 	libfvalue_value_t *header_value           = NULL;
 	uint8_t *header_value_data                = NULL;
-	static char *function                     = "libewf_handle_get_utf8_header_value_size";
+	static char *function                     = "libewf_handle_get_utf16_header_value_size";
 	size_t date_time_string_size              = 64;
 	size_t header_value_data_size             = 0;
 	size_t string_index                       = 0;
@@ -3915,8 +3915,8 @@ int libewf_handle_get_utf16_header_value_size(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  header_value,
-		  error );
+	          header_value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -3935,14 +3935,14 @@ int libewf_handle_get_utf16_header_value_size(
 	}
 	if( ( ( identifier_length == 11 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "system_date",
-		 11 ) == 0 ) )
+	         (char *) identifier,
+	         "system_date",
+	         11 ) == 0 ) )
 	 || ( ( identifier_length == 12 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "acquiry_date",
-		 12 ) == 0 ) ) )
+	         (char *) identifier,
+	         "acquiry_date",
+	         12 ) == 0 ) ) )
 	{
 		if( libfvalue_value_get_data(
 		     header_value,
@@ -4126,8 +4126,8 @@ int libewf_handle_get_utf16_header_value(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  header_value,
-		  error );
+	          header_value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -4146,14 +4146,14 @@ int libewf_handle_get_utf16_header_value(
 	}
 	if( ( ( identifier_length == 11 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "system_date",
-		 11 ) == 0 ) )
+	         (char *) identifier,
+	         "system_date",
+	         11 ) == 0 ) )
 	 || ( ( identifier_length == 12 )
 	   && ( narrow_string_compare(
-		 (char *) identifier,
-		 "acquiry_date",
-		 12 ) == 0 ) ) )
+	         (char *) identifier,
+	         "acquiry_date",
+	         12 ) == 0 ) ) )
 	{
 		if( libfvalue_value_get_data(
 		     header_value,
@@ -4630,12 +4630,12 @@ int libewf_handle_parse_header_values(
 	if( internal_handle->io_handle->format == LIBEWF_FORMAT_ENCASE2 )
 	{
 		result = libfvalue_table_get_value_by_identifier(
-			  internal_handle->header_values,
-			  (uint8_t *) "acquiry_software_version",
-			  25,
-			  &header_value,
-			  0,
-			  error );
+		          internal_handle->header_values,
+		          (uint8_t *) "acquiry_software_version",
+		          25,
+		          &header_value,
+		          0,
+		          error );
 
 		if( result == -1 )
 		{
@@ -5041,8 +5041,8 @@ int libewf_handle_get_utf8_hash_value_size(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  hash_value,
-		  error );
+	          hash_value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -5164,8 +5164,8 @@ int libewf_handle_get_utf8_hash_value(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  hash_value,
-		  error );
+	          hash_value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -5528,8 +5528,8 @@ int libewf_handle_get_utf16_hash_value_size(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  hash_value,
-		  error );
+	          hash_value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -5651,8 +5651,8 @@ int libewf_handle_get_utf16_hash_value(
 		return( 0 );
 	}
 	result = libfvalue_value_has_data(
-		  hash_value,
-		  error );
+	          hash_value,
+	          error );
 
 	if( result == -1 )
 	{

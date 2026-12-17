@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #include <common.h>
@@ -128,7 +128,12 @@ int libmfdata_file_list_initialize(
 		 "%s: unable to clear file list.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_file_list );
+
+		internal_file_list = NULL;
+
+		return( -1 );
 	}
 	if( libmfdata_array_initialize(
 	     &( internal_file_list->files ),
@@ -370,7 +375,7 @@ on_error:
 	if( destination_io_handle != NULL )
 	{
 		internal_source_file_list->free_io_handle(
-		&destination_io_handle,
+		 &destination_io_handle,
 		 NULL );
 	}
 	return( -1 );
@@ -1114,7 +1119,7 @@ int libmfdata_file_list_get_file_value(
 				 number_of_cache_entries );
 			}
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 	}
 	if( result == 0 )
 	{
@@ -1343,7 +1348,7 @@ int libmfdata_file_list_set_file_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve data range from file",
+		 "%s: unable to retrieve data range from file.",
 		 function );
 
 		return( -1 );

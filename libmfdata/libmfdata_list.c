@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this software.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this software.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 #include <common.h>
@@ -145,7 +145,12 @@ int libmfdata_list_initialize(
 		 "%s: unable to clear list.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_list );
+
+		internal_list = NULL;
+
+		return( -1 );
 	}
 	if( libmfdata_array_initialize(
 	     &( internal_list->elements ),
@@ -1259,8 +1264,8 @@ int libmfdata_list_is_group(
 		return( -1 );
 	}
 	result = libmfdata_list_element_is_group(
-		  element,
-		  error );
+	          element,
+	          error );
 
 	if( result == -1 )
 	{
@@ -2567,8 +2572,8 @@ int libmfdata_list_get_element_index_at_value_offset(
 			return( -1 );
 		}
 		result = libmfdata_list_element_is_group(
-			  list_element,
-			  error );
+		          list_element,
+		          error );
 
 		if( result == -1 )
 		{
@@ -2620,8 +2625,8 @@ int libmfdata_list_get_element_index_at_value_offset(
 				return( -1 );
 			}
 			result = libmfdata_list_element_is_group(
-				  list_element,
-				  error );
+			          list_element,
+			          error );
 
 			if( result == -1 )
 			{
@@ -2724,8 +2729,8 @@ int libmfdata_list_get_element_index_at_value_offset(
 				return( -1 );
 			}
 			result = libmfdata_list_element_is_group(
-				  list_element,
-				  error );
+			          list_element,
+			          error );
 
 			if( result == -1 )
 			{
@@ -2777,8 +2782,8 @@ int libmfdata_list_get_element_index_at_value_offset(
 					return( -1 );
 				}
 				result = libmfdata_list_element_is_group(
-					  list_element,
-					  error );
+				          list_element,
+				          error );
 
 				if( result == -1 )
 				{
@@ -3244,7 +3249,7 @@ int libmfdata_list_get_element_value(
 				 number_of_cache_entries );
 			}
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 	}
 	if( result == 0 )
 	{
@@ -3416,8 +3421,8 @@ int libmfdata_list_get_element_value_by_index(
 		return( -1 );
 	}
 	result = libmfdata_list_element_is_group(
-		  list_element,
-		  error );
+	          list_element,
+	          error );
 
 	if( result == -1 )
 	{

@@ -124,7 +124,8 @@ int libewf_date_time_localtime(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( _MSC_VER ) */
+
 	return( 1 );
 }
 

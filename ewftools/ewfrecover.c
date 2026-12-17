@@ -110,7 +110,7 @@ void ewfrecover_signal_handler(
       ewftools_signal_t signal EWFTOOLS_ATTRIBUTE_UNUSED )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "ewfrecover_signal_handler";
+	static char *function    = "ewfrecover_signal_handler";
 
 	EWFTOOLS_UNREFERENCED_PARAMETER( signal )
 
@@ -161,30 +161,30 @@ int main( int argc, char * const argv[] )
 #endif
 	system_character_t acquiry_operating_system[ 32 ];
 
-	system_character_t * const *argv_filenames      = NULL;
+	system_character_t * const *argv_filenames     = NULL;
 
-	libcerror_error_t *error                                   = NULL;
+	libcerror_error_t *error                       = NULL;
 
 #if !defined( HAVE_GLOB_H )
-	ewftools_glob_t *glob                                      = NULL;
+	ewftools_glob_t *glob                          = NULL;
 #endif
 
-	system_character_t *acquiry_software_version    = NULL;
-	system_character_t *log_filename                = NULL;
-	system_character_t *option_header_codepage      = NULL;
-	system_character_t *option_process_buffer_size  = NULL;
-	system_character_t *option_target_path          = NULL;
-	system_character_t *program                     = _SYSTEM_STRING( "ewfrecover" );
+	system_character_t *acquiry_software_version   = NULL;
+	system_character_t *log_filename               = NULL;
+	system_character_t *option_header_codepage     = NULL;
+	system_character_t *option_process_buffer_size = NULL;
+	system_character_t *option_target_path         = NULL;
+	system_character_t *program                    = _SYSTEM_STRING( "ewfrecover" );
 
-	log_handle_t *log_handle                                   = NULL;
+	log_handle_t *log_handle                       = NULL;
 
-	system_integer_t option                         = 0;
-	uint8_t calculate_md5                                      = 1;
-	uint8_t print_status_information                           = 1;
-	uint8_t use_chunk_data_functions                           = 0;
-	uint8_t verbose                                            = 0;
-	int number_of_filenames                                    = 0;
-	int result                                                 = 1;
+	system_integer_t option                        = 0;
+	uint8_t calculate_md5                          = 1;
+	uint8_t print_status_information               = 1;
+	uint8_t use_chunk_data_functions               = 0;
+	uint8_t verbose                                = 0;
+	int number_of_filenames                        = 0;
+	int result                                     = 1;
 
 #if defined( __MINGW32__ ) && defined( HAVE_MINGW_BINMODE )
 	_setmode( _fileno( stdout ), _O_BINARY );
@@ -198,7 +198,7 @@ int main( int argc, char * const argv[] )
 	 1 );
 
 	if( libclocale_initialize(
-             "ewftools",
+	     "ewftools",
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -247,7 +247,8 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( WINAPI ) && !defined( __CYGWIN__ ) */
+
 	while( ( option = ewftools_getopt(
 	                   argc,
 	                   argv,
@@ -395,7 +396,7 @@ int main( int argc, char * const argv[] )
 #else
 	argv_filenames      = &( argv[ optind ] );
 	number_of_filenames = argc - optind;
-#endif
+#endif /* !defined( HAVE_GLOB_H ) */
 
 	if( export_handle_initialize(
 	     &ewfrecover_export_handle,
@@ -414,8 +415,8 @@ int main( int argc, char * const argv[] )
 #endif
 #if defined( HAVE_GETRLIMIT )
 	if( getrlimit(
-            RLIMIT_NOFILE,
-            &limit_data ) != 0 )
+	     RLIMIT_NOFILE,
+	     &limit_data ) != 0 )
 	{
 		fprintf(
 		 stderr,
@@ -440,7 +441,8 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( HAVE_GETRLIMIT ) */
+
 	if( ewftools_signal_attach(
 	     ewfrecover_signal_handler,
 	     &error ) != 1 )
@@ -510,9 +512,9 @@ int main( int argc, char * const argv[] )
 	if( option_header_codepage != NULL )
 	{
 		result = export_handle_set_header_codepage(
-			  ewfrecover_export_handle,
+		          ewfrecover_export_handle,
 		          option_header_codepage,
-			  &error );
+		          &error );
 
 		if( result == -1 )
 		{
@@ -566,9 +568,9 @@ int main( int argc, char * const argv[] )
 	if( option_process_buffer_size != NULL )
 	{
 		result = export_handle_set_process_buffer_size(
-			  ewfrecover_export_handle,
-			  option_process_buffer_size,
-			  &error );
+		          ewfrecover_export_handle,
+		          option_process_buffer_size,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -660,11 +662,11 @@ int main( int argc, char * const argv[] )
 		goto on_error;
 	}
 	result = export_handle_export_input(
-		  ewfrecover_export_handle,
-		  0,
-		  print_status_information,
-		  log_handle,
-		  &error );
+	          ewfrecover_export_handle,
+	          0,
+	          print_status_information,
+	          log_handle,
+	          &error );
 
 	if( result != 1 )
 	{

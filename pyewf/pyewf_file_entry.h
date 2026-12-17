@@ -148,5 +148,5 @@ PyObject *pyewf_file_entry_get_sub_file_entries(
 }
 #endif
 
-#endif
+#endif /* !defined( _PYEWF_FILE_ENTRY_H ) */
 

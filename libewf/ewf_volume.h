@@ -160,5 +160,5 @@ struct ewf_volume
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_VOLUME_H ) */
 

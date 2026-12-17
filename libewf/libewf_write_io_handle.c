@@ -42,8 +42,8 @@
 #include "libewf_libcdata.h"
 #include "libewf_libcerror.h"
 #include "libewf_libcnotify.h"
-#include "libewf_libfvalue.h"
 #include "libewf_libfcache.h"
+#include "libewf_libfvalue.h"
 #include "libewf_libmfdata.h"
 #include "libewf_media_values.h"
 #include "libewf_read_io_handle.h"
@@ -116,7 +116,12 @@ int libewf_write_io_handle_initialize(
 		 "%s: unable to clear write IO handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *write_io_handle );
+
+		*write_io_handle = NULL;
+
+		return( -1 );
 	}
 	( *write_io_handle )->maximum_segment_file_size   = INT32_MAX;
 	( *write_io_handle )->remaining_segment_file_size = LIBEWF_DEFAULT_SEGMENT_FILE_SIZE;
@@ -580,7 +585,7 @@ int libewf_write_io_handle_initialize_resume(
 	{
 		libcerror_error_set(
 		 error,
-	 	 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
 		 "%s: invalid number of segment files value out of bounds.",
 		 function );
@@ -682,9 +687,9 @@ int libewf_write_io_handle_initialize_resume(
 			}
 		}
 		else if( memory_compare(
-			  (void *) section->type,
-			  (void *) "hash",
-			  4 ) == 0 )
+		          (void *) section->type,
+		          (void *) "hash",
+		          4 ) == 0 )
 		{
 			backtrace_to_last_chunks_sections = 1;
 		}
@@ -709,9 +714,9 @@ int libewf_write_io_handle_initialize_resume(
 			backtrace_to_last_chunks_sections = 1;
 		}
 		else if( memory_compare(
-			  (void *) section->type,
-			  (void *) "error2",
-			  7 ) == 0 )
+		          (void *) section->type,
+		          (void *) "error2",
+		          7 ) == 0 )
 		{
 			backtrace_to_last_chunks_sections = 1;
 		}
@@ -819,18 +824,18 @@ int libewf_write_io_handle_initialize_resume(
 			write_io_handle->create_chunks_section      = 1;
 		}
 		else if( memory_compare(
-			  (void *) section->type,
-			  (void *) "done",
-			  4 ) == 0 )
+		          (void *) section->type,
+		          (void *) "done",
+		          4 ) == 0 )
 		{
 			/* The segment file was read entirely
 			 */
 			supported_section = 1;
 		}
 		else if( memory_compare(
-			  (void *) section->type,
-			  (void *) "next",
-			  4 ) == 0 )
+		          (void *) section->type,
+		          (void *) "next",
+		          4 ) == 0 )
 		{
 			/* The segment file was read entirely
 			 */
@@ -1341,7 +1346,7 @@ int libewf_write_io_handle_set_compressed_zero_byte_empty_block(
 	write_io_handle->compressed_zero_byte_empty_block_size = 512;
 
 	compressed_zero_byte_empty_block = (uint8_t *) memory_allocate(
-			                                sizeof( uint8_t ) * write_io_handle->compressed_zero_byte_empty_block_size );
+	                                                sizeof( uint8_t ) * write_io_handle->compressed_zero_byte_empty_block_size );
 
 	if( compressed_zero_byte_empty_block == NULL )
 	{
@@ -1361,12 +1366,12 @@ int libewf_write_io_handle_set_compressed_zero_byte_empty_block(
 		compression_level = EWF_COMPRESSION_DEFAULT;
 	}
 	result = libewf_compress_data(
-		  compressed_zero_byte_empty_block,
-		  &( write_io_handle->compressed_zero_byte_empty_block_size ),
-		  compression_level,
-		  zero_byte_empty_block,
-		  (size_t) media_values->chunk_size,
-		  error );
+	          compressed_zero_byte_empty_block,
+	          &( write_io_handle->compressed_zero_byte_empty_block_size ),
+	          compression_level,
+	          zero_byte_empty_block,
+	          (size_t) media_values->chunk_size,
+	          error );
 
 	/* Check if the compressed buffer was too small
 	 * and a new compressed data size buffer was passed back
@@ -1748,7 +1753,7 @@ int libewf_write_io_handle_test_segment_file_full(
 			if( libcnotify_verbose != 0 )
 			{
 				libcnotify_printf(
-			 	"%s: no space left for additional chunk.\n",
+				 "%s: no space left for additional chunk.\n",
 				 function );
 			}
 #endif
@@ -1952,7 +1957,7 @@ int libewf_write_io_handle_test_chunks_section_full(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-		 	"%s: no space left for additional chunk - file size exceeded.\n",
+			 "%s: no space left for additional chunk - file size exceeded.\n",
 			 function );
 		}
 #endif
@@ -1963,7 +1968,7 @@ int libewf_write_io_handle_test_chunks_section_full(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	"%s: space left for additional chunk.\n",
+		 "%s: space left for additional chunk.\n",
 		 function );
 	}
 #endif
@@ -2354,9 +2359,9 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 		return( -1 );
 	}
 	chunk_exists = libmfdata_list_is_set(
-			chunk_table_list,
-			chunk_index,
-			error );
+	                chunk_table_list,
+	                chunk_index,
+	                error );
 
 	if( chunk_exists == -1 )
 	{
@@ -2456,7 +2461,7 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	"%s: writing chunk: %d with size: %" PRIzd " (data size: %" PRIzd ").\n",
+		 "%s: writing chunk: %d with size: %" PRIzd " (data size: %" PRIzd ").\n",
 		 function,
 		 chunk_index,
 		 chunk_buffer_size,
@@ -2482,7 +2487,7 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 	{
 		libcerror_error_set(
 		 error,
-	 	 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
 		 "%s: invalid number of segment files value out of bounds.",
 		 function );
@@ -2727,7 +2732,7 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-		 	"%s: creating chunks section.\n",
+			 "%s: creating chunks section.\n",
 			 function );
 		}
 #endif
@@ -2828,7 +2833,7 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-		 	"%s: calculated number of chunks per section: %" PRIu32 ".\n",
+			 "%s: calculated number of chunks per section: %" PRIu32 ".\n",
 			 function,
 			 write_io_handle->chunks_per_section );
 		}
@@ -2905,26 +2910,26 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	"%s: writing %" PRIzd " bytes to segment file: %d.\n",
+		 "%s: writing %" PRIzd " bytes to segment file: %d.\n",
 		 function,
 		 chunk_buffer_size,
 		 segment_files_list_index + 1 );
 	}
 #endif
 	write_count = libewf_segment_file_write_chunk(
-		       segment_file,
-		       io_handle,
-		       file_io_pool,
-		       file_io_pool_entry,
-		       chunk_table_list,
-		       chunk_index,
-		       chunk_buffer,
-		       chunk_buffer_size,
-		       chunk_data_size,
-		       is_compressed,
-		       checksum_buffer,
-		       &chunk_checksum,
-		       write_checksum,
+	               segment_file,
+	               io_handle,
+	               file_io_pool,
+	               file_io_pool_entry,
+	               chunk_table_list,
+	               chunk_index,
+	               chunk_buffer,
+	               chunk_buffer_size,
+	               chunk_data_size,
+	               is_compressed,
+	               checksum_buffer,
+	               &chunk_checksum,
+	               write_checksum,
 	               error );
 
 	if( write_count <= -1 )
@@ -2991,19 +2996,19 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 		/* Check if the current chunks section is full, if so close the current section
 		 */
 		result = libewf_write_io_handle_test_chunks_section_full(
-			  write_io_handle->chunks_section_offset,
-			  write_io_handle->remaining_segment_file_size,
-			  media_values,
-			  write_io_handle->input_write_count,
-			  segment_file_offset,
-			  write_io_handle->maximum_chunks_per_section,
-			  write_io_handle->number_of_chunks_written_to_section,
-			  write_io_handle->number_of_chunks_written,
-			  write_io_handle->chunks_per_section,
-			  io_handle->format,
-			  io_handle->ewf_format,
-			  write_io_handle->unrestrict_offset_table,
-			  error );
+		          write_io_handle->chunks_section_offset,
+		          write_io_handle->remaining_segment_file_size,
+		          media_values,
+		          write_io_handle->input_write_count,
+		          segment_file_offset,
+		          write_io_handle->maximum_chunks_per_section,
+		          write_io_handle->number_of_chunks_written_to_section,
+		          write_io_handle->number_of_chunks_written,
+		          write_io_handle->chunks_per_section,
+		          io_handle->format,
+		          io_handle->ewf_format,
+		          write_io_handle->unrestrict_offset_table,
+		          error );
 
 		if( result == -1 )
 		{
@@ -3109,15 +3114,15 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 			/* Check if the current segment file is full, if so close the current segment file
 			 */
 			result = libewf_write_io_handle_test_segment_file_full(
-				  write_io_handle->remaining_segment_file_size,
-				  write_io_handle->number_of_chunks_written_to_segment,
-				  media_values,
-				  write_io_handle->input_write_count,
-				  write_io_handle->chunks_per_segment_file,
-				  write_io_handle->number_of_chunks_written,
-				  io_handle->format,
-				  io_handle->ewf_format,
-				  error );
+			          write_io_handle->remaining_segment_file_size,
+			          write_io_handle->number_of_chunks_written_to_segment,
+			          media_values,
+			          write_io_handle->input_write_count,
+			          write_io_handle->chunks_per_segment_file,
+			          write_io_handle->number_of_chunks_written,
+			          io_handle->format,
+			          io_handle->ewf_format,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3147,7 +3152,7 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 				if( libcnotify_verbose != 0 )
 				{
 					libcnotify_printf(
-				 	"%s: closing segment file with segment number: %d.\n",
+					 "%s: closing segment file with segment number: %d.\n",
 					 function,
 					 segment_files_list_index + 1 );
 				}
@@ -3155,20 +3160,20 @@ ssize_t libewf_write_io_handle_write_new_chunk(
 				/* Finish and close the segment file
 				 */
 				write_count = libewf_segment_file_write_close(
-					       segment_file,
-					       io_handle,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       segment_file_offset,
-					       write_io_handle->number_of_chunks_written_to_segment,
-					       0,
-					       hash_sections,
-					       hash_values,
-					       media_values,
-					       sessions,
-					       tracks,
-					       acquiry_errors,
-					       &( write_io_handle->data_section ),
+				               segment_file,
+				               io_handle,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               segment_file_offset,
+				               write_io_handle->number_of_chunks_written_to_segment,
+				               0,
+				               hash_sections,
+				               hash_values,
+				               media_values,
+				               sessions,
+				               tracks,
+				               acquiry_errors,
+				               &( write_io_handle->data_section ),
 				               error );
 
 				if( write_count == -1 )
@@ -3526,13 +3531,13 @@ ssize_t libewf_write_io_handle_write_existing_chunk(
 				 * The segment file offset is updated by the function
 				 */
 				write_count = libewf_segment_file_write_last_section(
-					       segment_file,
-					       io_handle,
-					       file_io_pool,
-					       file_io_pool_entry,
+				               segment_file,
+				               io_handle,
+				               file_io_pool,
+				               file_io_pool_entry,
 				               segment_file_offset,
-					       0,
-					       error );
+				               0,
+				               error );
 
 				if( write_count == -1 )
 				{
@@ -3612,12 +3617,12 @@ ssize_t libewf_write_io_handle_write_existing_chunk(
 			 * like the file header, the header, volume and/or data section, etc.
 			 */
 			write_count = libewf_segment_file_write_start(
-				       segment_file,
-				       io_handle,
-				       file_io_pool,
-				       file_io_pool_entry,
-				       media_values,
-				       header_sections,
+			               segment_file,
+			               io_handle,
+			               file_io_pool,
+			               file_io_pool_entry,
+			               media_values,
+			               header_sections,
 			               &( write_io_handle->data_section ),
 			               error );
 
@@ -3702,16 +3707,16 @@ ssize_t libewf_write_io_handle_write_existing_chunk(
 	}
 #endif
 	write_count = libewf_segment_file_write_delta_chunk(
-		       segment_file,
-		       file_io_pool,
-		       file_io_pool_entry,
-		       segment_file_offset,
-		       chunk_table_list,
-		       chunk_index,
-		       chunk_buffer,
-		       chunk_buffer_size,
-		       checksum_buffer,
-		       &chunk_checksum,
+	               segment_file,
+	               file_io_pool,
+	               file_io_pool_entry,
+	               segment_file_offset,
+	               chunk_table_list,
+	               chunk_index,
+	               chunk_buffer,
+	               chunk_buffer_size,
+	               checksum_buffer,
+	               &chunk_checksum,
 	               write_checksum,
 	               no_section_append,
 	               error );
@@ -3733,12 +3738,12 @@ ssize_t libewf_write_io_handle_write_existing_chunk(
 	if( no_section_append == 0 )
 	{
 		write_count = libewf_segment_file_write_last_section(
-			       segment_file,
-			       io_handle,
-			       file_io_pool,
-			       file_io_pool_entry,
-			       segment_file_offset,
-			       1,
+		               segment_file,
+		               io_handle,
+		               file_io_pool,
+		               file_io_pool_entry,
+		               segment_file_offset,
+		               1,
 		               error );
 
 		if( write_count == -1 )

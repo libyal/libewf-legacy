@@ -78,5 +78,5 @@ int libewf_read_io_handle_read_chunk_data(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_READ_IO_HANDLE_H ) */
 

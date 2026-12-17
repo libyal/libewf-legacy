@@ -66,5 +66,5 @@ struct ewf_section_start
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_SECTION_H ) */
 

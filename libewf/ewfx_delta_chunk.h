@@ -64,5 +64,5 @@ struct ewfx_delta_chunk_header
 }
 #endif
 
-#endif
+#endif /* !defined( _EWFX_DELTA_CHUNK_H ) */
 

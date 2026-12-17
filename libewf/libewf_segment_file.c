@@ -106,7 +106,12 @@ int libewf_segment_file_initialize(
 		 "%s: unable to clear segment file.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *segment_file );
+
+		*segment_file = NULL;
+
+		return( -1 );
 	}
 	if( libcdata_list_initialize(
 	     &( ( *segment_file )->section_list ),
@@ -308,7 +313,7 @@ ssize_t libewf_segment_file_read_file_header(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	"%s: reading file header at offset: 0 (0x00000000)\n",
+		 "%s: reading file header at offset: 0 (0x00000000)\n",
 		 function );
 	}
 #endif
@@ -335,7 +340,7 @@ ssize_t libewf_segment_file_read_file_header(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: file header:\n",
+		 "%s: file header:\n",
 		 function );
 		libcnotify_print_data(
 		 (uint8_t *) &file_header,
@@ -351,7 +356,7 @@ ssize_t libewf_segment_file_read_file_header(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	 "%s: signature:\n",
+		 "%s: signature:\n",
 		 function );
 		libcnotify_print_data(
 		 file_header.signature,
@@ -359,12 +364,12 @@ ssize_t libewf_segment_file_read_file_header(
 		 0 );
 
 		libcnotify_printf(
-	 	 "%s: segment number\t\t\t: %" PRIu16 "\n",
+		 "%s: segment number\t\t\t: %" PRIu16 "\n",
 		 function,
 		 segment_file->segment_number );
 
 		libcnotify_printf(
-	 	 "\n" );
+		 "\n" );
 	}
 #endif
 	/* Compare the most common signature first
@@ -561,10 +566,10 @@ int libewf_segment_file_read(
 		goto on_error;
 	}
 	read_count = libewf_segment_file_read_file_header(
-		      segment_file,
-		      file_io_pool,
-		      file_io_pool_entry,
-		      error );
+	              segment_file,
+	              file_io_pool,
+	              file_io_pool_entry,
+	              error );
 
 	if( read_count == -1 )
 	{
@@ -622,9 +627,9 @@ int libewf_segment_file_read(
 				last_section = 1;
 			}
 			else if( memory_compare(
-				  (void *) section->type,
-				  (void *) "next",
-				  4 ) == 0 )
+			          (void *) section->type,
+			          (void *) "next",
+			          4 ) == 0 )
 			{
 				last_section = 1;
 			}
@@ -1014,12 +1019,12 @@ ssize_t libewf_segment_file_read_volume_section(
 		return( -1 );
 	}
 	read_count = libewf_section_volume_read(
-		      section,
-		      io_handle,
-		      file_io_pool,
-		      file_io_pool_entry,
-		      media_values,
-		      error );
+	              section,
+	              io_handle,
+	              file_io_pool,
+	              file_io_pool_entry,
+	              media_values,
+	              error );
 
 	if( read_count == -1 )
 	{
@@ -1812,13 +1817,13 @@ ssize_t libewf_segment_file_write_last_section(
 		goto on_error;
 	}
 	write_count = libewf_section_last_write(
-		       section,
-		       file_io_pool,
-		       file_io_pool_entry,
-		       last_section_type,
-		       4,
-		       section_offset,
-		       io_handle->ewf_format,
+	               section,
+	               file_io_pool,
+	               file_io_pool_entry,
+	               last_section_type,
+	               4,
+	               section_offset,
+	               io_handle->ewf_format,
 	               error );
 
 	if( write_count == -1 )
@@ -1927,12 +1932,12 @@ ssize_t libewf_segment_file_write_start(
 		if( segment_file->segment_number == 1 )
 		{
 			write_count = libewf_segment_file_write_headers(
-				       segment_file,
-				       io_handle,
-				       file_io_pool,
-				       file_io_pool_entry,
-				       section_offset,
-				       header_sections,
+			               segment_file,
+			               io_handle,
+			               file_io_pool,
+			               file_io_pool_entry,
+			               section_offset,
+			               header_sections,
 			               error );
 
 			if( write_count == -1 )
@@ -1969,23 +1974,23 @@ ssize_t libewf_segment_file_write_start(
 			if( io_handle->ewf_format == EWF_FORMAT_E01 )
 			{
 				write_count = libewf_section_volume_e01_write(
-					       section,
-					       io_handle,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       section_offset,
-					       media_values,
+				               section,
+				               io_handle,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               section_offset,
+				               media_values,
 				               error );
 			}
 			else if( io_handle->ewf_format == EWF_FORMAT_S01 )
 			{
 				write_count = libewf_section_volume_s01_write(
-					       section,
-					       io_handle,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       section_offset,
-					       media_values,
+				               section,
+				               io_handle,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               section_offset,
+				               media_values,
 				               error );
 			}
 			if( write_count == -1 )
@@ -2003,13 +2008,13 @@ ssize_t libewf_segment_file_write_start(
 		else if( io_handle->ewf_format == EWF_FORMAT_E01 )
 		{
 			write_count = libewf_section_data_write(
-				       section,
-				       io_handle,
-				       file_io_pool,
-				       file_io_pool_entry,
-				       section_offset,
-				       media_values,
-				       cached_data_section,
+			               section,
+			               io_handle,
+			               file_io_pool,
+			               file_io_pool_entry,
+			               section_offset,
+			               media_values,
+			               cached_data_section,
 			               error );
 
 			if( write_count == -1 )
@@ -2351,7 +2356,7 @@ ssize_t libewf_segment_file_write_chunks_section_correction(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-	 	"%s: setting file descriptor to start of chunks section offset: %" PRIu32 ".\n",
+		 "%s: setting file descriptor to start of chunks section offset: %" PRIu32 ".\n",
 		 function,
 		 chunks_section_offset );
 	}
@@ -2433,7 +2438,7 @@ ssize_t libewf_segment_file_write_chunks_section_correction(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-		 	"%s: correcting sectors section offset: %" PRIi64 " size: %" PRIu64 ".\n",
+			 "%s: correcting sectors section offset: %" PRIi64 " size: %" PRIu64 ".\n",
 			 function,
 			 chunks_section_offset,
 			 chunks_section_size );
@@ -2831,7 +2836,8 @@ ssize_t libewf_segment_file_write_chunk(
 		 write_size,
 		 *chunk_checksum );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	write_size = chunk_buffer_size;
 
 	/* Write the checksum if necessary
@@ -2893,11 +2899,11 @@ ssize_t libewf_segment_file_write_chunk(
 	if( write_checksum != 0 )
 	{
 		write_count = libbfio_pool_write_buffer(
-			       file_io_pool,
-			       file_io_pool_entry,
-			       checksum_buffer,
-			       sizeof( uint32_t ),
-			       error );
+		               file_io_pool,
+		               file_io_pool_entry,
+		               checksum_buffer,
+		               sizeof( uint32_t ),
+		               error );
 
 		if( write_count != (ssize_t) sizeof( uint32_t ) )
 		{
@@ -2991,9 +2997,9 @@ ssize_t libewf_segment_file_write_delta_chunk(
 		return( -1 );
 	}
 	chunk_exists = libmfdata_list_is_set(
-			chunk_table_list,
-			chunk_index,
-			error );
+	                chunk_table_list,
+	                chunk_index,
+	                error );
 
 	if( chunk_exists == -1 )
 	{
@@ -3246,14 +3252,14 @@ ssize_t libewf_segment_file_write_close(
 					goto on_error;
 				}
 				write_count = libewf_section_data_write(
-					       section,
-					       io_handle,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       section_offset,
-					       media_values,
-					       cached_data_section,
-					       error );
+				               section,
+				               io_handle,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               section_offset,
+				               media_values,
+				               cached_data_section,
+				               error );
 
 				if( write_count == -1 )
 				{
@@ -3324,13 +3330,13 @@ ssize_t libewf_segment_file_write_close(
 					goto on_error;
 				}
 				write_count = libewf_section_session_write(
-					       section,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       section_offset,
-					       sessions,
-					       tracks,
-					       error );
+				               section,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               section_offset,
+				               sessions,
+				               tracks,
+				               error );
 
 				if( write_count == -1 )
 				{
@@ -3403,12 +3409,12 @@ ssize_t libewf_segment_file_write_close(
 					goto on_error;
 				}
 				write_count = libewf_section_error2_write(
-					       section,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       section_offset,
-					       acquiry_errors,
-					       error );
+				               section,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               section_offset,
+				               acquiry_errors,
+				               error );
 
 				if( write_count == -1 )
 				{
@@ -3462,12 +3468,12 @@ ssize_t libewf_segment_file_write_close(
 					goto on_error;
 				}
 				write_count = libewf_section_digest_write(
-					       section,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       section_offset,
-					       hash_sections,
-					       error );
+				               section,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               section_offset,
+				               hash_sections,
+				               error );
 
 				if( write_count == -1 )
 				{
@@ -3565,7 +3571,7 @@ ssize_t libewf_segment_file_write_close(
 				if( libcnotify_verbose != 0 )
 				{
 					libcnotify_printf(
-				 	"%s: xhash already set - cleaning previous defintion.\n",
+					 "%s: xhash already set - cleaning previous defintion.\n",
 					 function );
 				}
 #endif
@@ -3646,10 +3652,10 @@ ssize_t libewf_segment_file_write_close(
 	 * The segment file offset is updated by the function
 	 */
 	write_count = libewf_segment_file_write_last_section(
-		       segment_file,
-		       io_handle,
-		       file_io_pool,
-		       file_io_pool_entry,
+	               segment_file,
+	               io_handle,
+	               file_io_pool,
+	               file_io_pool_entry,
 	               section_offset,
 	               last_segment_file,
 	               error );
@@ -3873,24 +3879,24 @@ int libewf_segment_file_write_sections_correction(
 				if( io_handle->ewf_format == EWF_FORMAT_E01 )
 				{
 					write_count = libewf_section_volume_e01_write(
-						       section,
-						       io_handle,
-						       file_io_pool,
-						       file_io_pool_entry,
-						       section->start_offset,
-						       media_values,
-						       error );
+					               section,
+					               io_handle,
+					               file_io_pool,
+					               file_io_pool_entry,
+					               section->start_offset,
+					               media_values,
+					               error );
 				}
 				else if( io_handle->ewf_format == EWF_FORMAT_S01 )
 				{
 					write_count = libewf_section_volume_s01_write(
-						       section,
-						       io_handle,
-						       file_io_pool,
-						       file_io_pool_entry,
-						       section->start_offset,
-						       media_values,
-						       error );
+					               section,
+					               io_handle,
+					               file_io_pool,
+					               file_io_pool_entry,
+					               section->start_offset,
+					               media_values,
+					               error );
 				}
 				if( write_count == -1 )
 				{
@@ -3937,14 +3943,14 @@ int libewf_segment_file_write_sections_correction(
 					return( -1 );
 				}
 				write_count = libewf_section_data_write(
-					       section,
-					       io_handle,
-					       file_io_pool,
-					       file_io_pool_entry,
-					       section->start_offset,
-					       media_values,
-					       cached_data_section,
-					       error );
+				               section,
+				               io_handle,
+				               file_io_pool,
+				               file_io_pool_entry,
+				               section->start_offset,
+				               media_values,
+				               cached_data_section,
+				               error );
 
 				if( write_count == -1 )
 				{
@@ -4032,21 +4038,21 @@ int libewf_segment_file_write_sections_correction(
 			return( -1 );
 		}
 		write_count = libewf_segment_file_write_close(
-			       segment_file,
-			       io_handle,
-			       file_io_pool,
-			       file_io_pool_entry,
-			       next_section_start_offset,
-			       number_of_chunks_written_to_segment,
-			       1,
-			       hash_sections,
-			       hash_values,
-			       media_values,
-			       sessions,
-			       tracks,
-			       acquiry_errors,
-			       cached_data_section,
-			       error );
+		               segment_file,
+		               io_handle,
+		               file_io_pool,
+		               file_io_pool_entry,
+		               next_section_start_offset,
+		               number_of_chunks_written_to_segment,
+		               1,
+		               hash_sections,
+		               hash_values,
+		               media_values,
+		               sessions,
+		               tracks,
+		               acquiry_errors,
+		               cached_data_section,
+		               error );
 
 		if( write_count == -1 )
 		{

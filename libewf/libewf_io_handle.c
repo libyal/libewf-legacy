@@ -88,7 +88,12 @@ int libewf_io_handle_initialize(
 		 "%s: unable to clear IO handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *io_handle );
+
+		*io_handle = NULL;
+
+		return( -1 );
 	}
 	( *io_handle )->format            = LIBEWF_FORMAT_ENCASE5;
 	( *io_handle )->ewf_format        = EWF_FORMAT_E01;

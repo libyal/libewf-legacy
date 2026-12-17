@@ -135,5 +135,5 @@ void process_status_bytes_fprint(
 }
 #endif
 
-#endif
+#endif /* !defined( _PROCESS_STATUS_H ) */
 

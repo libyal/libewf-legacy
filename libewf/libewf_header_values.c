@@ -493,7 +493,7 @@ int libewf_convert_date_header_value(
 		 "%s: invalid date time values string size.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( libfvalue_utf8_string_split(
 	     header_value,
@@ -863,7 +863,7 @@ on_error:
 	{
 		libfvalue_split_utf8_string_free(
 		 &date_time_values,
-	         NULL );
+		 NULL );
 	}
 	if( *date_time_values_string != NULL )
 	{
@@ -1835,7 +1835,7 @@ int libewf_header_values_parse_utf8_header_string(
 			if( libcnotify_verbose != 0 )
 			{
 				libcnotify_printf(
-			 	"%s: mismatch in number of types and values.\n",
+				 "%s: mismatch in number of types and values.\n",
 				 function );
 			}
 		}
@@ -2090,19 +2090,19 @@ int libewf_header_values_parse_utf8_header_string(
 					          value_string_size - 1 ) != NULL )
 					{
 						result = libewf_convert_date_header_value(
-							  value_string,
-							  value_string_size,
-							  &date_time_values_string,
-							  &date_time_values_string_size,
+						          value_string,
+						          value_string_size,
+						          &date_time_values_string,
+						          &date_time_values_string_size,
 						          error );
 					}
 					else
 					{
 						result = libewf_convert_date_header2_value(
-							  value_string,
-							  value_string_size,
-							  &date_time_values_string,
-							  &date_time_values_string_size,
+						          value_string,
+						          value_string_size,
+						          &date_time_values_string,
+						          &date_time_values_string_size,
 						          error );
 					}
 					if( result != 1 )
@@ -2134,7 +2134,7 @@ int libewf_header_values_parse_utf8_header_string(
 					{
 						value_string      = date_time_values_string;
 						value_string_size = 1 + narrow_string_length(
-									 (char *) date_time_values_string );
+						                         (char *) date_time_values_string );
 
 						if( type_string[ 0 ] == (uint8_t) 'm' )
 						{
@@ -3406,18 +3406,18 @@ int libewf_header_values_generate_utf8_header_string(
 		 || ( header_string_type == LIBEWF_HEADER_STRING_TYPE_3 ) )
 		{
 			result = libewf_generate_date_header_value(
-				  timestamp,
-				  &generated_acquiry_date,
-				  &generated_acquiry_date_size,
-				  error );
+			          timestamp,
+			          &generated_acquiry_date,
+			          &generated_acquiry_date_size,
+			          error );
 		}
 		else
 		{
 			result = libewf_generate_date_header2_value(
-				  timestamp,
-				  &generated_acquiry_date,
-				  &generated_acquiry_date_size,
-				  error );
+			          timestamp,
+			          &generated_acquiry_date,
+			          &generated_acquiry_date_size,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -3484,18 +3484,18 @@ int libewf_header_values_generate_utf8_header_string(
 		 || ( header_string_type == LIBEWF_HEADER_STRING_TYPE_3 ) )
 		{
 			result = libewf_generate_date_header_value(
-				  timestamp,
-				  &generated_system_date,
-				  &generated_system_date_size,
-				  error );
+			          timestamp,
+			          &generated_system_date,
+			          &generated_system_date_size,
+			          error );
 		}
 		else
 		{
 			result = libewf_generate_date_header2_value(
-				  timestamp,
-				  &generated_system_date,
-				  &generated_system_date_size,
-				  error );
+			          timestamp,
+			          &generated_system_date,
+			          &generated_system_date_size,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -3541,10 +3541,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( acquiry_software_version_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  acquiry_software_version_header_value,
-				  0,
-				  &acquiry_software_version_string_length,
-				  error );
+			          acquiry_software_version_header_value,
+			          0,
+			          &acquiry_software_version_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3567,10 +3567,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( acquiry_operating_system_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  acquiry_operating_system_header_value,
-				  0,
-				  &acquiry_operating_system_string_length,
-				  error );
+			          acquiry_operating_system_header_value,
+			          0,
+			          &acquiry_operating_system_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3630,10 +3630,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( compression_level_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  compression_level_header_value,
-				  0,
-				  &compression_level_string_length,
-				  error );
+			          compression_level_header_value,
+			          0,
+			          &compression_level_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3677,10 +3677,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( model_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  model_header_value,
-				  0,
-				  &model_string_length,
-				  error );
+			          model_header_value,
+			          0,
+			          &model_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3703,10 +3703,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( serial_number_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  serial_number_header_value,
-				  0,
-				  &serial_number_string_length,
-				  error );
+			          serial_number_header_value,
+			          0,
+			          &serial_number_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3732,10 +3732,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( device_label_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  device_label_header_value,
-				  0,
-				  &device_label_string_length,
-				  error );
+			          device_label_header_value,
+			          0,
+			          &device_label_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3758,10 +3758,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( process_identifier_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  process_identifier_header_value,
-				  0,
-				  &process_identifier_string_length,
-				  error );
+			          process_identifier_header_value,
+			          0,
+			          &process_identifier_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3789,10 +3789,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( unknown_dc_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  unknown_dc_header_value,
-				  0,
-				  &unknown_dc_string_length,
-				  error );
+			          unknown_dc_header_value,
+			          0,
+			          &unknown_dc_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3818,10 +3818,10 @@ int libewf_header_values_generate_utf8_header_string(
 		if( extents_header_value != NULL )
 		{
 			result = libfvalue_value_get_utf8_string_size(
-				  extents_header_value,
-				  0,
-				  &extents_string_length,
-				  error );
+			          extents_header_value,
+			          0,
+			          &extents_string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -4063,12 +4063,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( description_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  description_header_value,
-				  0,
-				  *utf8_string,
+			          description_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4091,7 +4091,7 @@ int libewf_header_values_generate_utf8_header_string(
 		result = libfvalue_value_copy_to_utf8_string_with_index(
 		          case_number_header_value,
 		          0,
-			  *utf8_string,
+		          *utf8_string,
 		          *utf8_string_size,
 		          &utf8_string_index,
 		          error );
@@ -4117,7 +4117,7 @@ int libewf_header_values_generate_utf8_header_string(
 		result = libfvalue_value_copy_to_utf8_string_with_index(
 		          evidence_number_header_value,
 		          0,
-			  *utf8_string,
+		          *utf8_string,
 		          *utf8_string_size,
 		          &utf8_string_index,
 		          error );
@@ -4145,12 +4145,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( description_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  description_header_value,
-				  0,
-				  *utf8_string,
+			          description_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4174,7 +4174,7 @@ int libewf_header_values_generate_utf8_header_string(
 		result = libfvalue_value_copy_to_utf8_string_with_index(
 		          examiner_name_header_value,
 		          0,
-			  *utf8_string,
+		          *utf8_string,
 		          *utf8_string_size,
 		          &utf8_string_index,
 		          error );
@@ -4200,7 +4200,7 @@ int libewf_header_values_generate_utf8_header_string(
 		result = libfvalue_value_copy_to_utf8_string_with_index(
 		          notes_header_value,
 		          0,
-			  *utf8_string,
+		          *utf8_string,
 		          *utf8_string_size,
 		          &utf8_string_index,
 		          error );
@@ -4227,12 +4227,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( model_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  model_header_value,
-				  0,
-				  *utf8_string,
+			          model_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4253,12 +4253,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( serial_number_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  serial_number_header_value,
-				  0,
-				  *utf8_string,
+			          serial_number_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4282,12 +4282,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( device_label_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  device_label_header_value,
-				  0,
-				  *utf8_string,
+			          device_label_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4317,12 +4317,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( acquiry_software_version_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  acquiry_software_version_header_value,
-				  0,
-				  *utf8_string,
+			          acquiry_software_version_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4343,12 +4343,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( acquiry_operating_system_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  acquiry_operating_system_header_value,
-				  0,
-				  *utf8_string,
+			          acquiry_operating_system_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4371,7 +4371,7 @@ int libewf_header_values_generate_utf8_header_string(
 		result = libfvalue_value_copy_to_utf8_string_with_index(
 		          acquiry_date_header_value,
 		          0,
-			  *utf8_string,
+		          *utf8_string,
 		          *utf8_string_size,
 		          &utf8_string_index,
 		          error );
@@ -4421,7 +4421,7 @@ int libewf_header_values_generate_utf8_header_string(
 		result = libfvalue_value_copy_to_utf8_string_with_index(
 		          system_date_header_value,
 		          0,
-			  *utf8_string,
+		          *utf8_string,
 		          *utf8_string_size,
 		          &utf8_string_index,
 		          error );
@@ -4471,7 +4471,7 @@ int libewf_header_values_generate_utf8_header_string(
 		result = libfvalue_value_copy_to_utf8_string_with_index(
 		          password_header_value,
 		          0,
-			  *utf8_string,
+		          *utf8_string,
 		          *utf8_string_size,
 		          &utf8_string_index,
 		          error );
@@ -4515,12 +4515,12 @@ int libewf_header_values_generate_utf8_header_string(
 		if( generated_compression_level == NULL )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  compression_level_header_value,
-				  0,
-				  *utf8_string,
+			          compression_level_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4562,12 +4562,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( process_identifier_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  process_identifier_header_value,
-				  0,
-				  *utf8_string,
+			          process_identifier_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4593,12 +4593,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( unknown_dc_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  unknown_dc_header_value,
-				  0,
-				  *utf8_string,
+			          unknown_dc_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -4622,12 +4622,12 @@ int libewf_header_values_generate_utf8_header_string(
 		 && ( extents_string_length > 0 ) )
 		{
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  extents_header_value,
-				  0,
-				  *utf8_string,
+			          extents_header_value,
+			          0,
+			          *utf8_string,
 			          *utf8_string_size,
 			          &utf8_string_index,
-				  error );
+			          error );
 
 			if( result == -1 )
 			{
@@ -5718,7 +5718,7 @@ int libewf_convert_date_xheader_value(
 	/* Create a timestamp
 	 */
 	timestamp = libewf_date_time_mktime(
-		     &time_elements );
+	             &time_elements );
 
 	if( timestamp == (time_t) -1 )
 	{
@@ -5869,7 +5869,7 @@ on_error:
 	{
 		libfvalue_split_utf8_string_free(
 		 &date_time_values,
-	         NULL );
+		 NULL );
 	}
 	if( *date_time_values_string != NULL )
 	{
@@ -6080,11 +6080,11 @@ int libewf_generate_date_xheader_value(
 
 	print_count = narrow_string_snprintf(
 	               (char *) &( ( ( *date_time_values_string )[ date_time_values_string_index ] ) ),
-		       *date_time_values_string_size - date_time_values_string_index,
-		       "%+03ld:%02ld (%s)",
+	               *date_time_values_string_size - date_time_values_string_index,
+	               "%+03ld:%02ld (%s)",
 	               time_elements.tm_gmtoff / 60,
 	               time_elements.tm_gmtoff % 60,
-		       time_elements.tm_zone );
+	               time_elements.tm_zone );
 
 #elif defined( WINAPI )
 	/* WINAPI sometimes uses long timezone names
@@ -6095,10 +6095,10 @@ int libewf_generate_date_xheader_value(
 	if( tzname_length <= 4 )
 	{
 		print_count = narrow_string_snprintf(
-			       (char *) &( ( ( *date_time_values_string )[ date_time_values_string_index ] ) ),
-			       *date_time_values_string_size - date_time_values_string_index,
-			       "%s",
-			       _tzname[ time_elements.tm_isdst ] );
+		               (char *) &( ( ( *date_time_values_string )[ date_time_values_string_index ] ) ),
+		               *date_time_values_string_size - date_time_values_string_index,
+		               "%s",
+		               _tzname[ time_elements.tm_isdst ] );
 	}
 	else
 	{
@@ -6107,10 +6107,10 @@ int libewf_generate_date_xheader_value(
 #else
 	print_count = narrow_string_snprintf(
 	               (char *) &( ( ( *date_time_values_string )[ date_time_values_string_index ] ) ),
-		       *date_time_values_string_size - date_time_values_string_index,
-		       "%s",
-		       tzname[ time_elements.tm_isdst ] );
-#endif
+	               *date_time_values_string_size - date_time_values_string_index,
+	               "%s",
+	               tzname[ time_elements.tm_isdst ] );
+#endif /* defined( _BSD_SOURCE ) */
 
 	if( ( print_count <= -1 )
 	 || ( (size_t) print_count > ( *date_time_values_string_size - date_time_values_string_index ) ) )
@@ -6211,9 +6211,9 @@ int libewf_header_values_parse_xheader_date_value(
 	          header_values,
 	          identifier,
 	          identifier_size,
-		  &header_value,
-		  0,
-		  error );
+	          &header_value,
+	          0,
+	          error );
 
 	if( result == -1 )
 	{
@@ -6281,7 +6281,7 @@ int libewf_header_values_parse_xheader_date_value(
 			/* Make sure to determine the actual length of the date time values string
 			 */
 			date_time_values_string_size = 1 + narrow_string_length(
-							    (char *) date_time_values_string );
+			                                    (char *) date_time_values_string );
 
 			if( libfvalue_value_set_data(
 			     header_value,
@@ -6528,7 +6528,7 @@ int libewf_header_values_generate_xheader(
 				else
 				{
 					acquiry_date_string_length = narrow_string_length(
-								      (char *) generated_acquiry_date );
+					                              (char *) generated_acquiry_date );
 
 					/* Reserve space for a leading tab, <acquiry_date>, header value, </acquiry_date> and a newline
 					 * Make sure to determine the effective length of the acquiry date time values string
@@ -6730,12 +6730,12 @@ int libewf_header_values_generate_xheader(
 			( *xheader )[ xheader_index++ ] = (uint8_t) '>';
 
 			result = libfvalue_value_copy_to_utf8_string_with_index(
-				  header_value,
-				  0,
-				  *xheader,
-				  *xheader_size,
-				  &xheader_index,
-				  error );
+			          header_value,
+			          0,
+			          *xheader,
+			          *xheader_size,
+			          &xheader_index,
+			          error );
 
 			if( result == -1 )
 			{

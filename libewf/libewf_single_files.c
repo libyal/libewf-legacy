@@ -89,7 +89,12 @@ int libewf_single_files_initialize(
 		 "%s: unable to clear single files.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *single_files );
+
+		*single_files = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -341,7 +346,7 @@ int libewf_single_files_parse_file_entries(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of lines",
+		 "%s: unable to retrieve number of lines.",
 		 function );
 
 		goto on_error;
@@ -754,7 +759,7 @@ int libewf_single_files_parse_record_values(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of types",
+		 "%s: unable to retrieve number of types.",
 		 function );
 
 		goto on_error;
@@ -803,7 +808,7 @@ int libewf_single_files_parse_record_values(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of values",
+		 "%s: unable to retrieve number of values.",
 		 function );
 
 		goto on_error;
@@ -814,7 +819,7 @@ int libewf_single_files_parse_record_values(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-			"%s: mismatch in number of types and values.\n",
+			 "%s: mismatch in number of types and values.\n",
 			 function );
 		}
 	}
@@ -1077,7 +1082,7 @@ int libewf_single_files_parse_file_entry(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of types",
+		 "%s: unable to retrieve number of types.",
 		 function );
 
 		goto on_error;
@@ -1141,7 +1146,7 @@ int libewf_single_files_parse_file_entry(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of values",
+		 "%s: unable to retrieve number of values.",
 		 function );
 
 		goto on_error;
@@ -1152,7 +1157,7 @@ int libewf_single_files_parse_file_entry(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-			"%s: mismatch in number of types and values.\n",
+			 "%s: mismatch in number of types and values.\n",
 			 function );
 		}
 	}
@@ -1760,7 +1765,7 @@ int libewf_single_files_parse_file_entry(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of lines",
+		 "%s: unable to retrieve number of lines.",
 		 function );
 
 		goto on_error;
@@ -1924,7 +1929,7 @@ int libewf_single_files_parse_file_entry_number_of_sub_entries(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of values",
+		 "%s: unable to retrieve number of values.",
 		 function );
 
 		goto on_error;
@@ -2109,7 +2114,7 @@ int libewf_single_files_parse_file_entry_offset_values(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve number of offset values",
+		 "%s: unable to retrieve number of offset values.",
 		 function );
 
 		goto on_error;

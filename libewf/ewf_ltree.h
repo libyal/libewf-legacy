@@ -66,5 +66,5 @@ struct ewf_ltree_header
 }
 #endif
 
-#endif
+#endif /* !defined( _EWF_LTREE_H ) */
 

@@ -801,7 +801,7 @@ TODO
 20101217
 * renamed libodtoc to libodraw
 * updated libodraw
-* configure fix for platforms without libdl 
+* configure fix for platforms without libdl
 * updated test scripts for FreeBSD support
 * updated msvscpp, codegear and builder5 project files for libodraw
 
@@ -2067,7 +2067,7 @@ TODO
 * Minor changes
 
 20080412
-* Fixed issue (introduced by RW fixes) in libewf_glob 
+* Fixed issue (introduced by RW fixes) in libewf_glob
 * Uncommented dh_makeshlibs in debian/rules
 
 20080405
@@ -2539,7 +2539,7 @@ TODO
 20070915
 * Worked on deb based package
   - added distclean make directive
-* Adjusted rpm based package 
+* Adjusted rpm based package
 * fixed for rogue next sections in delta segment file section list during RW
 * fixed libewf_debug_read_section to handle a size of size64_t
   - still limited to SSIZE_MAX
@@ -3144,7 +3144,7 @@ TODO
 * ewfacquire: ask or determine media type (fixed and removable)
 * added EWFX format (expirimental)
   - (basically EWF-E01 based format)
-  - allows for section xheader, which contains header information in XML and is stored in an compressed string 
+  - allows for section xheader, which contains header information in XML and is stored in an compressed string
 
 20061130
 * problem with media size calculation due to change
@@ -3213,7 +3213,7 @@ TODO
 * worked on string and char types
 * added macros for static char or wchar_t type strings
 * note: fgets and fgetws cannot be used on the same stream after one and other
-* string: wide character support (wchar support) 
+* string: wide character support (wchar support)
   - Windows also provides tchar, tchar is a wrapper for both char and wchar_t
 * change char* to EWF_CHAR* or LIBEWF_CHAR*
   - allow for char and w_char interfacing with library
@@ -3360,7 +3360,7 @@ TODO
 
 20061022
 * Fixed media type mismatch in data section in EWF file from ewfacquire for EWF-E01 format
-* Fixed empty section start size in EnCase (EWF-E01) format for read and write - FTK Imager 
+* Fixed empty section start size in EnCase (EWF-E01) format for read and write - FTK Imager
 * Fixed error in read with byte swap, the MD5 hash must be calculated over the non swapped data
 * Clean up in libewf.h
 * Worked on Win32 native port
@@ -3408,7 +3408,7 @@ TODO
 * fixed error handling multiple segment files - the write_buffer loop now leaves the segment file in a state
   of an open chunks section
 * changed space left function into test full functions
-* implemented compressBound() for determing the required size a too small compression buffer 
+* implemented compressBound() for determing the required size a too small compression buffer
 * allow for a variable buffer size in write_buffer by using a chunk cache size and offset
 * ewf_header_compress: is there a better way to determine the size of the compressed buffer - compressBound fixes this
 * done: redesign handle, refactor certain aspects to sub structs like chunk_cache

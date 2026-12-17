@@ -129,5 +129,5 @@ PyObject *pyewf_handle_get_root_file_entry(
 }
 #endif
 
-#endif
+#endif /* !defined( _PYEWF_HANDLE_H ) */
 

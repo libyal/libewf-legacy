@@ -293,5 +293,5 @@ int libewf_header_values_generate_header_ewfx(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_HEADER_VALUES_H ) */
 

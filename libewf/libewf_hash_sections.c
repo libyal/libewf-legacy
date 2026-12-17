@@ -81,7 +81,12 @@ int libewf_hash_sections_initialize(
 		 "%s: unable to clear hash sections.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *hash_sections );
+
+		*hash_sections = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

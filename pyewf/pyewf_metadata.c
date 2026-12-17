@@ -280,7 +280,7 @@ int pyewf_handle_set_header_codepage_setter(
      void *closure PYEWF_ATTRIBUTE_UNUSED )
 {
 	PyObject *utf8_string_object = NULL;
-	static char *function        = "pyewf_handle_set_ascii_codepage_setter";
+	static char *function        = "pyewf_handle_set_header_codepage_setter";
 	char *codepage_string        = NULL;
 	int result                   = 0;
 
@@ -295,7 +295,7 @@ int pyewf_handle_set_header_codepage_setter(
 	if( result == -1 )
 	{
 		pyewf_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type unicode.",
 		 function );
 
@@ -319,10 +319,10 @@ int pyewf_handle_set_header_codepage_setter(
 		}
 #if PY_MAJOR_VERSION >= 3
 		codepage_string = PyBytes_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 #else
 		codepage_string = PyString_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 #endif
 		if( codepage_string == NULL )
 		{
@@ -342,17 +342,17 @@ int pyewf_handle_set_header_codepage_setter(
 
 #if PY_MAJOR_VERSION >= 3
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyBytes_Type );
+	          string_object,
+	          (PyObject *) &PyBytes_Type );
 #else
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyString_Type );
+	          string_object,
+	          (PyObject *) &PyString_Type );
 #endif
 	if( result == -1 )
 	{
 		pyewf_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type string.",
 		 function );
 
@@ -372,8 +372,8 @@ int pyewf_handle_set_header_codepage_setter(
 			return( -1 );
 		}
 		result = pyewf_handle_set_header_codepage_from_string(
-			  pyewf_handle,
-			  codepage_string );
+		          pyewf_handle,
+		          codepage_string );
 
 		if( result != 1 )
 		{
@@ -397,9 +397,9 @@ PyObject *pyewf_handle_get_header_value(
            PyObject *arguments,
            PyObject *keywords )
 {
-	libcerror_error_t *error              = NULL;
-	PyObject *string_object               = NULL;
-	static char *function                 = "pyewf_handle_get_header_value";
+	libcerror_error_t *error = NULL;
+	PyObject *string_object  = NULL;
+	static char *function    = "pyewf_handle_get_header_value";
 	static char *keyword_list[]           = { "identifier", NULL };
 	char *header_value_identifier         = NULL;
 	char *header_value                    = NULL;
@@ -666,7 +666,7 @@ PyObject *pyewf_handle_get_header_values(
 			goto on_error;
 		}
 		header_value_identifier_length = narrow_string_length(
-						  header_value_identifier );
+		                                  header_value_identifier );
 
 		Py_BEGIN_ALLOW_THREADS
 
@@ -814,9 +814,9 @@ PyObject *pyewf_handle_get_hash_value(
            PyObject *arguments,
            PyObject *keywords )
 {
-	libcerror_error_t *error             = NULL;
-	PyObject *string_object             = NULL;
-	static char *function               = "pyewf_handle_get_hash_value";
+	libcerror_error_t *error = NULL;
+	PyObject *string_object  = NULL;
+	static char *function    = "pyewf_handle_get_hash_value";
 	static char *keyword_list[]         = { "identifier", NULL };
 	char *hash_value_identifier         = NULL;
 	char *hash_value                    = NULL;

@@ -86,7 +86,12 @@ int libewf_single_file_entry_initialize(
 		 "%s: unable to clear single file entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *single_file_entry );
+
+		*single_file_entry = NULL;
+
+		return( -1 );
 	}
 	( *single_file_entry )->data_offset           = -1;
 	( *single_file_entry )->duplicate_data_offset = -1;

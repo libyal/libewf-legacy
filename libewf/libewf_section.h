@@ -87,12 +87,12 @@ int libewf_section_clone(
      libewf_section_t *source_section,
      libcerror_error_t **error );
 
-int libewf_section_set(
-     libewf_section_t *sections,
+int libewf_section_set_values(
+     libewf_section_t *section,
      uint8_t *type,
      size_t type_length,
-     off64_t start_offset,
-     off64_t end_offset,
+     off64_t offset,
+     size64_t size,
      libcerror_error_t **error );
 
 ssize_t libewf_section_start_read(
@@ -397,5 +397,5 @@ ssize_t libewf_section_delta_chunk_write(
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBEWF_SECTION_H ) */
 

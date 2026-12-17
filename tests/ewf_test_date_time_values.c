@@ -21,6 +21,8 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
+#include <narrow_string.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -1911,6 +1913,294 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libewf_date_time_values_copy_to_utf8_string function
+ * Returns 1 if successful or 0 if not
+ */
+int ewf_test_date_time_values_copy_to_utf8_string(
+     void )
+{
+	uint8_t date_time_values_string[ 64 ];
+	uint8_t utf8_string[ 64 ];
+	int date_formats[ 4 ] = {
+		LIBEWF_DATE_FORMAT_DAYMONTH,
+		LIBEWF_DATE_FORMAT_MONTHDAY,
+		LIBEWF_DATE_FORMAT_ISO8601,
+		LIBEWF_DATE_FORMAT_CTIME };
+	const char *test_dates[ 12 ] = {
+		"2024 01 01 00 00 00",
+		"2024 02 02 01 02 03",
+		"2024 03 03 02 03 04",
+		"2024 04 04 03 04 05",
+		"2024 05 05 04 05 06",
+		"2024 06 06 05 06 07",
+		"2024 07 07 06 07 08",
+		"2024 08 08 07 08 09",
+		"2024 09 09 08 09 10",
+		"2024 10 10 09 10 11",
+		"2024 11 11 10 11 12",
+		"2024 12 12 11 12 13" };
+
+	libcerror_error_t *error = NULL;
+	size_t date_size         = 0;
+	int date_index           = 0;
+	int format_index         = 0;
+	int result               = 0;
+
+	/* Test regular cases across all 12 months, all 7 days of week, and all 4 date formats
+	 */
+	for( date_index = 0;
+	     date_index < 12;
+	     date_index++ )
+	{
+		date_size = narrow_string_length(
+		             test_dates[ date_index ] ) + 1;
+
+		if( memory_copy(
+		     date_time_values_string,
+		     test_dates[ date_index ],
+		     date_size ) == NULL )
+		{
+			goto on_error;
+		}
+		for( format_index = 0;
+		     format_index < 4;
+		     format_index++ )
+		{
+			result = libewf_date_time_values_copy_to_utf8_string(
+			          date_time_values_string,
+			          date_size,
+			          date_formats[ format_index ],
+			          utf8_string,
+			          sizeof( utf8_string ),
+			          &error );
+
+			EWF_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			EWF_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+		}
+	}
+	/* Test error cases
+	 */
+	result = libewf_date_time_values_copy_to_utf8_string(
+	          NULL,
+	          date_size,
+	          LIBEWF_DATE_FORMAT_ISO8601,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_date_time_values_copy_to_utf8_string(
+	          date_time_values_string,
+	          date_size,
+	          LIBEWF_DATE_FORMAT_ISO8601,
+	          NULL,
+	          sizeof( utf8_string ),
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_date_time_values_copy_to_utf8_string(
+	          date_time_values_string,
+	          date_size,
+	          99,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libewf_date_time_values_copy_to_utf16_string function
+ * Returns 1 if successful or 0 if not
+ */
+int ewf_test_date_time_values_copy_to_utf16_string(
+     void )
+{
+	uint8_t date_time_values_string[ 64 ];
+	uint16_t utf16_string[ 64 ];
+	int date_formats[ 4 ] = {
+		LIBEWF_DATE_FORMAT_DAYMONTH,
+		LIBEWF_DATE_FORMAT_MONTHDAY,
+		LIBEWF_DATE_FORMAT_ISO8601,
+		LIBEWF_DATE_FORMAT_CTIME };
+	const char *test_dates[ 12 ] = {
+		"2024 01 01 00 00 00",
+		"2024 02 02 01 02 03",
+		"2024 03 03 02 03 04",
+		"2024 04 04 03 04 05",
+		"2024 05 05 04 05 06",
+		"2024 06 06 05 06 07",
+		"2024 07 07 06 07 08",
+		"2024 08 08 07 08 09",
+		"2024 09 09 08 09 10",
+		"2024 10 10 09 10 11",
+		"2024 11 11 10 11 12",
+		"2024 12 12 11 12 13" };
+
+	libcerror_error_t *error = NULL;
+	size_t date_size         = 0;
+	int date_index           = 0;
+	int format_index         = 0;
+	int result               = 0;
+
+	/* Test regular cases across all 12 months, all 7 days of week, and all 4 date formats
+	 */
+	for( date_index = 0;
+	     date_index < 12;
+	     date_index++ )
+	{
+		date_size = narrow_string_length(
+		             test_dates[ date_index ] ) + 1;
+
+		if( memory_copy(
+		     date_time_values_string,
+		     test_dates[ date_index ],
+		     date_size ) == NULL )
+		{
+			goto on_error;
+		}
+		for( format_index = 0;
+		     format_index < 4;
+		     format_index++ )
+		{
+			result = libewf_date_time_values_copy_to_utf16_string(
+			          date_time_values_string,
+			          date_size,
+			          date_formats[ format_index ],
+			          utf16_string,
+			          64,
+			          &error );
+
+			EWF_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			EWF_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+		}
+	}
+	/* Test error cases
+	 */
+	result = libewf_date_time_values_copy_to_utf16_string(
+	          NULL,
+	          date_size,
+	          LIBEWF_DATE_FORMAT_ISO8601,
+	          utf16_string,
+	          64,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_date_time_values_copy_to_utf16_string(
+	          date_time_values_string,
+	          date_size,
+	          LIBEWF_DATE_FORMAT_ISO8601,
+	          NULL,
+	          64,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libewf_date_time_values_copy_to_utf16_string(
+	          date_time_values_string,
+	          date_size,
+	          99,
+	          utf16_string,
+	          64,
+	          &error );
+
+	EWF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EWF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
 /* The main program
@@ -1990,9 +2280,13 @@ int main(
 	 "libewf_utf16_string_time_copy_from_time_elements",
 	 ewf_test_utf16_string_time_copy_from_time_elements );
 
-	/* TODO: add tests for libewf_date_time_values_copy_to_utf8_string */
+	EWF_TEST_RUN(
+	 "libewf_date_time_values_copy_to_utf8_string",
+	 ewf_test_date_time_values_copy_to_utf8_string );
 
-	/* TODO: add tests for libewf_date_time_values_copy_to_utf16_string */
+	EWF_TEST_RUN(
+	 "libewf_date_time_values_copy_to_utf16_string",
+	 ewf_test_date_time_values_copy_to_utf16_string );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEWF_DLL_IMPORT ) */
 
