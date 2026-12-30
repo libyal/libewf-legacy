@@ -970,7 +970,7 @@ int ewfacquire_read_input(
 				}
 			}
 		}
-		/* Digest hashes are calcultated after swap
+		/* Digest hashes are calculated after swap
 		 */
 		if( storage_media_buffer_get_data(
 		     storage_media_buffer,

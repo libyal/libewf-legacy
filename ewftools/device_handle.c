@@ -43,7 +43,7 @@
 #define DEVICE_HANDLE_NOTIFY_STREAM		stdout
 
 /* Retrieves the track type
- * Returns a string represenation of the track type
+ * Returns a string representation of the track type
  */
 const char *device_handle_get_track_type(
              uint8_t track_type )

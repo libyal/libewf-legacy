@@ -3523,7 +3523,7 @@ ssize_t libewf_write_io_handle_write_existing_chunk(
 					           + sizeof( uint32_t )
 					           + sizeof( ewf_section_start_t );
 
-			/* Check if chunk fits in exisiting delta segment file
+			/* Check if chunk fits in existing delta segment file
 			 */
 			if( required_segment_file_size > delta_segment_table->maximum_segment_size )
 			{

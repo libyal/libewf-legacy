@@ -223,7 +223,7 @@ struct imaging_handle
 	 */
 	FILE *notify_stream;
 
-	/* Value to indicate if abort was signalled
+	/* Value to indicate if abort was signaled
 	 */
 	int abort;
 };

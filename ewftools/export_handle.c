@@ -978,7 +978,7 @@ ssize_t export_handle_prepare_read_buffer(
 			libcerror_error_free(
 			 error );
 
-			/* Wipe the chunk if nescessary
+			/* Wipe the chunk if necessary
 			 */
 			if( export_handle->zero_chunk_on_error != 0 )
 			{
@@ -4723,7 +4723,7 @@ int export_handle_export_input(
 
 			goto on_error;
 		}
-		/* Digest hashes are calcultated after swap
+		/* Digest hashes are calculated after swap
 		 */
 		if( export_handle_update_integrity_hash(
 		     export_handle,

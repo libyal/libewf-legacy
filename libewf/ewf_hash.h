@@ -33,7 +33,7 @@ typedef struct ewf_hash ewf_hash_t;
 
 struct ewf_hash
 {
-	/* The MD5 hash of the aquired data
+	/* The MD5 hash of the acquired data
 	 * consists of 16 bytes
 	 */
 	uint8_t md5_hash[ 16 ];

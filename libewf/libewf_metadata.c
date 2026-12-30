@@ -3278,7 +3278,7 @@ int libewf_handle_get_utf8_header_value_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );
@@ -3489,7 +3489,7 @@ int libewf_handle_get_utf8_header_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );
@@ -3848,7 +3848,7 @@ int libewf_handle_get_utf16_header_value_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );
@@ -4059,7 +4059,7 @@ int libewf_handle_get_utf16_header_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );
@@ -4990,7 +4990,7 @@ int libewf_handle_get_utf8_hash_value_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );
@@ -5113,7 +5113,7 @@ int libewf_handle_get_utf8_hash_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );
@@ -5477,7 +5477,7 @@ int libewf_handle_get_utf16_hash_value_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );
@@ -5600,7 +5600,7 @@ int libewf_handle_get_utf16_hash_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		return( -1 );

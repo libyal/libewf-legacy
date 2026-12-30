@@ -55,7 +55,7 @@ struct process_status
 	 */
 	const system_character_t *status_summary_string;
 
-	/* The ouput stream
+	/* The output stream
 	 */
 	FILE *output_stream;
 

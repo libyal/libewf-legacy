@@ -32,12 +32,11 @@ extern "C" {
 const char *pyewf_codepage_to_string(
              int codepage );
 
-/* TODO add list function
- */
+/* TODO add list function */
 
 #if defined( __cplusplus )
 }
 #endif
 
-#endif /* !defined( _PYEWF_CODEPAGE_H ) */
+#endif /* !defined( _PYEWF_CODEPAGE_H */
 

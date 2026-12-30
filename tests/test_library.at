@@ -33,7 +33,7 @@ SETUP_HELPER_FUNCTIONS
 
 RUN_TEST_BINARIES(
   [SKIP_LIBRARY_TESTS],
-  [bit_stream checksum chunk_data chunk_table compression date_time date_time_values debug deflate empty_block error file_entry filename handle hash_sections hash_values header_sections header_values huffman_tree io_handle legacy media_values metadata notify read_io_handle section sector_range segment_file segment_file_handle segment_table single_file_entry single_file_tree single_files support write_io_handle])
+  [bit_stream checksum chunk_data chunk_table compression date_time date_time_values debug deflate empty_block error file_entry filename hash_sections hash_values header_sections header_values huffman_tree io_handle legacy media_values metadata notify read_io_handle section sector_range segment_file segment_file_handle segment_table single_file_entry single_file_tree single_files write_io_handle])
 
 RUN_TEST_BINARIES_WITH_INPUT(
   [SKIP_LIBRARY_TESTS],

@@ -33,12 +33,12 @@ typedef struct ewf_digest ewf_digest_t;
 
 struct ewf_digest
 {
-	/* The MD5 hash of the aquired data
+	/* The MD5 hash of the acquired data
 	 * consists of 16 bytes
 	 */
 	uint8_t md5_hash[ 16 ];
 
-	/* The SHA1 hash of the aquired data
+	/* The SHA1 hash of the acquired data
 	 * consists of 20 bytes
 	 */
 	uint8_t sha1_hash[ 20 ];

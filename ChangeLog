@@ -223,11 +223,11 @@ TODO
 * added libmfcache
 
 20111121
-* fixed bug introduced by error tollerance changes
+* fixed bug introduced by error tolerance changes
 
 20111120
 * updated libfvalue, libmfdata
-* worked on error tollerance
+* worked on error tolerance
 
 20111117
 * updated libmfdata
@@ -329,7 +329,7 @@ TODO
 * update libsmraw, libodraw, libsmdev
 
 20110914
-* prepated temporary libsmdev version
+* prepared temporary libsmdev version
 
 20110908
 * added chunk offset grouping after chunk table section write
@@ -353,7 +353,7 @@ TODO
 20110903
 * ewfverify
   - fix for verifying empty single files
-  - added error tollerance for "corrupt" single files
+  - added error tolerance for "corrupt" single files
   - added support for sparse data
 
 20110901
@@ -451,7 +451,7 @@ TODO
   - due to re-use of hmac handles
 * change seek offset behavior of single file to match POSIX
 * added support target path "." in ewfexport
-* made additional digest hash type detection more tollerable
+* made additional digest hash type detection more tolerable
 * worked on audio track support in sessions section
 
 20110721
@@ -550,7 +550,7 @@ TODO
 
 20110512
 * worked on issue writing smart, no compression, chunk size 2048
-  - changed behavior to write at least 1 chunk even if chunk size > maximu segment file size
+  - changed behavior to write at least 1 chunk even if chunk size > maximum segment file size
 
 20110510
 * worked on write finalize issue
@@ -710,7 +710,7 @@ TODO
 20110114
 * updated libuna, libbfio, libodraw, libsmdev, libsmraw
 * updated check for dependent functions
-* ewfacquire: corrected behaviour of -g
+* ewfacquire: corrected behavior of -g
 * ewftools: worked on flush of md5 and sha1 contexts on error
 * worked on ewf.net
 
@@ -741,7 +741,7 @@ TODO
 * updated libuna, libbfio, libfvalue, libsmraw
 * code clean up
 * export handle fixed memory leak for MD5/SHA1 context
-* cariage return fixes in single files
+* carriage return fixes in single files
 * remove ewfalter from spec file
 * libcstring fix for FreeBSD
 * correction for access flags
@@ -760,7 +760,6 @@ TODO
 20110106
 * updated libodraw, libsmdev, libsmraw
 * ewftools: code clean up
-* ewftools: fixed spelling error in unsuported => unsupported
 * ewfacquire: worked on optical disc RAW image support
 * ewfacquire: bug fix for setting number of error retries
 * test: worked on truncate equivalent
@@ -778,7 +777,7 @@ TODO
 * bug fix in clone single file entry
 
 20110102
-* worked on error tollerance
+* worked on error tolerance
 
 20101221
 * updated libodraw, libsmraw
@@ -848,7 +847,7 @@ TODO
 
 20101119
 * worked on removing snprintf from liberror
-  this function has inconsistent cross-platform behaviour
+  this function has inconsistent cross-platform behavior
 * updated libfvalue, libodtoc, libsmdev
 * fixed bug in device handle session handling
 
@@ -897,7 +896,7 @@ TODO
 * updated debug output
 * libewf now correct the first session sector offset
   on read to 0
-  on write to 16, only if value is 0, to mimic EnCase like behaviour
+  on write to 16, only if value is 0, to mimic EnCase like behavior
 * ewfacquirestream added -P option to set bytes per sector
 * worked on ewfacquire, ewfacquirestream and imaging_handle code clean up
 * worked on write chunk test
@@ -1184,7 +1183,7 @@ TODO
 * updated libbfio, libsmdev, libsmraw
 * updates msvscpp and codegear files
 * ewftools: removed io_.[ch] file, no longer required
-* update for missing varadic macro support in Borland C++ Builder 5.5
+* update for missing variadic macro support in Borland C++ Builder 5.5
 
 20100121
 * worked on maximum number of open handles
@@ -1219,7 +1218,7 @@ TODO
 20100110
 * worked fix for restriction on large segment file and chunk
 * removed use of base offset for linen6 format
-* made ewfacquire more tollerant for missing device information
+* made ewfacquire more tolerant for missing device information
 * added digest section support for linen6 format
 * updated common, libsmraw
 
@@ -1270,7 +1269,7 @@ TODO
 20091224
 * fixed debug output of file header offset
 * worked on reading LVF files
-* aplied number of headers patch for v1 api
+* applied number of headers patch for v1 api
 
 20091223
 * replaced string split by split values
@@ -1323,10 +1322,10 @@ TODO
 * worked on aligned empty block test
 * fixed error in help output of ewfacquirestream
 * fixed error in ewfacquirestream regarding missing strings
-* worked on cached zero byte emtpy block based on idea by Bas Kloet
+* worked on cached zero byte empty block based on idea by Bas Kloet
 
 20091017
-* preperation for stable release
+* preparation for stable release
 * removed All rights reserved because it has no additional legal value what so ever
 
 20091003
@@ -1341,7 +1340,7 @@ TODO
 
 20091001
 * small changes in common
-* made libewf a little more tollerant in allowing the data section not
+* made libewf a little more tolerant in allowing the data section not
   to contain values, the values must be 0 otherwise libewf still enforces
   validity checks
 
@@ -1617,7 +1616,7 @@ TODO
 * worked on glob to use liberror
 * updated libuna
 * worked on adding set_header_codepage to ewftools
-* worked on error tollerance
+* worked on error tolerance
 * worked on preservation of timestamps in header values
 * fixed error in libewf_set_header_codepage
 * EWFX date values now contain +/- UTC/GMT difference
@@ -1669,7 +1668,7 @@ TODO
 
 20090401
 * Fixed some small errors in API version 1 legacy support
-* changed compress_emtpy_block into a compression flag
+* changed compress_empty_block into a compression flag
 * changed empty block compression behavior for all compression levels
 * add whence SEEK_SET, SEEK_END with 0 offset support to seek_offset
 * refactored libewf_write to libewf_write_io_handle
@@ -1712,7 +1711,7 @@ TODO
 * worked on refactorin libewf_write
 
 20090315
-* worked on implementig v2 api in ewftools
+* worked on implementing v2 api in ewftools
 * moved fgets to file stream IO
 * renamed v2 api raw read/write functions
 * refactored libewf_read into libewf_handle and libewf_read_io_handle
@@ -1721,7 +1720,7 @@ TODO
 * removed libewf_internal_handle_create_header_values, default header values are now empty
 
 20090314
-* added verion 1 api disable functionality to configure.ac for testing purposes
+* added version 1 api disable functionality to configure.ac for testing purposes
 * worked on signal handler for ewftools handles
 
 20090313
@@ -1795,7 +1794,7 @@ TODO
 20090225
 * worked on imaging handle raw access support
 * worked on v2 api
-* fixed delcaration error in libewf_error.h
+* fixed declaration error in libewf_error.h
 * moved error functions to libewf_error.c
 * moved remaining function in libewf_file to libewf_support
 * removed libewf_file
@@ -1862,13 +1861,13 @@ TODO
 * Fixed APIv2 of libewf_check_file_signature
 
 20081012
-* Worked on UTF character suppport
+* Worked on UTF character support
 
 20081011
 * changed ewfguid into guid
 * removed string duplicate functions
 * Worked on MSVSCPP build
-* Worked on UTF character suppport
+* Worked on UTF character support
 
 20081007
 * small adjustments to support
@@ -1914,7 +1913,7 @@ TODO
 
 20080912
 * worked on improved error handling
-* removed error tollerance setting the code will be error tollerant if it is
+* removed error tolerance setting the code will be error tolerant if it is
   able to compensate or certain a value is valid
 * fixed issue regarding write finalize did not set data sections correctly
   for streamed writes due to data section cache
@@ -1927,7 +1926,7 @@ TODO
 20080910
 * worked on libuna
 * worked on improved error handling
-* implemted new version of notify dump data
+* implemented new version of notify dump data
 * fixed check of libewf_string_snprintf should also check for > size
 * removed explicit set end of string after snprintf
 * worked on clean up of common
@@ -1946,7 +1945,7 @@ TODO
   - this allows performance testing using different buffer sizes
 * ewftools: added missing in usage information
 * ewfexport: added -l option
-* ewfexport: added calculation of MD5 adn SHA1 hash of exported data
+* ewfexport: added calculation of MD5 and SHA1 hash of exported data
 * ewfexport: fixed bug exporting with SHA1 hash
 * ewftools: updated manuals
 * ewfacquirestream: fixed issue not being able to terminate by CTRL+C due to
@@ -2027,7 +2026,7 @@ TODO
 * fixes to the python bindings based on patch by David Collett
 
 20080809
-* Synchronised branches
+* Synchronized branches
 * Fixed seek end of file based on patch by David Collett
 * Fixed return at wrong location in libewf_date_time_gmtime
 * Implemented libewf_get_offset API function
@@ -2084,7 +2083,7 @@ TODO
 * Fixed multiple bugs in read write mode, delta files were initiallity opened without read access
 * Worked on ewfalter to handle more complex RW scenarios
 * Changed libewf_read_chunk_data no longer to copy to buffer if buffer is the chunk cache data
-* Fixed unnecessary reopen of delta segement file in libewf_segment_table_create_segment_file
+* Fixed unnecessary reopen of delta segment file in libewf_segment_table_create_segment_file
 
 20080329
 * Fixed wrong license in MacOS-X package
@@ -2154,24 +2153,24 @@ TODO
 
 20080308
 * Code clean up
-* worked on seperating common code
-* fixed issue with byte size string and more than 1 digit after the seperator
+* worked on separating common code
+* fixed issue with byte size string and more than 1 digit after the separator
   will now handle 2 digits and skip remaining
-* fixed issue with minimum segement file size in ewf tools also lowered values to 1.0 MiB
+* fixed issue with minimum segment file size in ewf tools also lowered values to 1.0 MiB
 * implemented determining session size
 * fixed MSVCPP project
 * fiexde signal handling for Windows
 
 20080306
 * Code clean up
-* worked on seperating common code
+* worked on separating common code
 
 20080305
 * Code clean up
 * worked on signal handling
 * fixed issues with date string in header
 * fixes for missing printf "%jd" and "%zd" under Cygwin and WIN32
-* worked on seperating common code
+* worked on separating common code
 
 20080304
 * Code clean up
@@ -2201,7 +2200,7 @@ TODO
 20080229
 * Code clean up
 * safe guarded libewf set functions for read/write
-* made header parse more fault tollerant
+* made header parse more fault tolerant
 * rewrote UTF16 conversion routine also handle wide character strings
   solves issues with mbsrtowcs (handling characters like back space)
 
@@ -2211,7 +2210,7 @@ TODO
 * Removed dirty value from offset table entry, reduces memory usage
 * worked on export to EWF
 * worked on handling not empty chunk cache in write existing data
-  data in chunck cache is ignored for now, write existing is not called
+  data in chunk cache is ignored for now, write existing is not called
   without a read handle
 * fixed logical error in write existing data
 
@@ -2291,7 +2290,7 @@ TODO
 
 20080114
 * removed initialize write in libewf_raw_write_prepare_buffer
-  messes up multi threaded compression aproach
+  messes up multi threaded compression approach
 * removed write initialize from libewf_get_chunk_size
   chunk_size is calculated on set of sectors_per_chunk and bytes_per_sector
 * removed libewf_internal_handle_read_initialize
@@ -2534,7 +2533,7 @@ TODO
   - moved the user input functions from ewfcommon to ewfinput
   - moved the user output functions from ewfcommon to ewfoutput
   - updated MSVCPP project files
-  - seperated read and crc/uncompression functions
+  - separated read and crc/uncompression functions
 
 20070915
 * Worked on deb based package
@@ -2545,7 +2544,7 @@ TODO
   - still limited to SSIZE_MAX
 
 20070912
-* fixed on error in delta file accouting for multiple rewrites
+* fixed on error in delta file accounting for multiple rewrites
 * removed libewf_write_chunk, libewf_internal_handle_read_is_initialized
   and libewf_internal_handle_write_is_initialized
 * fixed write finalize after R or RW open
@@ -2626,13 +2625,12 @@ TODO
   because function does not change pointer of offset table itself
   the same for libewf_fill_offset_table and libewf_offset_table_read
 * completed reading dirty chunks from delta segment files
-* fixed spelling error in unsuported => unsupported in ewftools
 * rewritten #ifdef to #if defined() and #ifndef to #if !defined()
 * refactored user input handling code from ewftools to ewfcommon
 * worked on ewfexport exporting ewf formatted data for delta merge
   ewfexport no longer exports to stdout
   specify '-t -' to write to stdout only for continuous raw output
-* added libewf_get_flags_ function for use of libewf in Phyton with ctypes
+* added libewf_get_flags_ function for use of libewf in Python with ctypes
 
 20070818
 * worked on restructuring to improve internal structure
@@ -2824,7 +2822,7 @@ TODO
 * worked on code clean up
   - rewrote libewf_common_alloc and _realloc to macro's
   - rewrote libewf_common_read, _lseek, _write and _close to macro's
-  - rewrote ewf_x alloc funtions to macro's
+  - rewrote ewf_x alloc functions to macro's
   - removed ewf_type specific alloc and free macro's
   - removed ewf_error2_sectors_realloc, was not used and resizing should be handled by libewf_common_realloc
   - removed ewf_table_offsets_realloc, was not used and resizing should be handled by libewf_common_realloc
@@ -2845,31 +2843,31 @@ TODO
   - added sys/types.h to libewf_types.h
 
 20070128
-* worked on seperate config header files for library and ewftools to fix installable header issue
+* worked on separate config header files for library and ewftools to fix installable header issue
   - removed LIBEWF_CHAR from API, wide functions were added
-* remove quick refences in header values
+* remove quick references in header values
   - breaks compatibility with 0.2.1 version of libmodewf.c - was already broken due to new API design
 * moved non portable headers back to library path
 
 20070127
-* worked on seperate config header files for library and ewftools to fix installable header issue
+* worked on separate config header files for library and ewftools to fix installable header issue
   - changed functions containing CHAR_T in library to separate small and wide character functions (for trace-ability)
   - moved error_string print out of common function
   - removed open_read and open_write
   - moved copy from and to char_t functions out of the library into ewfcommon
   - CHAR_T now removed from library
 * implemented internal_handle to hide handle representation from outside code
-  - added serveral API functions
+  - added several API functions
 * renamed handle where used as internal handle to internal_handle
 
 20070125
-* worked on seperate config header files for library and ewftools to fix installable header issue
+* worked on separate config header files for library and ewftools to fix installable header issue
 
 20070120
 * now using openssl EVP interface instead of directly accessing MD5 functions
 * worked on implementation of xhash section
   - added hash values to handle
-  - added get and set funtions for hash values
+  - added get and set functions for hash values
   - updated libewf.3 manual page
 * created a more generic digest_context and EWF digest hash to support SHA1
   - replaces MD5 context and hash by digest context and hash
@@ -2877,7 +2875,7 @@ TODO
   - updated manuals
 * added print of additional hashes to ewfinfo
 * added verification of SHA1 hash to ewfverify
-* seperate generic definitions from libewf_config.h
+* separate generic definitions from libewf_config.h
 
 20070118
 * worked on reducing the usage of header values quick references in libewf and ewftools
@@ -2921,7 +2919,7 @@ TODO
 20070113
 * changed free functions for basic types to macro's allows for optimization
 * made adjustments due to splint warnings
-  - fixed error regarding buffer_size of ewf_crc_calculated being a signed interger while it should be an unsigned one
+  - fixed error regarding buffer_size of ewf_crc_calculated being a signed integer while it should be an unsigned one
   - fixed error regarding parameter validation due to optimalizations in ewf_string_copy
   - fixed possible integer overflow in ewf_volume_calculate_chunk_size and ewf_volume_smart_calculate_chunk_size
   - fixed not checking the return value of close in libewf_common_close
@@ -3004,13 +3002,13 @@ TODO
   - removed handle->write->create_segment_file
 
 20061227
-* added pkg-config file (still expirimental)
+* added pkg-config file (still experimental)
 * added a check to libewf_close to enforce libewf_write_finalize
 * moved libewf header files to include/libewf - should fix missing header problem
 * worked on read and write mode
   - added seek_offset
   - added read_buffer - added it to API and libewf man page
-  - added ewfalter (expirimental)
+  - added ewfalter (experimental)
   - rewrote read_chunk not to do its own offset checking
   - added write_random
 
@@ -3026,7 +3024,7 @@ TODO
 * rewrite of common wrapper functions to macro's (memset, memcpy, memcmp, free)
   - allow for compiler optimization for functions free, memset, memcpy, memcmp
 * worked on streamed write
-  - added libewf_write_finalize (still expirimental)
+  - added libewf_write_finalize (still experimental)
   - created ewfacquirestream
   - added type to section_list_entry
   - have write functions set section_list_entries
@@ -3043,7 +3041,7 @@ TODO
 * corrected file rights on source files
 * added libewf.spec to source package to allow rpmbuild -ta <libewf>
 * fixed bug in reading header string 1 byte too little
-* libewf now warns if file exceeds the maximimum number of offsets in a table section
+* libewf now warns if file exceeds the maximum number of offsets in a table section
 * worked on read and write correction regarding new insight into table sections
 * added support for the original EWF format
 
@@ -3060,7 +3058,8 @@ TODO
 20061217
 * worked on testing for stable release
 * fix for NetBSD using zlib 1.1.4 missing compressBound function
-* moved factor 2 buffer size enlargement from ewf_string_uncompress into ewf_uncompress this matches behaviour of ewf_compress
+* moved factor 2 buffer size enlargement from ewf_string_uncompress into
+  ewf_uncompress this matches behavior of ewf_compress
 * added support for missing ctime_r, localtime_r and strerror_r fallback to ctime, localtime, strerror
 * manually added INT64_MAX definition - for platforms missing LLONG_MAX definition
 
@@ -3092,11 +3091,11 @@ TODO
 * adjusted code for warnings in Windows port
 * changed segment number to 16 bit value in read and segment table
 * fixed issue with ewfgetopt
-* moved utf16 to/from ascii converion functions from ewf_string to libewf_string
+* moved utf16 to/from ascii conversion functions from ewf_string to libewf_string
 * added intermediate macros for wide character support under Windows
 * adjusted static string concats
   - MVC first executes the macro, after which it tries static string concat
-  - gcc seems to do this in oposite order
+  - gcc seems to do this in opposite order
 
 20061209
 * added stdint.h support to libewf_includes.h
@@ -3123,13 +3122,13 @@ TODO
 * worked on ewfacquire man page using input provided by Kees Mastwijk
 
 20061206
-* added hypens to GUID output in ewfinfo
+* added hyphens to GUID output in ewfinfo
 * worked on calculating a GUID for write
 
 20061204
 * changed configure.in to configure.ac
 * moved CFLAGS to configure.ac
-* system dection code is now only used to determine the fallback string for ewfacquire
+* system detection code is now only used to determine the fallback string for ewfacquire
   - detection of available functions is now based on header detection
 * moved library code to ./libewf and code for the ewftools to ./ewftools and libewf.h to ./include
 * removed LIBEWF_H_USED_IN_PACKAGE
@@ -3142,7 +3141,7 @@ TODO
   - buffer passthrough does not seem to enhance the performance significantly
   - chunk cache passthrough does not seem to enhance the performance significantly
 * ewfacquire: ask or determine media type (fixed and removable)
-* added EWFX format (expirimental)
+* added EWFX format (experimental)
   - (basically EWF-E01 based format)
   - allows for section xheader, which contains header information in XML and is stored in an compressed string
 
@@ -3165,7 +3164,7 @@ TODO
 * Media size is calculated when not set
 * Added -Wextra compile flag for addition warning values
 * fixed: weird floating point exception after recompilation of working versions in callback functions
-  - this was actualy a division by zero in the callback function
+  - this was actually a division by zero in the callback function
 * read: added improved support for EnCase linen 5 format
   - adjusted libewf_header_values for more flexible header creation
 * write: removed the CRC after the offset table for the SMART format
@@ -3321,7 +3320,7 @@ TODO
 * Fixed memory leak in ewfacquire bytes_string was never freed
 
 20061028
-* Merged the libewf win32 port by George Garner with current working verion
+* Merged the libewf win32 port by George Garner with current working version
   - signal handling and memory debug was added to ewfsignal
   - added libewf.c for MainDLL function
 
@@ -3408,7 +3407,7 @@ TODO
 * fixed error handling multiple segment files - the write_buffer loop now leaves the segment file in a state
   of an open chunks section
 * changed space left function into test full functions
-* implemented compressBound() for determing the required size a too small compression buffer
+* implemented compressBound() for determining the required size a too small compression buffer
 * allow for a variable buffer size in write_buffer by using a chunk cache size and offset
 * ewf_header_compress: is there a better way to determine the size of the compressed buffer - compressBound fixes this
 * done: redesign handle, refactor certain aspects to sub structs like chunk_cache
@@ -3416,7 +3415,7 @@ TODO
 * Worked on rewriting libewf_write
 
 20061016
-* at last done rewritting libewf_write_from_file_descriptor to use new function libewf_write_buffer
+* at last done rewriting libewf_write_from_file_descriptor to use new function libewf_write_buffer
 * changed handle->write->chunks_per_segment and handle->write->maximum_chunks_per_segment
 * progressive method of number of chunks per section/segment is required for EWF-E01 fill method
 * calculative method of number of chunks per section/segment is required for EWF-S01 pre-write offset table size determination
@@ -3462,7 +3461,7 @@ TODO
 
 20061010
 * Worked on rewriting includes to use libewf_includes.h
-* Removed __attribute__((packed)) from structs for Win32 port - they do not seem neccessary anymore
+* Removed __attribute__((packed)) from structs for Win32 port - they do not seem necessary anymore
 * Added the header file installation - based on patches/adjustments by Rob Meijer
 * read: warn when maximum offsets in table of S01 format is exceeded
 * Worked on rewriting libewf_write
@@ -3470,7 +3469,7 @@ TODO
 20061009
 * Added libtool support - based on patches/adjustments by Rob Meijer
 * Changed config.h to src/libewf_config.h
-* Added libewf_includes.h to wrap libewf_config.h for beter autoconf/automake integration
+* Added libewf_includes.h to wrap libewf_config.h for better autoconf/automake integration
 * Worked on rewriting includes to use libewf_includes.h
 
 20061008
@@ -3516,7 +3515,7 @@ TODO
 * fixed some formatting issues
 * did some refactoring of write function
 * defaulted handle values to unknowns
-* added function to determine header length instead of strlen - this is more appropiate
+* added function to determine header length instead of strlen - this is more appropriate
 
 20060926
 * minor adjustment to verbose logging configure options
@@ -3541,7 +3540,7 @@ TODO
 
 20060911
 * worked on code clean up and improved error handling
-* changed hardcoded max values to predifined macros
+* changed hardcoded max values to predefined macros
 
 20060910
 * worked on code clean up and improved error handling
@@ -3583,7 +3582,7 @@ TODO
 * worked on code clean up and improved error handling
 * moved section reading and writing code to libewf_section
 * fixed bug in libewf_read_random when offset is too large
-* wraped basic library calls in preperation of thread safety of library calls
+* wrapped basic library calls in preparation of thread safety of library calls
 * added prefix to functions in libewf_common with common_
 * enhanced error handling - no program exit but a nice return
 * using typedefs instead of defines
@@ -3595,13 +3594,13 @@ TODO
 * libewf_handle_cache_realloc removed from read volume section function
 * endian functions are prepended with libewf_endian_
 * the secondairy offset table in handle for S01 format will no longer be allocated for read
-* started on error tollerance levels for recovery
+* started on error tolerance levels for recovery
 * moved file descriptor check in last_offset calculation to do one check per section list
   - section list was altered to be used for a single segment file only - reduces memory requirements
 
 20060831
 * worked on code clean up and improved error handling
-* created seperate structure for chunk cache
+* created separate structure for chunk cache
 
 20060830
 * worked on code clean up and improved error handling
@@ -3730,7 +3729,7 @@ TODO
 * fixed write bug with error granularity 1
 * ewfacquire: add chunk size input possibility
 * ewfacquire: add error granularity size input possibility
-* ewfacquire: memory corruption bug in user input - repaced some code - looks OK now - but hard to reproduce
+* ewfacquire: memory corruption bug in user input - replaced some code - looks OK now - but hard to reproduce
 * fixed write bug with block size 128 error granularity 16 in test
 * write: improve reading of bad sectors and writing a error2 section to file for encase5 file option
 
@@ -3787,7 +3786,7 @@ TODO
 * changed u_int to uint
 * removed LIBEWF_ types
 * zlib uses a long which varies per 32 and 64 bit architecture using an intermediate variable
-  fixes not able to read compressed images on a x86_64 architecure
+  fixes not able to read compressed images on a x86_64 architecture
 * Memory corruption bug in segment table filename fixed
 
 20060414
@@ -3796,7 +3795,7 @@ TODO
 * type fixed malloc assignments
 * removed (void *) from memset
 * reduced the number of int definions
-* changed printf formaters
+* changed printf formatters
 * added status indication to ewfexport using callback function in read_from_file_descriptor
 * added quiet option to ewfexport and ewfacquire
 * removed dependency on libiconv - created a naive utf16 to ascii conversion

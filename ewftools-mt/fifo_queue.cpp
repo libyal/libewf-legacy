@@ -75,7 +75,7 @@ bool fifo_queue::deposit_with_generated_id(
 	// queuewide lock is needed in wait() below, mutex releases on function exit
 	std::unique_lock<std::mutex> l(lock);
 
-	// wait, till conditon is set, the lambda function prevents "spurious wakeup"
+	// wait, till condition is set, the lambda function prevents "spurious wakeup"
 	not_full.wait(l, [this]() { return ((fill_count != slot_count) || (shutdown_mode.load() == 2)); });
 
 	// we are the only thread which has access to queue now
@@ -113,7 +113,7 @@ bool fifo_queue::deposit(
 {
 	std::unique_lock<std::mutex> l(lock); // queuewide lock is needed in wait() below, mutex releases on function exit
 
-	// wait, till conditon is set, the lambda function prevents "spurious wakeup" and if the id is not the correct one.
+	// wait, till condition is set, the lambda function prevents "spurious wakeup" and if the id is not the correct one.
 	not_full.wait(l, [this, &required_slot_id]() { return ((fill_count != slot_count) && (next_read_id == required_slot_id) || (shutdown_mode.load() == 2)); });
 
 	// we are the only thread which has access to queue now
@@ -152,7 +152,7 @@ bool fifo_queue::fetch(
 	// queuewide lock is needed in wait() below, mutex releases on function exit
 	std::unique_lock<std::mutex> l(lock);
 
-	// wait, till conditon is set, the lambda function prevents "spurious wakeup"
+	// wait, till condition is set, the lambda function prevents "spurious wakeup"
 	not_empty.wait(l, [this](){return ((fill_count != 0) || (shutdown_mode.load() != 0)); });
 
 	// we are the only thread which has access to queue now

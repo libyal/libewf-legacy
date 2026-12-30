@@ -62,7 +62,7 @@ struct ewf_table_header
 	uint8_t checksum[ 4 ];
 
 	/* The offset array
-	 * consists of mulitple 4 byte offsets
+	 * consists of multiple 4 byte offsets
 	 */
 
 	/* The last offset is followed by a 4 byte checksum

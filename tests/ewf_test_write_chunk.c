@@ -278,7 +278,7 @@ int ewf_test_write_chunk(
 	}
 	chunk_buffer_size = sectors_per_chunk * 512;
 
-	/* Use the chunck buffer also as checksum buffer
+	/* Use the chunk buffer also as checksum buffer
 	 */
 	chunk_buffer = (uint8_t *) memory_allocate(
 	                            sizeof( uint8_t ) * ( chunk_buffer_size + 4 ) );

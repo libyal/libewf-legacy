@@ -3571,7 +3571,7 @@ ssize_t libewf_segment_file_write_close(
 				if( libcnotify_verbose != 0 )
 				{
 					libcnotify_printf(
-					 "%s: xhash already set - cleaning previous defintion.\n",
+					 "%s: xhash already set - cleaning previous definition.\n",
 					 function );
 				}
 #endif

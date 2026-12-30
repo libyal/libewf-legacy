@@ -73,7 +73,7 @@ void thread_function_compressor(
 			}
 			else
 			{
-				// an error occoured
+				// an error occurred
 				if (error) libcnotify_print_error_backtrace( error );
 				if (error) libcerror_error_free( &error );
 				std::cerr << "compressor " << compressor_id << " : error on fetching" << std::endl; exit(1);
@@ -180,7 +180,7 @@ void thread_function_writer(
 			}
 			else
 			{
-				// an error occoured
+				// an error occurred
 				if (error) libcnotify_print_error_backtrace( error );
 				if (error) libcerror_error_free( &error );
 				std::cerr << "writer : error on fetching" << std::endl; exit(1);

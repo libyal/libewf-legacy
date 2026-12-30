@@ -355,7 +355,7 @@ ssize_t ewfacquirestream_read_chunk(
 #endif
 			if( read_count <= -1 )
 			{
-				/* an error has occoured
+				/* an error has occurred
 				 */
 				if( errno == ESPIPE )
 				{
@@ -710,7 +710,7 @@ int ewfacquirestream_read_input(
 				goto on_error;
 			}
 		}
-		/* Digest hashes are calcultated after swap
+		/* Digest hashes are calculated after swap
 		 */
 		if( storage_media_buffer_get_data(
 		     storage_media_buffer,
@@ -1249,7 +1249,7 @@ int main( int argc, char * const argv[] )
 			}
 		}
 	}
-	/* The multi-threaded version of ewfacquirestream allways uses the chunk data functions
+	/* The multi-threaded version of ewfacquirestream always uses the chunk data functions
 	 */
 	if( imaging_handle_initialize(
 	     &ewfacquirestream_imaging_handle,
@@ -1778,7 +1778,7 @@ int main( int argc, char * const argv[] )
 			goto on_error;
 		}
 	}
-	/* The multi-threaded version of ewfacquirestream allways uses the chunk data functions
+	/* The multi-threaded version of ewfacquirestream always uses the chunk data functions
 	 */
 	result = ewfacquirestream_read_input(
 	          ewfacquirestream_imaging_handle,

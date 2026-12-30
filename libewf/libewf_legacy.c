@@ -3488,7 +3488,7 @@ int libewf_get_header_value_size(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		libcnotify_print_error_backtrace(
@@ -3548,7 +3548,7 @@ int libewf_get_header_value(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		libcnotify_print_error_backtrace(
@@ -3887,7 +3887,7 @@ int libewf_get_hash_value(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		libcnotify_print_error_backtrace(
@@ -3946,7 +3946,7 @@ int libewf_get_hash_value_size(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid indentifier.",
+		 "%s: invalid identifier.",
 		 function );
 
 		libcnotify_print_error_backtrace(

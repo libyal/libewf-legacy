@@ -385,7 +385,7 @@ int storage_media_buffer_get_data(
 }
 
 /* Extends the storage media buffer with additional data
- * Returns the number of bytes addes to the storage media buffer if successful or -1 on error
+ * Returns the number of bytes address to the storage media buffer if successful or -1 on error
  */
 ssize_t storage_media_buffer_add_data(
          storage_media_buffer_t *buffer,

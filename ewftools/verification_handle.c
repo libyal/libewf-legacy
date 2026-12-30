@@ -734,7 +734,7 @@ ssize_t verification_handle_prepare_read_buffer(
 			libcerror_error_free(
 			 error );
 
-			/* Wipe the chunk if nescessary
+			/* Wipe the chunk if necessary
 			 */
 			if( verification_handle->zero_chunk_on_error != 0 )
 			{
